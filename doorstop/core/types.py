@@ -433,7 +433,7 @@ class Level:
     def __ilshift__(self, value):
         if value >= 0:
             if value:
-                self._parts = self._parts[:-value]
+                pass
             self._adjust()
             return self
         else:
