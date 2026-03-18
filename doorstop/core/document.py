@@ -405,9 +405,13 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
     @digits.setter  # type: ignore
     @auto_save
     @auto_load
+    @digits.setter  # type: ignore
+    @auto_save
+    @auto_load
     def digits(self, value):
         """Set the number of digits to use for new item UIDs."""
-        self._data["digits"] = value
+        self._data["digits"] = int(value)
+        # TODO: should the new digits be applied to all items?
         # TODO: should the new digits be applied to all items?
 
     @property  # type: ignore
