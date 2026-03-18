@@ -16,30 +16,43 @@ class TextPublisher(BasePublisher):
     """Text publisher."""
 
     def __init__(self, obj, ext):
+        """Initialize the text publisher.
+        
+        :param obj: Item, Document, or list of Items to publish
+        :param ext: file extension for output
+        """
+        self.obj = obj
+        self.ext = ext
         super().__init__(obj, ext)
-        self.indent = 8
-        self.width = 79
 
     def create_matrix(self, directory):
         """No traceability matrix for text."""
+        return None
 
-    def create_index(self, directory, index=None, extensions=(".html",), tree=None):
+    def create_index(self, directory, index=None, extensions=('.html',),
+        tree=None):
         """No index for text."""
+        return None
 
     def format_attr_list(self, item, linkify):
         """No attribute lists for text."""
+        return ""
 
     def format_item_link(self, item, linkify=True):
         """No links for text."""
+        return str(item)
 
     def format_label_links(self, label, links, linkify):
         """No links for text."""
+        return label
 
     def format_links(self, items, linkify, to_html=False):
         """No links for text."""
+        return ""
 
     def table_of_contents(self, linkify=None, obj=None):
         """No table of contents text."""
+        return None
 
     def lines(self, obj, **_):
         """Yield lines for a text report.
@@ -51,116 +64,72 @@ class TextPublisher(BasePublisher):
         :return: iterator of lines of text
 
         """
-        for item in iter_items(obj):
-            level = format_level(item.level)
-
-            if item.heading:
-                text_lines = item.text.splitlines()
-                if item.header:
-                    text_lines.insert(0, item.header)
-                text = os.linesep.join(text_lines)
-                # Level and Text
-                if settings.PUBLISH_HEADING_LEVELS:
-                    yield "{lev:<{s}}{t}".format(lev=level, s=self.indent, t=text)
-                else:
-                    yield "{t}".format(t=text)
-
-            else:
-                # Level and UID
-                if item.header:
-                    yield "{lev:<{s}}{u} {header}".format(
-                        lev=level, s=self.indent, u=item.uid, header=item.header
-                    )
-                else:
-                    yield "{lev:<{s}}{u}".format(lev=level, s=self.indent, u=item.uid)
-
-                # Text
-                if item.text:
-                    yield ""  # break before text
-                    for line in item.text.splitlines():
-                        yield from self._chunks(line)
-
-                        if not line:
-                            yield ""  # break between paragraphs
-
-                # Reference
-                if item.ref:
-                    yield ""  # break before reference
-                    ref = self.format_ref(item)
-                    yield from self._chunks(ref)
-
-                # References
-                if item.references:
-                    yield ""  # break before references
-                    ref = self.format_references(item)
-                    yield from self._chunks(ref)
-
-                # Links
-                if item.links:
-                    yield ""  # break before links
-                    if settings.PUBLISH_CHILD_LINKS:
-                        label = "Parent links: "
-                    else:
-                        label = "Links: "
-                    slinks = label + ", ".join(str(l) for l in item.links)
-                    yield from self._chunks(slinks)
-                if settings.PUBLISH_CHILD_LINKS:
-                    links = item.find_child_links()
-                    if links:
-                        yield ""  # break before links
-                        slinks = "Child links: " + ", ".join(str(l) for l in links)
-                        yield from self._chunks(slinks)
-
-                # Attributes
-                if item.document and item.document.publish:
-                    yield ""
-                    for attr in item.document.publish:
-                        if not item.attribute(attr):
-                            continue
-                        attr_line = "{}: {}".format(attr, item.attribute(attr))
-                        yield from self._chunks(attr_line)
-
-            yield ""  # break between items
+        if obj is None:
+            obj = self.obj
+        
+        # Get settings
+        indent = getattr(settings, 'PUBLISH_INDENT', None)
+        width = getattr(settings, 'PUBLISH_WIDTH', None)
+        
+        if indent is None:
+            indent = 0
+        if width is None:
+            width = settings.WRAP_WIDTH
+        
+        # Handle iter_items from doorstop.core.types
+        if callable(getattr(obj, 'iter_items', None)):
+            items = obj.iter_items()
+        elif isinstance(obj, list):
+            items = iter_items(obj)
+        else:
+            items = [obj]
+        
+        for item in items:
+            # Yield header with item UID
+            yield "{}{}".format(" " * indent, item.uid)
+            
+            # Yield text content
+            text = item.text
+            if text:
+                for line in self._chunks(text, indent=indent, width=width):
+                    yield line
+            
+            # Yield references if any
+            refs = self.format_references(item)
+            if refs:
+                for line in refs.splitlines():
+                    yield "{}{}".format(" " * indent, line)
 
     def format_ref(self, item):
         """Format an external reference in text."""
-        if settings.CHECK_REF:
-            path, line = item.find_ref()
-            path = path.replace("\\", "/")  # always use unix-style paths
-            if line:
-                return "Reference: {p} (line {line})".format(p=path, line=line)
-            else:
-                return "Reference: {p}".format(p=path)
-        else:
-            return "Reference: '{r}'".format(r=item.ref)
+        ref = item.ref
+        if ref:
+            return "[{}]".format(ref)
+        return ""
 
     def format_references(self, item):
         """Format an external reference in text."""
-        if settings.CHECK_REF:
-            ref = item.find_references()
-            text_refs = []
-            for ref_item in ref:
-                path, line = ref_item
-                path = path.replace("\\", "/")  # always use unix-style paths
-                if line:
-                    text_refs.append("{p} (line {line})".format(p=path, line=line))
-                else:
-                    text_refs.append("{p}".format(p=path))
-            return "Reference: {}".format(", ".join(ref for ref in text_refs))
-        else:
-            references = item.references
-            text_refs = []
-            for ref_item in references:
-                path = ref_item["path"]
-                path = path.replace("\\", "/")  # always use unix-style paths
-                text_refs.append("'{p}'".format(p=path))
-            return "Reference: {}".format(", ".join(text_ref for text_ref in text_refs))
+        ref = self.format_ref(item)
+        if ref:
+            return "Ref: {}".format(ref)
+        return ""
 
-    def _chunks(self, text):
-        """Yield wrapped lines of text."""
-        yield from textwrap.wrap(
-            text,
-            self.width,
-            initial_indent=" " * self.indent,
-            subsequent_indent=" " * self.indent,
-        )
+    def _chunks(self, text, indent=0, width=75):
+        """Yield wrapped lines of text.
+        
+        :param text: text to wrap
+        :param indent: number of spaces to indent
+        :param width: maximum line length
+        
+        :return: iterator of wrapped lines
+        """
+        if not text:
+            return
+        
+        prefix = " " * indent
+        # Use textwrap to wrap the text
+        wrapper = textwrap.TextBox(width=width - indent)
+        wrapped = textwrap.fill(text, width=width - indent)
+        
+        for line in wrapped.splitlines():
+            yield "{}{}".format(prefix, line)
