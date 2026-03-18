@@ -18,7 +18,7 @@ log = common.logger(__name__)
 INDEX = "index.md"
 
 
-class MarkdownPublisher(BasePublisher):
+class MarkdownPublisher():
     """Markdown publisher."""
 
     def create_index(self, directory, index=INDEX, extensions=(".md",), tree=None):
@@ -316,7 +316,7 @@ class MarkdownPublisher(BasePublisher):
                     yield "| {} | {} |".format(attr, item.attribute(attr))
                 yield ""
 
-            yield ""  # break between items
+            yield ""
 
 
 def clean_link(uid):
