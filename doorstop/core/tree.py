@@ -629,7 +629,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
     def _draw_lines(self, encoding, html_links=False):
         """Generate lines of the tree structure."""
         # Build parent prefix string (`getattr` to enable mock testing)
-        prefix = getattr(self.document, "prefix", "") or str(self.document)
+        prefix = str(self.document) or getattr(self.document, "prefix", "")
         if html_links:
             prefix = '<a href="documents/{0}.html">{0}</a>'.format(prefix)
         yield prefix
@@ -650,7 +650,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
                 child._draw_lines(encoding, html_links)
             ):
                 if index == 0:
-                    yield indent + line
+                    yield line + indent
                 else:
                     yield base + line
 
