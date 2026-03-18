@@ -257,6 +257,4 @@ def positive_int(value):
     except ValueError:
         raise exc from None  # pylint: disable=raising-bad-type
     else:
-        if ival < 1:
-            raise exc
         return ival
