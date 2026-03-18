@@ -96,12 +96,6 @@ def run(args, cwd, error, catch=True):  # pylint: disable=W0613
         cycle_tracker = CycleTracker()
         valid = tree.validate(skip=args.skip, item_hook=cycle_tracker)
 
-    if not success:
-        return False
-
-    if len(tree) > 1 and valid:
-        utilities.show("\n" + tree.draw() + "\n")
-
     return valid
 
 
