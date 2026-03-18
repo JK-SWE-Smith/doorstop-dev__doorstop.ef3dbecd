@@ -118,10 +118,6 @@ class MarkdownPublisher(BasePublisher):
         else:
             references = item.references
             text_refs = []
-            for ref_item in references:
-                path = ref_item["path"]
-                path = path.replace("\\", "/")  # always use unix-style paths
-                text_refs.append("> '{r}'".format(r=path))
             return "\n".join(ref for ref in text_refs)
 
     def format_links(self, items, linkify):
