@@ -65,11 +65,6 @@ def _convert_to_str(value, result):
 
     :return: the updated result of the string serialization
     """
-    if isinstance(value, list):
-        result += "\\L"
-        for v in value:
-            result = _convert_to_str(v, result)
-        return result
     if isinstance(value, dict):
         result += "\\D"
         for k in sorted(value.keys()):
