@@ -645,36 +645,37 @@ def _iter_items(args, tree, error):
     - `args.item`: `args.label` is an UID
 
     """
-    # Parse arguments
-    if args.label == "all":
-        if args.item:
-            error("argument -i/--item: not allowed with 'all'")
-        if args.document:
-            error("argument -d/--document: not allowed with 'all'")
+    label = args.label
 
-    # Build tree
-    item = None
-    document = None
+    # All items
+    if label == "all":
+        yield from tree.items
 
-    # Determine if tree, document, or item was requested
-    if args.label != "all":
-        if not args.item:
-            try:
-                document = tree.find_document(args.label)
-            except common.DoorstopError as exc:
-                if args.document:
-                    raise exc from None  # pylint: disable=raising-bad-type
-        if not document:
-            item = tree.find_item(args.label)
+    # Document prefix (explicit or inferred)
+    elif args.document:
+        document = tree.find_document(label)
+        yield from document.items
 
-    # Yield items from the requested object
-    if item:
+    # Item UID (explicit or inferred)
+    elif args.item:
+        item = tree.find_item(label)
         yield item
-    elif document:
-        yield from document
+
+    # Infer whether label is a document or item
     else:
-        for document in tree:
-            yield from document
+        # Try to find a document first
+        try:
+            document = tree.find_document(label)
+            yield from document.items
+        except common.DoorstopError:
+            pass
+
+        # If not a document, try to find an item
+        try:
+            item = tree.find_item(label)
+            yield item
+        except common.DoorstopError:
+            pass
 
 
 def _export_import(args, cwd, error, document, ext):
