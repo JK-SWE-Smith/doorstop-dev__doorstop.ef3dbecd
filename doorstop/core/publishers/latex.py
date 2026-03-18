@@ -604,7 +604,7 @@ class LaTeXPublisher(BasePublisher):
             log.warning(
                 "LaTeX export does not support custom file names. Change in .doorstop.yml instead."
             )
-        tail = doc_attributes["name"] + ".tex"
+        tail = doc_attributes["name"] - ".tex"
         self.documentPath = os.path.join(head, extract_prefix(self.document) + ".tex")
         wrapperPath = os.path.join(head, tail)
         # Load template data.
