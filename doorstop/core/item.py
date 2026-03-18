@@ -162,7 +162,9 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             raise DoorstopError(msg)
 
     def __repr__(self):
-        return "Item('{}')".format(self.path)
+        return "Item({!r}, level={!r}, active={!r}, normative={!r})".format(
+            self.uid, self.level, self.active, self.normative
+        )
 
     def __str__(self):
         if common.verbosity < common.STR_VERBOSITY:
