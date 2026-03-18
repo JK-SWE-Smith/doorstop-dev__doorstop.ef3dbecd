@@ -554,6 +554,8 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
     @text.setter  # type: ignore
     @auto_save
+    @text.setter  # type: ignore
+    @auto_save
     def text(self, value):
         """Set the item's text."""
         self._data["text"] = Text(value)
