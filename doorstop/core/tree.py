@@ -400,14 +400,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
                 if not document:
                     # TODO: mypy seems to think document can be None here, but that shouldn't be possible
                     continue
-                if document.prefix == prefix:
-                    log.trace("found document: {}".format(document))  # type: ignore
-                    if settings.CACHE_DOCUMENTS:
-                        self._document_cache[prefix] = document
-                        log.trace(  # type: ignore
-                            "cached document: {}".format(document)
-                        )
-                    return document
             log.debug("could not find document: {}".format(prefix))
             if settings.CACHE_DOCUMENTS:
                 self._document_cache[prefix] = None
