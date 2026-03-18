@@ -28,9 +28,6 @@ class capture:  # pylint: disable=R0903
     def __exit__(self, exc_type, exc_value, traceback):
         if exc_type and issubclass(exc_type, common.DoorstopError):
             self._success = False
-            if self.catch:
-                log.error(exc_value)
-                return True
         return False
 
 
