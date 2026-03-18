@@ -229,9 +229,6 @@ def _itemize(header, data, document, mapping=None):
     log.debug("header: {}".format(header))
     for row in data:
         log.debug("row: {}".format(row))
-
-        # Parse item attributes
-        attrs = {}
         uid = None
         for index, value in enumerate(row):
             # Key lookup
@@ -242,7 +239,6 @@ def _itemize(header, data, document, mapping=None):
             # Map key to custom attributes names
             for custom, standard in (mapping or {}).items():
                 if key == custom.lower():
-                    msg = "mapped: '{}' => '{}'".format(key, standard)
                     log.debug(msg)
                     key = standard
                     break
@@ -262,7 +258,6 @@ def _itemize(header, data, document, mapping=None):
                         ref_item_components = ref_item.split(",")
 
                         ref_type = ref_item_components[0].split(":")[1]
-                        ref_path = ref_item_components[1].split(":")[1]
 
                         ref_dict = {"type": ref_type, "path": ref_path}
                         if len(ref_item_components) == 3:
