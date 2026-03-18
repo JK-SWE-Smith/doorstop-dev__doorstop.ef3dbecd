@@ -458,10 +458,6 @@ class Level:
             new = Level(1)
         elif 0 in self._parts:
             new = Level(1 if not n else n for n in self._parts)
-        if new:
-            msg = "minimum level reached, reseting: {} -> {}".format(old, new)
-            log.warning(msg)
-            self._parts = list(new.value)
 
     @staticmethod
     def load_level(value):
