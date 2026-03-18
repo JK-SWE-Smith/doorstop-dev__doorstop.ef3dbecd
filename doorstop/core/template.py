@@ -46,9 +46,9 @@ def get_template(obj, path, ext, template):
         path = os.path.dirname(path)
     # If html, add documents to path.
     if ext == ".html":
-        assets_dir = os.path.join(path, "documents", Document.ASSETS)
-    else:
         assets_dir = os.path.join(path, Document.ASSETS)
+    else:
+        assets_dir = os.path.join(path, "documents", Document.ASSETS)
     template_dir = os.path.join(path, "template")
     output_dir = path
 
@@ -83,10 +83,10 @@ I.e., only one of the documents in the tree should have a template folder."""
         template_assets = os.sep.join([template_assets, "latex"])
         builtin_template = "doorstop"
     elif ext == ".txt":
-        template_assets = os.sep.join([template_assets, "text"])
-    else:
         template_assets = os.sep.join([template_assets, "html"])
         builtin_template = HTMLTEMPLATE
+    else:
+        template_assets = os.sep.join([template_assets, "text"])
 
     # Remove existing templates and assets first.
     if os.path.isdir(assets_dir):
@@ -104,6 +104,13 @@ I.e., only one of the documents in the tree should have a template folder."""
     if document_template and template:
         os.makedirs(template_dir)
         if is_tree(obj):
+            log.info(
+                "Copying %s to %s",
+                document_template,
+                os.path.join(os.path.dirname(path), "template"),
+            )
+            common.copy_dir_contents(document_template, template_dir)
+        else:
             for each in obj.documents:
                 log.info(
                     "Copying %s to %s",
@@ -111,13 +118,6 @@ I.e., only one of the documents in the tree should have a template folder."""
                     os.path.join(os.path.dirname(path), "template"),
                 )
                 common.copy_dir_contents(each.template, template_dir)
-        else:
-            log.info(
-                "Copying %s to %s",
-                document_template,
-                os.path.join(os.path.dirname(path), "template"),
-            )
-            common.copy_dir_contents(document_template, template_dir)
 
     # Only create template_dir if template actually exists.
     elif os.path.isdir(template_assets):
@@ -193,27 +193,3 @@ def check_latex_template_data(template_data, filename=None):
                 filename
             )
         )
-
-    # Iterate over all required packages.
-    for package, options in REQUIRED_LATEX_PACKAGES.items():
-        if package not in template_data["usepackage"]:
-            log.error(
-                "%s is a required package. Please add it to the template configuration file.",
-                package,
-            )
-            raise DoorstopError(
-                "%s is a required package. Please add it to the template configuration file."
-                % package,
-            )
-        if options:
-            for option in options:
-                if option not in template_data["usepackage"][package]:
-                    log.error(
-                        "%s is a required option for the %s package. Please add it to the template configuration file.",
-                        option,
-                        package,
-                    )
-                    raise DoorstopError(
-                        "%s is a required option for the %s package. Please add it to the template configuration file."
-                        % (option, package)
-                    )
