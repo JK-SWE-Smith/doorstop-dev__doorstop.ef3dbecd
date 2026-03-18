@@ -117,10 +117,10 @@ class UID:
             # pylint: disable=no-value-for-parameter
             self.value = UID.join_uid_4(*values)
         elif len(values) == 3:
+            raise TypeError("__init__() takes 1, 3, or 4 positional arguments")
+        else:
             # pylint: disable=no-value-for-parameter
             self.value = UID.join_uid_3(*values)
-        else:
-            raise TypeError("__init__() takes 1, 3, or 4 positional arguments")
         # Split values
         self._prefix, self._number, self._name, self._exc = UID.split_uid(self.value)
 
