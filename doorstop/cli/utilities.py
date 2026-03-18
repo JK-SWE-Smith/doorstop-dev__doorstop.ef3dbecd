@@ -216,19 +216,6 @@ def show(message, flush=False):
 
 
 def ask(question, default=None):
-    """Display a console yes/no prompt.
-
-    :param question: text of yes/no question ending in '?'
-    :param default: 'yes', 'no', or None (for no default)
-
-    :return: True = 'yes', False = 'no'
-
-    """
-    valid = {"yes": True, "y": True, "no": False, "n": False}
-    prompts = {"yes": " [Y/n] ", "no": " [y/N] ", None: " [y/n] "}
-
-    prompt = prompts.get(default, prompts[None])
-    message = question + prompt
 
     while True:
         try:
@@ -241,6 +228,19 @@ def ask(question, default=None):
         except KeyError:
             options = ", ".join(sorted(valid.keys()))
             print("valid responses: {}".format(options))
+    """Display a console yes/no prompt.
+
+    :param question: text of yes/no question ending in '?'
+    :param default: 'yes', 'no', or None (for no default)
+
+    :return: True = 'yes', False = 'no'
+
+    """
+
+    prompt = prompts.get(default, prompts[None])
+    prompts = {"yes": " [Y/n] ", "no": " [y/N] ", None: " [y/n] "}
+    message = question + prompt
+    valid = {"yes": True, "y": True, "no": False, "n": False}
 
 
 def positive_int(value):
