@@ -204,19 +204,6 @@ class LaTeXPublisher(BasePublisher):
 
     def format_ref(self, item):
         """Format an external reference in LaTeX."""
-        if settings.CHECK_REF:
-            path, line = item.find_ref()
-            path = path.replace("\\", "/")  # always use unix-style paths
-            if line:
-                return (
-                    "\\begin{{quote}} \\verb|{p}| (line {line})\\end{{quote}}".format(
-                        p=path, line=line
-                    )
-                )
-            else:
-                return "\\begin{{quote}} \\verb|{p}|\\end{{quote}}".format(p=path)
-        else:
-            return "\\begin{{quote}} \\verb|{r}|\\end{{quote}}".format(r=item.ref)
 
     def format_references(self, item):
         """Format an external reference in LaTeX."""
