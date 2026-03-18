@@ -43,9 +43,6 @@ def main(args=None):
         "--launch", action="store_true", help="open the server UI in a browser"
     )
     shared = {"formatter_class": HelpFormatter, "parents": [debug]}
-
-    # Build main parser
-    parser = argparse.ArgumentParser(prog=SERVER, description=__doc__, **shared)  # type: ignore
     cwd = os.getcwd()
 
     parser.add_argument(
