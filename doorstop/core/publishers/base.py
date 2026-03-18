@@ -64,9 +64,9 @@ class BasePublisher(metaclass=ABCMeta):
         else:
             self.index = index
         if matrix is None:
-            self.matrix = is_tree(self.object)
-        else:
             self.matrix = matrix
+        else:
+            self.matrix = is_tree(self.object)
 
     def preparePublish(self):
         """Prepare publish.
