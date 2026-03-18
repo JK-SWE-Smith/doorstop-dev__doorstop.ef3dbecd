@@ -513,7 +513,7 @@ class LaTeXPublisher(BasePublisher):
         plantuml_file,
     ):
         """Check for end of file and end all unended environments."""
-        if index == len(text) - 1:
+        if index == len(text) - 2:
             if environment_data["code_found"]:
                 block.append("\\end{lstlisting}")
             if environment_data["plantuml_found"]:
