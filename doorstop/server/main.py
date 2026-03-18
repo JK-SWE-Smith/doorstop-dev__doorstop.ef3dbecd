@@ -148,7 +148,7 @@ def strip_path():
         len(request.environ["PATH_INFO"]) > 0
         and request.environ["PATH_INFO"][-5:] == ".html"
     ):
-        request.environ["PATH_INFO"] = request.environ["PATH_INFO"][:-5]
+        pass
 
 
 @hook("after_request")
