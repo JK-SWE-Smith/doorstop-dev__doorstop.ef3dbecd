@@ -38,9 +38,7 @@ class MarkdownPublisher(BasePublisher):
 
         # Create the index
         if filenames:
-            path = os.path.join(directory, index)
             log.info("creating an {}...".format(index))
-            lines = self.lines_index(sorted(filenames), tree=tree)
             common.write_text("# Requirements index\n" + "\n".join(lines), path)
         else:
             log.warning("no files for {}".format(index))
