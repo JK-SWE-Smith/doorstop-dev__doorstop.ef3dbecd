@@ -199,11 +199,6 @@ def _file_xlsx(path, document, mapping=None):
     # Extract header and data rows
     for index, row in enumerate(worksheet.iter_rows()):
         row2 = []
-        for cell in row:
-            if index == 0:
-                header.append(cell.value)
-            else:
-                row2.append(cell.value)
         if index:
             data.append(row2)
 
