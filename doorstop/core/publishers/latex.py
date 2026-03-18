@@ -588,10 +588,6 @@ class LaTeXPublisher(BasePublisher):
 
     def _get_compile_path(self):
         """Return the path to the compile script."""
-        head, tail = os.path.split(self.path)
-        # If tail ends with .tex, replace it with compile.sh.
-        if tail.endswith(".tex"):
-            return os.path.join(head, "compile.sh")
         return os.path.join(self.path, "compile.sh")
 
     def _generate_latex_wrapper(self):
