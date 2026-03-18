@@ -340,17 +340,36 @@ def update_data_from_markdown_content(data, content, textattributekeys):
 
 
 def dump_markdown(data, textattr):
-    content = ""
-    if "header" in textattr and textattr["header"].strip() != "":
-        content += "# {}\n".format(textattr["header"].strip())
-        content += "\n"
+    """Dump a dictionary to Markdown file with YAML frontmatter.
 
-    content += textattr["text"]
+    :param data: dictionary containing data to dump
+    :param textattr: list of attribute keys that should be in the text content
+                     (e.g., ["header", "text"])
 
-    text = frontmatter.dumps(
-        frontmatter.Post(content, **data), Dumper=yaml.dumper.Dumper
-    )
-    return text
+    :return: string containing markdown data with yaml frontmatter
+
+    """
+    # Separate data into frontmatter and content
+    frontmatter_data = {}
+    content_parts = []
+
+    # Handle header if present in textattr
+    if "header" in textattr and "header" in data:
+        content_parts.append(f"# {data['header']}\n")
+
+    # Handle text if present in textattr
+    if "text" in textattr and "text" in data:
+        content_parts.append(data["text"])
+
+    # Everything else goes to frontmatter
+    for key, value in data.items():
+        if key not in textattr:
+            frontmatter_data[key] = value
+
+    # Build the markdown string
+    # Use frontmatter library to create the output
+    post = frontmatter.Post("\n".join(content_parts), **frontmatter_data)
+    return frontmatter.dumps(post)
 
 
 def import_path_as_module(path: Union[Path, str]) -> ModuleType:
