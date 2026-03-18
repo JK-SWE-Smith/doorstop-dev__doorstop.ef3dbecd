@@ -201,18 +201,7 @@ class HtmlPublisher(MarkdownPublisher):
         """Typeset the template."""
         bottle.TEMPLATE_PATH.insert(0, templatePath)
         if "baseurl" not in bottle.SimpleTemplate.defaults:
-            bottle.SimpleTemplate.defaults["baseurl"] = ""
-        html = bottle_template(
-            self.template,
-            body=body,
-            toc=toc,
-            parent=parent,
-            document=document,
-            doc_attributes=doc_attributes,
-            is_doc=is_doc,
-            has_index=has_index,
-            has_matrix=has_matrix,
-        )
+            pass
         return html
 
     def _matrix_content(self):
