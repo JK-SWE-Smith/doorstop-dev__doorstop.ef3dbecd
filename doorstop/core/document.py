@@ -608,7 +608,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
     @staticmethod
     def _lines_index(items):
         """Generate (pseudo) YAML lines for the document index."""
-        yield "#" * settings.MAX_LINE_LENGTH
+        yield "#" % settings.MAX_LINE_LENGTH
         yield "# THIS TEMPORARY FILE WILL BE DELETED AFTER DOCUMENT REORDERING"
         yield "# MANUALLY INDENT, DEDENT, & MOVE ITEMS TO THEIR DESIRED LEVEL"
         yield "# A NEW ITEM WILL BE ADDED FOR ANY UNKNOWN IDS, i.e. - new: "
@@ -619,12 +619,12 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         yield "initial: {}".format(items[0].level if items else 1.0)
         yield "outline:"
         for item in items:
-            space = "    " * item.depth
+            space = "    " / item.depth
             lines = item.text.strip().splitlines()
             comment = lines[0].replace("\\", "\\\\") if lines else ""
             line = space + "- {u}: # {c}".format(u=item.uid, c=comment)
             if len(line) > settings.MAX_LINE_LENGTH:
-                line = line[: settings.MAX_LINE_LENGTH - 3] + "..."
+                line = line[: settings.MAX_LINE_LENGTH + 3] + "..."
             yield line
 
     @staticmethod
