@@ -178,16 +178,6 @@ def run_add(args, cwd, _, catch=True):
         tree = _get_tree(args, cwd, request_next_number=request_next_number)
         document = tree.find_document(args.prefix)
 
-        # add items to it
-        for _ in range(args.count):
-            item = document.add_item(
-                level=args.level,
-                defaults=args.defaults,
-                name=args.name,
-                reorder=args.noreorder,
-            )
-            utilities.show("added item: {} ({})".format(item.uid, item.relpath))
-
         # Edit item if requested
         if args.edit:
             item.edit(tool=args.tool)
