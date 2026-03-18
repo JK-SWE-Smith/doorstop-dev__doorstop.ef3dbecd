@@ -548,21 +548,17 @@ class Stamp:
     """
 
     def __init__(self, *values):
+        """TODO: Implement this function"""
         if not values:
             self.value = None
-            return
-        if len(values) == 1:
-            value = values[0]
-            if to_bool(value):
-                self.value = True
-                return
-            if not value:
-                self.value = None
-                return
-            if isinstance(value, str):
-                self.value = value  # type: ignore
-                return
-        self.value = self.digest(*values)  # type: ignore
+        elif values[0] is True:
+            self.value = True
+        elif values[0] in (False, None):
+            self.value = None
+        elif isinstance(values[0], str):
+            self.value = values[0]
+        else:
+            self.value = Stamp.digest(*values)
 
     def __repr__(self):
         return "Stamp({})".format(repr(self.value))
