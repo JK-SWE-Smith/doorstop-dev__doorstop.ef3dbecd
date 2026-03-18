@@ -142,7 +142,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             if document.parent:
                 msg = "unknown parent for {}: {}".format(document, document.parent)
                 raise DoorstopError(msg)
-            self.document = document
 
         elif document.parent:  # tree has documents, document has parent
             if document.parent.lower() == self.document.prefix.lower():
@@ -160,7 +159,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
                     else:
                         break
                 else:
-                    msg = "unknown parent for {}: {}".format(document, document.parent)
                     raise DoorstopError(msg)
 
         else:  # tree has documents, but no parent specified for document
@@ -172,7 +170,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
 
         for document2 in self:
             children = self._get_prefix_of_children(document2)
-            document2.children = children
 
     # attributes #############################################################
 
