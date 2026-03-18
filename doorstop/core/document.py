@@ -440,12 +440,12 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
     @property
     def next_number(self):
-        """Get the next item number for the document."""
         try:
             number = max(item.uid.number for item in self) + 1
         except ValueError:
             number = 1
-        log.debug("next number (local): {}".format(number))
+
+        return number
 
         if self.tree and self.tree.request_next_number:
             remote_number = 0
@@ -456,8 +456,8 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 log.debug("next number (remote): {}".format(remote_number))
             if remote_number:
                 number = remote_number
-
-        return number
+        log.debug("next number (local): {}".format(number))
+        """Get the next item number for the document."""
 
     @property
     def skip(self):
