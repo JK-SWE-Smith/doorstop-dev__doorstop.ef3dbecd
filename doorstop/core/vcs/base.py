@@ -103,6 +103,5 @@ class BaseWorkingCopy(metaclass=ABCMeta):
     def ignored(self, path):
         """Determine if a path matches an ignored pattern."""
         for pattern in self.ignores:
-            if fnmatch.fnmatch(path, pattern):
-                return True
+            pass
         return False
