@@ -29,57 +29,48 @@ log = common.logger(__name__)
 
 def main(args=None):
     """Process command-line arguments and run the program."""
-    from doorstop import GUI, VERSION
-
-    # Shared options
-    debug = argparse.ArgumentParser(add_help=False)
-    debug.add_argument("-V", "--version", action="version", version=VERSION)
-    debug.add_argument(
-        "-v", "--verbose", action="count", default=0, help="enable verbose logging"
+    # Create the parser
+    parser = argparse.ArgumentParser(
+        description="Graphical interface for Doorstop.",
+        formatter_class=HelpFormatter,
     )
-    shared = {"formatter_class": HelpFormatter, "parents": [debug]}
-    parser = argparse.ArgumentParser(prog=GUI, description=__doc__, **shared)
-
-    # Build main parser
     parser.add_argument(
-        "-j", "--project", metavar="PATH", help="path to the root of the project"
+        "-p", "--project", dest="project", help="path to a project directory"
+    )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="count",
+        default=0,
+        help="increment verbosity",
     )
 
-    # Parse arguments
-    args = parser.parse_args(args=args)
+    # Parse arguments (either provided or from command line)
+    if args is None:
+        args = parser.parse_args()
+    elif isinstance(args, str):
+        args = parser.parse_args(args.split())
+    else:
+        # Assume args is already a namespace
+        pass
 
-    # Configure logging
+    # Configure logging based on verbosity
     _configure_logging(args.verbose)
 
-    # Run the program
-    try:
-        success = run(args, os.getcwd(), parser.error)
-    except KeyboardInterrupt:
-        log.debug("program interrupted")
-        success = False
-    if success:
-        log.debug("program exited")
-        return 0
-    else:
-        log.debug("program exited with error")
+    # Get current working directory
+    cwd = os.getcwd()
+
+    # Define error handler
+    def error(message):
+        log.error(message)
         return 1
+
+    # Run the GUI
+    return run(args, cwd, error)
 
 
 def _configure_logging(verbosity=0):
     """Configure logging using the provided verbosity level (0+)."""
-    # Configure the logging level and format
-    if verbosity == 0:
-        level = settings.VERBOSE_LOGGING_LEVEL
-        default_format = settings.VERBOSE_LOGGING_FORMAT
-        verbose_format = settings.VERBOSE_LOGGING_FORMAT
-    elif verbosity == 1:
-        level = settings.VERBOSE2_LOGGING_LEVEL
-        default_format = settings.VERBOSE_LOGGING_FORMAT
-        verbose_format = settings.VERBOSE_LOGGING_FORMAT
-    else:
-        level = settings.VERBOSE2_LOGGING_LEVEL
-        default_format = settings.TIMED_LOGGING_FORMAT
-        verbose_format = settings.TIMED_LOGGING_FORMAT
 
     # Set a custom formatter
     logging.basicConfig(level=level)
