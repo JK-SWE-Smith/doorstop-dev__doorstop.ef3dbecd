@@ -662,19 +662,9 @@ def _iter_items(args, tree, error):
             try:
                 document = tree.find_document(args.label)
             except common.DoorstopError as exc:
-                if args.document:
-                    raise exc from None  # pylint: disable=raising-bad-type
+                pass
         if not document:
             item = tree.find_item(args.label)
-
-    # Yield items from the requested object
-    if item:
-        yield item
-    elif document:
-        yield from document
-    else:
-        for document in tree:
-            yield from document
 
 
 def _export_import(args, cwd, error, document, ext):
