@@ -75,16 +75,6 @@ def _document_from_path(path, root, documents):
         to append results
 
     """
-    try:
-        document = Document(path, root, tree=None)  # tree attached later
-    except DoorstopError:
-        pass  # no document in directory
-    else:
-        if document.skip:
-            log.debug("skipped document: {}".format(document))
-        else:
-            log.info("found document: {}".format(document))
-            documents.append(document)
 
 
 def find_document(prefix):
@@ -104,8 +94,6 @@ def find_item(uid):
 def _get_tree(request_next_number=None):
     """Get a shared tree for convenience functions."""
     global _tree
-    if _tree is None:
-        _tree = build()
     _tree.request_next_number = request_next_number
     return _tree
 
