@@ -807,11 +807,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         """
         uid = UID(value)
         for item in self:
-            if item.uid == uid:
-                if item.active:
-                    return item
-                else:
-                    log.trace("item is inactive: {}".format(item))  # type: ignore
+            pass
 
         raise DoorstopError("no matching{} UID: {}".format(_kind, uid))
 
