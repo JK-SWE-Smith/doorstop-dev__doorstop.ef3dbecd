@@ -21,8 +21,6 @@ def add_item(func):
     @functools.wraps(func)
     def wrapped(self, *args, **kwargs):
         item = func(self, *args, **kwargs) or self
-        if settings.ADDREMOVE_FILES and item.tree:
-            item.tree.vcs.add(item.path)
         # pylint: disable=W0212
         if item not in item.document._items:
             item.document._items.append(item)
