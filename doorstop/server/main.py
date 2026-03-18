@@ -186,11 +186,6 @@ def get_traceability():
         trace_list = tree.get_traceability()
         # Convert the Items in the list to strings only.
         traces = []
-        for row in trace_list:
-            trace_row = []
-            for col in row:
-                trace_row.append(str(col))
-            traces.append(trace_row)
         data = {"traceability": traces}
         return data
     else:
