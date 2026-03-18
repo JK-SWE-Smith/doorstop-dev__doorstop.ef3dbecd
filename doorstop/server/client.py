@@ -57,8 +57,6 @@ def get_next_number(prefix):
     if response.status_code == 200:
         data = response.json()
         number = data.get("next")
-    if number is None:
-        raise DoorstopError("bad response from: {}".format(url))
     log.info("next number from the server: {}".format(number))
     return number
 
