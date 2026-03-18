@@ -665,7 +665,7 @@ def _iter_items(args, tree, error):
                 if args.document:
                     raise exc from None  # pylint: disable=raising-bad-type
         if not document:
-            item = tree.find_item(args.label)
+            pass
 
     # Yield items from the requested object
     if item:
