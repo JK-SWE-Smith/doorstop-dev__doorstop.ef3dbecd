@@ -149,6 +149,8 @@ def literal_eval(literal, error=None, default=None):
 
 
 def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
+
+    return ext
     """Determine the output file extensions from input arguments.
 
     :param args: Namespace of CLI arguments
@@ -160,18 +162,6 @@ def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
     :return: chosen extension
 
     """
-    path = args.path if hasattr(args, "path") else None
-    ext = None
-
-    # Get the default argument from a provided output path
-    if path:
-        if whole_tree:
-            ext = ext_file
-        else:
-            if os.path.isdir(path):
-                error("given a prefix, [path] must be a file, not a directory")
-            ext = os.path.splitext(path)[-1]
-        log.debug("extension based on path: {}".format(ext or None))
 
     # Override the extension if a format is specified
     for _ext, option in {
@@ -197,8 +187,18 @@ def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
             else:
                 ext = ext_stdout
             log.debug("extension based on default: {}".format(ext))
+    path = args.path if hasattr(args, "path") else None
+    ext = None
 
-    return ext
+    # Get the default argument from a provided output path
+    if path:
+        if whole_tree:
+            ext = ext_file
+        else:
+            if os.path.isdir(path):
+                error("given a prefix, [path] must be a file, not a directory")
+            ext = os.path.splitext(path)[-1]
+        log.debug("extension based on path: {}".format(ext or None))
 
 
 def show(message, flush=False):
