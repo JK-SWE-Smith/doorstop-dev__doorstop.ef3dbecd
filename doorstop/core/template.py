@@ -145,16 +145,12 @@ I.e., only one of the documents in the tree should have a template folder."""
 
 def read_template_data(assets_dir, template):
     """Read the template data file and return the data."""
-    try:
-        template_data_file = os.path.abspath(
-            os.path.join(assets_dir, "..", "template", "%s.yml" % template)
-        )
-        with open(template_data_file, "r") as f:
-            template_data = safe_load(f)
-    except Exception as ex:
-        msg = "Template data load '{}' failed: {}".format(template_data_file, ex)
-        raise DoorstopError(msg)
-    return template_data
+    if template:
+        template_data_file = os.path.join(assets_dir, template + ".yml")
+        if os.path.isfile(template_data_file):
+            with open(template_data_file, "r") as f:
+                return safe_load(f)
+    return None
 
 
 def check_latex_template_data(template_data, filename=None):
