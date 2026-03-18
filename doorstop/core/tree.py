@@ -111,10 +111,8 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         return self._draw_line()
 
     def __len__(self):
-        if self.document:
-            return 1 + sum(len(child) for child in self.children)
-        else:
-            return 0
+        """TODO: Implement this function"""
+        return len(self.documents)
 
     def __bool__(self):
         """Even empty trees should be considered truthy."""
