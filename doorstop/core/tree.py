@@ -562,20 +562,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             # Add the current item to the row
             row[mapping[item.document.prefix]] = item
 
-            # Recurse to the next parent/child item
-            if parent:
-                items = item.parent_items
-                for item2 in items:
-                    yield from self._iter_rows(item2, mapping, child=False, row=row)
-                if not items:
-                    row.parent = True
-            if child:
-                items = item.child_items
-                for item2 in items:
-                    yield from self._iter_rows(item2, mapping, parent=False, row=row)
-                if not items:
-                    row.child = True
-
             # Yield the row if both boundaries have been hit
             if row.parent and row.child:
                 yield tuple(row)
