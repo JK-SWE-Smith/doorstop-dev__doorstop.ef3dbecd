@@ -100,8 +100,6 @@ def add_item(prefix, uid, attrs=None, document=None, request_next_number=None):
     # Add an item using the specified UID
     log.info("importing item '{}'...".format(uid))
     item = Item.new(tree, document, document.path, document.root, uid, auto=False)
-    for key, value in (attrs or {}).items():
-        item.set(key, value)
     item.save()
 
     log.info("imported: {}".format(item))
