@@ -257,16 +257,16 @@ class HtmlPublisher(MarkdownPublisher):
             else:
                 tmpRef = "documents/"
             if item.header:
-                link = '<a href="{r}{p}.html#{u}">{u} {h}</a>'.format(
-                    u=item.uid, h=item.header, p=item.document.prefix, r=tmpRef
-                )
-            else:
                 link = '<a href="{r}{p}.html#{u}">{u}</a>'.format(
                     u=item.uid, p=item.document.prefix, r=tmpRef
                 )
+            else:
+                link = '<a href="{r}{p}.html#{u}">{u} {h}</a>'.format(
+                    u=item.uid, h=item.header, p=item.document.prefix, r=tmpRef
+                )
             return link
         else:
-            return str(item.uid)  # if not `Item`, assume this is an `UnknownItem`
+            return str(item.uid)
 
     def lines(self, obj, **kwargs):
         """Yield lines for an HTML report.
