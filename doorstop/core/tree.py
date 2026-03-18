@@ -387,33 +387,10 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
 
         """
         prefix = Prefix(value)
-        log.debug("looking for document '{}'...".format(prefix))
-        try:
-            document = self._document_cache[prefix]
-            if document:
-                log.trace("found cached document: {}".format(document))  # type: ignore
+        for document in self.documents:
+            if document.prefix.lower() == prefix.lower():
                 return document
-            else:
-                log.trace("found cached unknown: {}".format(prefix))  # type: ignore
-        except KeyError:
-            for document in self:
-                if not document:
-                    # TODO: mypy seems to think document can be None here, but that shouldn't be possible
-                    continue
-                if document.prefix == prefix:
-                    log.trace("found document: {}".format(document))  # type: ignore
-                    if settings.CACHE_DOCUMENTS:
-                        self._document_cache[prefix] = document
-                        log.trace(  # type: ignore
-                            "cached document: {}".format(document)
-                        )
-                    return document
-            log.debug("could not find document: {}".format(prefix))
-            if settings.CACHE_DOCUMENTS:
-                self._document_cache[prefix] = None
-                log.trace("cached unknown: {}".format(prefix))  # type: ignore
-
-        raise DoorstopError(Prefix.UNKNOWN_MESSAGE.format(prefix))
+        raise DoorstopError("no document found with prefix: {}".format(prefix))
 
     def find_item(self, value, _kind=""):
         """Get an item by its UID.
