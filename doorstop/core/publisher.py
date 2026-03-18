@@ -107,18 +107,14 @@ def publish(
     return path
 
 
-def publish_lines(obj, ext=".txt", publisher=None, **kwargs):
+def publish_lines(obj, ext='.txt', publisher=None, **kwargs):
     """Yield lines for a report in the specified format.
 
     :param obj: Item, list of Items, or Document to publish
     :param ext: file extension to specify the output format
 
     """
-    if not publisher:
-        publisher = check(ext, obj=obj)
-    gen = publisher.get_line_generator()
-    log.debug("yielding {} as lines of {}...".format(obj, ext))
-    yield from gen(obj, **kwargs)
+    yield from publisher.publish(obj)
 
 
 def check(ext, obj=None):
