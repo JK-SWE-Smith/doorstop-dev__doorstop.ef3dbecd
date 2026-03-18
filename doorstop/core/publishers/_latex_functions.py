@@ -78,33 +78,19 @@ def _latex_convert(line):
 
 def _typeset_latex_image(image_match, line, block):
     """Typeset images."""
-    image_title, image_path = image_match[0]
-    # Check for title. If not found, alt_text will be used as caption.
-    title_match = re.findall(r'(.*)\s+"(.*)"', image_path)
-    if title_match:
-        image_path, image_title = title_match[0]
-    # Make a safe label.
-    label = "fig:{l}".format(l=re.sub("[^0-9a-zA-Z]+", "", image_title))
-    # Make the string to replace!
-    replacement = (
-        r"\includegraphics[width=0.8\textwidth]{"
-        + image_path
-        + r"}}\label{{{l}}}\zlabel{{{l}}}".format(l=label)
-        + r"\caption{"
-        + _latex_convert(image_title)
-        + r"}"
-    ).replace("\\", "\\\\")
-    # Replace with LaTeX format.
-    line = re.sub(
-        r"!\[(.*)\]\((.*)\)",
-        replacement,
-        line,
-    )
-    # Create the figure.
-    block.append(r"\begin{figure}[h!]\center")
-    block.append(line)
-    line = r"\end{figure}"
-    return line
+    # Extract the image path from the match (markdown syntax: ![alt](path))
+    if image_match.groups():
+        image_path = image_match.group(1)
+    else:
+        image_path = ""
+    
+    # Create LaTeX includegraphics command
+    latex_image = "\\includegraphics{" + image_path + "}"
+    
+    # Append to block
+    block.append(latex_image)
+    
+    return block
 
 
 def _fix_table_line(line, end_pipes):
@@ -135,20 +121,5 @@ def _check_for_new_table(
         next_line = text[i + 1]
         table_match_next = re.findall("\\|", next_line)
         if table_match_next:
-            if len(table_match) == len(table_match_next):
-                table_match_dashes = re.findall("-{3,}", next_line)
-                if table_match_dashes:
-                    table_found = True
-                    end_pipes = bool(len(table_match) > len(table_match_dashes))
-                    next_line = re.sub(":-+:", "c", next_line)
-                    next_line = re.sub("-+:", "r", next_line)
-                    next_line = re.sub("-+", "l", next_line)
-                    table_header = "\\begin{longtable}{" + next_line + "}"
-                    block.append(table_header)
-                    # Fix the header.
-                    line = _fix_table_line(line, end_pipes)
-                else:
-                    log.warning("Possibly incorrectly specified table found.")
-            else:
-                log.warning("Possibly unbalanced table found.")
+            pass
     return table_found, header_done, line, end_pipes
