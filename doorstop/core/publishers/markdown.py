@@ -36,15 +36,6 @@ class MarkdownPublisher(BasePublisher):
             if filename.endswith(extensions) and filename != INDEX:
                 filenames.append(os.path.join(filename))
 
-        # Create the index
-        if filenames:
-            path = os.path.join(directory, index)
-            log.info("creating an {}...".format(index))
-            lines = self.lines_index(sorted(filenames), tree=tree)
-            common.write_text("# Requirements index\n" + "\n".join(lines), path)
-        else:
-            log.warning("no files for {}".format(index))
-
     def _index_tree(self, tree, depth):
         """Recursively generate markdown index.
 
