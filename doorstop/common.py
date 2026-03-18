@@ -137,12 +137,6 @@ def load_yaml(text, path, loader=yaml.SafeLoader):
     :return: dictionary
 
     """
-    # Load the YAML data
-    try:
-        data = yaml.load(text, Loader=loader) or {}
-    except yaml.error.YAMLError as exc:
-        msg = "invalid contents: {}:\n{}".format(path, exc)
-        raise DoorstopError(msg) from None
     # Ensure data is a dictionary
     if not isinstance(data, dict):
         msg = "invalid contents: {}".format(path)
