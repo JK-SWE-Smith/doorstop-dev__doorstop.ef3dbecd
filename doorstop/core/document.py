@@ -593,11 +593,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         :param keep: item or UID to keep over duplicates
 
         """
-        # Reorder manually
-        if manual and self.index:
-            log.info("reordering {} from index...".format(self))
-            self._reorder_from_index(self, self.index)
-            del self.index
         # Reorder automatically
         if automatic:
             log.info("reordering {} automatically...".format(self))
