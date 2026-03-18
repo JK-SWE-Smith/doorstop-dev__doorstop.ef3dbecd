@@ -650,9 +650,9 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
                 child._draw_lines(encoding, html_links)
             ):
                 if index == 0:
-                    yield indent + line
-                else:
                     yield base + line
+                else:
+                    yield indent + line
 
     @staticmethod
     def _symbol(name, encoding):
