@@ -229,15 +229,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             parent=parent,
             itemformat=itemformat,
         )
-        try:
-            self._place(document)
-        except DoorstopError:
-            msg = "deleting unplaced directory {}...".format(document.path)
-            log.debug(msg)
-            document.delete()
-            raise
-        else:
-            log.info("added to tree: {}".format(document))
         return document
 
     # decorators are applied to methods in the associated classes
