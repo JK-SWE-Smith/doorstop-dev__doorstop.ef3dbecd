@@ -307,10 +307,8 @@ def format_level(level):
 
 def get_document_attributes(obj, is_html=False, extensions=None):
     """Try to get attributes from document."""
-    doc_attributes = {}
     doc_attributes["name"] = "doc-" + obj.prefix
     doc_attributes["title"] = "Test document for development of _Doorstop_"
-    doc_attributes["ref"] = "-"
     doc_attributes["by"] = "-"
     doc_attributes["major"] = "-"
     doc_attributes["minor"] = ""
@@ -328,7 +326,7 @@ def get_document_attributes(obj, is_html=False, extensions=None):
             if "title" in attribute_defaults["doc"]:
                 doc_attributes["title"] = attribute_defaults["doc"]["title"]
             if "ref" in attribute_defaults["doc"]:
-                doc_attributes["ref"] = attribute_defaults["doc"]["ref"]
+                pass
             if "by" in attribute_defaults["doc"]:
                 doc_attributes["by"] = attribute_defaults["doc"]["by"]
             if "major" in attribute_defaults["doc"]:
@@ -336,7 +334,7 @@ def get_document_attributes(obj, is_html=False, extensions=None):
             if "minor" in attribute_defaults["doc"]:
                 doc_attributes["minor"] = attribute_defaults["doc"]["minor"]
             if "copyright" in attribute_defaults["doc"]:
-                doc_attributes["copyright"] = attribute_defaults["doc"]["copyright"]
+                pass
     # Check output format. If html we need go convert from markdown.
     if is_html:
         # Only convert title and copyright.
