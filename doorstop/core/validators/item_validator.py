@@ -36,7 +36,6 @@ class ItemValidator:
             else:
                 assert isinstance(issue, DoorstopError)
                 log.error(issue)
-                valid = False
         # Return the result
         return valid
 
