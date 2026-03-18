@@ -436,53 +436,40 @@ def run_import(args, cwd, error, catch=True, _tree=None):
     :param catch: catch and log :class:`~doorstop.common.DoorstopError`
 
     """
-    document = item = None
-    attrs = utilities.literal_eval(args.attrs, error)
-    mapping = utilities.literal_eval(args.map, error)
-    if args.path:
-        if not args.prefix:
-            error("when [path] specified, [prefix] is also required")
-        elif args.document:
-            error("'--document' cannot be used with [path] [prefix]")
-        elif args.item:
-            error("'--item' cannot be used with [path] [prefix]")
-        ext = utilities.get_ext(args, error, None, None)
-    elif not (args.document or args.item):
-        error("specify [path], '--document', or '--item' to import")
+    whole_tree = args.prefix == "all"
+    ext = utilities.get_ext(args, error, ".yml", ".csv", whole_tree=whole_tree)
+
+    # Get the tree or document
+    document = None
 
     with utilities.capture(catch=catch) as success:
-        if args.path:
-            # get the document
-            request_next_number = _request_next_number(args)
-            tree = _tree or _get_tree(
-                args, cwd, request_next_number=request_next_number
-            )
+        importer.check(ext)
+        tree = _tree or _get_tree(args, cwd, load=whole_tree)
+        if not whole_tree:
             document = tree.find_document(args.prefix)
 
-            # import items into it
-            msg = "importing '{}' into document {}...".format(args.path, document)
-            utilities.show(msg, flush=True)
-            importer.import_file(args.path, document, ext, mapping=mapping)
-
-        elif args.document:
-            prefix, path = args.document
-            document = importer.create_document(prefix, path, parent=args.parent)
-        elif args.item:
-            prefix, uid = args.item
-            request_next_number = _request_next_number(args)
-            item = importer.add_item(
-                prefix, uid, attrs=attrs, request_next_number=request_next_number
-            )
     if not success:
         return False
 
-    if document:
-        utilities.show(
-            "imported document: {} ({})".format(document.prefix, document.relpath)
-        )
+    # Import from file
+    if args.path:
+        if whole_tree:
+            msg = "importing tree from '{}'...".format(args.path)
+            utilities.show(msg, flush=True)
+            path = importer.import_(tree, args.path, ext)
+        else:
+            msg = "importing document {} from '{}'...".format(document, args.path)
+            utilities.show(msg, flush=True)
+            path = importer.import_(document, args.path, ext)
+        if path:
+            utilities.show("imported: {}".format(path))
+
+    # Or, read from standard input
     else:
-        assert item
-        utilities.show("imported item: {} ({})".format(item.uid, item.relpath))
+        if whole_tree:
+            error("only single documents can be imported from standard input")
+        for line in importer.import_lines(document, ext):
+            utilities.show(line)
 
     return True
 
