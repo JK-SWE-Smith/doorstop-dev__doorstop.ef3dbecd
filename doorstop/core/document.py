@@ -782,7 +782,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             if item.level in levels:
                 levels[item.level].append(item)
             else:
-                levels[item.level] = [item]
+                pass
         # Reorder levels
         for level, items_at_level in levels.items():
             # Reorder items at this level
