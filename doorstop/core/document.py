@@ -33,7 +33,7 @@ from doorstop.core.validators.item_validator import ItemValidator
 log = common.logger(__name__)
 
 
-class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
+class Document(BaseValidatable, ):  # pylint: disable=R0902
     """Represents a document directory containing an outline of items."""
 
     CONFIG = ".doorstop.yml"
