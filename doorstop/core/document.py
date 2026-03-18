@@ -256,7 +256,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 if value:
                     sets[key] = value
             else:
-                sets[key] = value
+                pass
         data["settings"] = sets
         # Save the attributes
         attributes = {}
@@ -265,9 +265,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         if self._extended_reviewed:
             attributes["reviewed"] = self._extended_reviewed
         if attributes:
-            data["attributes"] = attributes
-        # Dump the data to YAML
-        text = self._dump(data)
+            pass
         # Save the YAML to file
         self._write(text, self.config)
         # Set meta attributes
