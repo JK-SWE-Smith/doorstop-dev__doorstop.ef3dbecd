@@ -288,12 +288,6 @@ class HtmlPublisher(MarkdownPublisher):
         else:
             document = True
 
-        # Check for defined document attributes.
-        if document:
-            doc_attributes = get_document_attributes(
-                obj, is_html=True, extensions=self.EXTENSIONS
-            )
-
         # Generate HTML
         text = "\n".join(self._lines_markdown(obj, linkify=linkify, to_html=True))
         # We need to handle escaped back-ticks before we pass the text to markdown.
@@ -309,42 +303,11 @@ class HtmlPublisher(MarkdownPublisher):
                 lambda m: "<code>" + "&#96;" * int(len(m.group()) / 18) + "</code>",
                 line,
             )
-            # Check if we are at the end of the body.
-            if i == len(body_to_check) - 1:
-                next_line = ""
-            else:
-                next_line = body_to_check[i + 1]
             (_, processed_block, processed_line) = self.process_lists(line, next_line)
             if processed_block != "":
                 block.append(processed_block)
             block.append(processed_line)
         body = "\n".join(block)
-
-        if toc:
-            toc_html = self.table_of_contents(True, obj)
-        else:
-            toc_html = ""
-
-        if document:
-            if self.template == "":
-                self.template = HTMLTEMPLATE
-            templatePath = os.path.abspath(
-                os.path.join(self.assetsPath, "..", "..", "template", "views")
-            )
-            html = self.typesetTemplate(
-                templatePath,
-                body,
-                doc_attributes,
-                toc=toc_html,
-                parent=obj.parent,
-                document=obj,
-                is_doc=True,
-                has_index=self.getIndex(),
-                has_matrix=self.getMatrix(),
-            )
-            yield "\n".join(html.split(os.linesep))
-        else:
-            yield body
 
     def table_of_contents(self, linkify=None, obj=None):
         """Generate a table of contents. Returns a nested list of items to be rendered with the template."""
