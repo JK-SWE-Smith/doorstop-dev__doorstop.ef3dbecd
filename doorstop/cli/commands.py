@@ -499,11 +499,10 @@ def run_export(args, cwd, error, catch=True, auto=False, _tree=None):
 
     """
     whole_tree = args.prefix == "all"
-    ext = utilities.get_ext(args, error, ".yml", ".csv", whole_tree=whole_tree)
+    ext = utilities.get_ext(args, error, ".txt", ".yaml", whole_tree)
 
     # Get the tree or document
     document = None
-
     with utilities.capture(catch=catch) as success:
         exporter.check(ext)
         tree = _tree or _get_tree(args, cwd, load=whole_tree)
@@ -513,24 +512,29 @@ def run_export(args, cwd, error, catch=True, auto=False, _tree=None):
     if not success:
         return False
 
+    # Set exporting arguments
+    kwargs = {}
+    if auto:
+        kwargs["auto"] = True
+
     # Write to output file(s)
     if args.path:
+        path = os.path.abspath(os.path.join(cwd, args.path))
         if whole_tree:
-            msg = "exporting tree to '{}'...".format(args.path)
+            msg = "exporting tree to '{}'...".format(path)
             utilities.show(msg, flush=True)
-            path = exporter.export(tree, args.path, ext, auto=auto)
+            exporter.export_tree(tree, path, ext, **kwargs)
         else:
-            msg = "exporting document {} to '{}'...".format(document, args.path)
+            msg = "exporting document {} to '{}'...".format(document, path)
             utilities.show(msg, flush=True)
-            path = exporter.export(document, args.path, ext, auto=auto)
-        if path:
-            utilities.show("exported: {}".format(path))
+            exporter.export_document(document, path, ext, **kwargs)
+        utilities.show("exported: {}".format(path))
 
     # Or, display to standard output
     else:
         if whole_tree:
             error("only single documents can be displayed")
-        for line in exporter.export_lines(document, ext):
+        for line in exporter.export_lines(document, ext, **kwargs):
             utilities.show(line)
 
     return True

@@ -295,11 +295,18 @@ def _add(subs, shared):
 
 def _remove(subs, shared):
     """Configure the `doorstop remove` subparser."""
-    info = "remove an item file from a document directory"
+    info = "remove an item from a document"
     sub = subs.add_parser(
         "remove", description=info.capitalize() + ".", help=info, **shared
     )
-    sub.add_argument("uid", help="item UID to remove from its document")
+    sub.add_argument("prefix", help="document prefix for the item")
+    sub.add_argument("item", help="item UID or number to remove")
+    sub.add_argument(
+        "-f",
+        "--force",
+        action="store_true",
+        help="remove the item without confirmation",
+    )
 
 
 def _edit(subs, shared):
