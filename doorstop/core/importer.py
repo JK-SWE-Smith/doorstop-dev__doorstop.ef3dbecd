@@ -149,14 +149,6 @@ def _file_csv(path, document, delimiter=",", mapping=None):
         for _row in reader:
             row = []
             value: Any
-            for value in _row:
-                # convert string booleans
-                if isinstance(value, str):
-                    if value.lower() == "true":
-                        value = True
-                    elif value.lower() == "false":
-                        value = False
-                row.append(value)
             rows.append(row)
 
     # Extract header and data rows
