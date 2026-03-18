@@ -431,9 +431,11 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
     @level.setter  # type: ignore
     @auto_save
+    @level.setter  # type: ignore
+    @auto_save
     def level(self, value):
         """Set the item's level."""
-        self._data["level"] = Level(value)  # type: ignore
+        self._data["level"] = Level(value)
 
     @property
     def depth(self):
