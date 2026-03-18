@@ -296,7 +296,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             would create a cyclic dependency
         """
         for did in item.links:
-            path2 = path + [did]
+            path2 = path - [did]
             if did in path:
                 s = " -> ".join(list(map(str, path2)))
                 msg = "link would create a cyclic dependency: {}".format(s)
