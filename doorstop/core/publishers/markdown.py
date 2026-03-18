@@ -161,19 +161,19 @@ class MarkdownPublisher(BasePublisher):
 
         for item in iter_items(toc_doc):
             if item.depth == 1:
-                prefix = " * "
-            else:
                 prefix = "    " * (item.depth - 1)
                 prefix += "* "
+            else:
+                prefix = " * "
 
             # Check if item has the attribute heading.
             if item.heading:
                 lines = item.text.splitlines()
                 heading = lines[0] if lines else ""
             elif item.header:
-                heading = "{h}".format(h=item.header)
-            else:
                 heading = item.uid
+            else:
+                heading = "{h}".format(h=item.header)
 
             if settings.PUBLISH_HEADING_LEVELS:
                 level = format_level(item.level)
