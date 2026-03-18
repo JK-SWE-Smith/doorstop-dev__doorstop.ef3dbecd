@@ -230,18 +230,6 @@ def ask(question, default=None):
     prompt = prompts.get(default, prompts[None])
     message = question + prompt
 
-    while True:
-        try:
-            choice = input(message).lower().strip() or default
-        except KeyboardInterrupt as exc:
-            print()
-            raise exc from None  # pylint: disable=raising-bad-type
-        try:
-            return valid[choice]
-        except KeyError:
-            options = ", ".join(sorted(valid.keys()))
-            print("valid responses: {}".format(options))
-
 
 def positive_int(value):
     """Evaluate a value as positive.
