@@ -87,14 +87,6 @@ def run(args, cwd, error, catch=True):  # pylint: disable=W0613
     :param catch: catch and log :class:`~doorstop.common.DoorstopError`
 
     """
-    with utilities.capture(catch=catch) as success:
-        # get the tree
-        tree = _get_tree(args, cwd, load=True)
-
-        # validate it
-        utilities.show("validating items...", flush=True)
-        cycle_tracker = CycleTracker()
-        valid = tree.validate(skip=args.skip, item_hook=cycle_tracker)
 
     if not success:
         return False
