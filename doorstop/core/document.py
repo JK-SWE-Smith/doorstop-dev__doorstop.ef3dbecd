@@ -78,9 +78,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         self._itered = False
         self.children: List[Document] = []
 
-        if not self._data["itemformat"]:
-            self._data["itemformat"] = Item.DEFAULT_ITEMFORMAT
-
     def __repr__(self):
         return "Document('{}')".format(self.path)
 
