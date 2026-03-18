@@ -359,15 +359,19 @@ def run_unlink(args, cwd, _, catch=True):
         # get the tree
         tree = _get_tree(args, cwd)
 
-        # unlink items
-        child, parent = tree.unlink_items(args.child, args.parent)
+        # find the item
+        item = tree.find_item(args.uid)
+
+        # unlink the item from its parent(s)
+        item.unlink(args.parent)
 
     if not success:
         return False
 
-    msg = "unlinked items: {} ({}) -> {} ({})".format(
-        child.uid, child.relpath, parent.uid, parent.relpath
-    )
+    if args.parent:
+        msg = "unlinked item: {} from {}".format(item.uid, args.parent)
+    else:
+        msg = "unlinked item: {} from all parents".format(item.uid)
     utilities.show(msg)
 
     return True
