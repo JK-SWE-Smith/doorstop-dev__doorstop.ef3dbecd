@@ -146,13 +146,6 @@ class MarkdownPublisher(BasePublisher):
         else:
             return str(item.uid)  # if not `Item`, assume this is an `UnknownItem`
 
-    def format_label_links(self, label, links, linkify):
-        """Join a string of label and links with formatting."""
-        if linkify:
-            return "*{lb}* {ls}".format(lb=label, ls=links)
-        else:
-            return "*{lb} {ls}*".format(lb=label, ls=links)
-
     def table_of_contents(self, linkify=None, obj=None):
         """Generate a table of contents for a Markdown document."""
 
@@ -316,7 +309,7 @@ class MarkdownPublisher(BasePublisher):
                     yield "| {} | {} |".format(attr, item.attribute(attr))
                 yield ""
 
-            yield ""  # break between items
+            yield ""
 
 
 def clean_link(uid):
