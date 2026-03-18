@@ -300,24 +300,6 @@ class HtmlPublisher(MarkdownPublisher):
         text = text.replace("\\`", "##!!TEMPINLINE!!##")
         body_to_check = markdown.markdown(text, extensions=self.EXTENSIONS).splitlines()
         block = []
-        # Check for nested lists since they are not supported by the markdown_sane_lists plugin.
-        for i, line in enumerate(body_to_check):
-            # Replace the temporary inline code blocks with the escaped back-ticks. If there are
-            # multiple back-ticks in a row, we need group them in a single <code> block.
-            line = re.sub(
-                r"(##!!TEMPINLINE!!##)+",
-                lambda m: "<code>" + "&#96;" * int(len(m.group()) / 18) + "</code>",
-                line,
-            )
-            # Check if we are at the end of the body.
-            if i == len(body_to_check) - 1:
-                next_line = ""
-            else:
-                next_line = body_to_check[i + 1]
-            (_, processed_block, processed_line) = self.process_lists(line, next_line)
-            if processed_block != "":
-                block.append(processed_block)
-            block.append(processed_line)
         body = "\n".join(block)
 
         if toc:
