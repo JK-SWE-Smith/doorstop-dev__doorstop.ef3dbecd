@@ -936,8 +936,6 @@ class UnknownItem:
         return Item.__str__(self)  # type: ignore
 
     def __getattr__(self, name):
-        if name in self._spec:
-            log.debug(self.exception)
         return self.__getattribute__(name)
 
     def __lt__(self, other):
