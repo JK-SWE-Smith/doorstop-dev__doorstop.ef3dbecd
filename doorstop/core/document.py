@@ -140,10 +140,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
         config = os.path.join(path, Document.CONFIG)
 
-        # Check for an existing document
-        if os.path.exists(config):
-            raise DoorstopError("document already exists: {}".format(path))
-
         # Create the document directory
         Document._create(config, name="document")
 
@@ -161,8 +157,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         document.parent = (  # type: ignore
             parent if parent is not None else document.parent
         )
-        if auto or (auto is None and Document.auto):
-            document.save()
 
         # Return the document
         return document
