@@ -524,10 +524,13 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
     @property  # type: ignore
     @auto_load
+    @property  # type: ignore
+    @auto_load
     def cleared(self):
         """Indicate if no links are suspect."""
         for uid, item in self._get_parent_uid_and_item():
-            if uid.stamp != item.stamp():
+            uid_stamp = getattr(uid, 'stamp', None)
+            if uid_stamp != item.stamp():
                 return False
         return True
 
