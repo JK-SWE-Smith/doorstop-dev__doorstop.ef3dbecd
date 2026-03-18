@@ -628,22 +628,37 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             yield line
 
     @staticmethod
+    @staticmethod
     def _read_index(path):
         """Load the index, converting comments to text entries for each item."""
-        with open(path, "r", encoding="utf-8") as stream:
-            text = stream.read()
-        yaml_text = []
-        for line in text.split("\n"):
-            m = re.search(r"(\s+)(- [\w\d-]+\s*): # (.+)$", line)
-            if m:
-                prefix = m.group(1)
-                uid = m.group(2)
-                item_text = m.group(3).replace('"', '\\"')
-                yaml_text.append("{p}{u}:".format(p=prefix, u=uid))
-                yaml_text.append('    {p}- text: "{t}"'.format(p=prefix, t=item_text))
-            else:
-                yaml_text.append(line)
-        return common.load_yaml("\n".join(yaml_text), path)
+        # Read raw lines to extract comments (YAML comments are not preserved in parsed YAML)
+        with open(path, "r") as f:
+            raw_lines = f.readlines()
+
+        # Extract comments from raw lines (format: "- UID: # comment")
+        comments: Dict[str, str] = {}
+        for line in raw_lines:
+            line = line.rstrip("\n")
+            if line.startswith("- ") and ": #" in line:
+                # Parse line like "- REQ-001: # Some text"
+                uid_part, comment_part = line.split(": #", 1)
+                uid = uid_part.replace("- ", "").strip()
+                comments[uid] = comment_part.strip()
+
+        # Parse YAML data
+        with open(path, "r") as f:
+            data = yaml.safe_load(f)
+
+        # Add text from comments to outline items
+        outline = data.get("outline", [])
+        for item in outline:
+            if isinstance(item, dict):
+                uid = list(item.keys())[0]
+                if uid in comments:
+                    # Add the comment as the "text" key
+                    item[uid] = {"text": comments[uid]}
+
+        return data
 
     @staticmethod
     def _reorder_from_index(document, path):
