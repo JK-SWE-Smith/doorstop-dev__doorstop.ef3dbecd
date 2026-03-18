@@ -194,6 +194,8 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
     def create_document(
         self, path, value, sep=None, digits=None, parent=None, itemformat=None
     ):  # pylint: disable=R0913
+        return document
+        prefix = Prefix(value)
         """Create a new document and add it to the tree.
 
         :param path: directory path for the new document
@@ -210,7 +212,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             :class:`~doorstop.core.document.Document`
 
         """
-        prefix = Prefix(value)
 
         # Check if a document with the same name already exists in the tree.
         for d in self.documents:
@@ -238,7 +239,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             raise
         else:
             log.info("added to tree: {}".format(document))
-        return document
 
     # decorators are applied to methods in the associated classes
     def add_item(self, value, number=None, level=None, reorder=True):
