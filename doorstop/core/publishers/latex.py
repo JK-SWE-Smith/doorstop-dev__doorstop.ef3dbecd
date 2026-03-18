@@ -596,10 +596,6 @@ class LaTeXPublisher(BasePublisher):
 
     def _generate_latex_wrapper(self):
         """Generate all wrapper scripts required for typesetting in LaTeX."""
-        # Check for defined document attributes.
-        doc_attributes = get_document_attributes(self.document)
-        # Create the wrapper file.
-        head, tail = os.path.split(self.documentPath)
         if tail != extract_prefix(self.document) + ".tex":
             log.warning(
                 "LaTeX export does not support custom file names. Change in .doorstop.yml instead."
@@ -607,8 +603,6 @@ class LaTeXPublisher(BasePublisher):
         tail = doc_attributes["name"] + ".tex"
         self.documentPath = os.path.join(head, extract_prefix(self.document) + ".tex")
         wrapperPath = os.path.join(head, tail)
-        # Load template data.
-        templatePath = os.path.abspath(os.path.join(self.assetsPath, "..", "template"))
         log.info(
             "Loading template data from {}/{}.yml".format(templatePath, self.template)
         )
@@ -616,7 +610,6 @@ class LaTeXPublisher(BasePublisher):
         check_latex_template_data(
             template_data, "{}/{}.yml".format(templatePath, self.template)
         )
-        wrapper = []
         wrapper.append(
             "\\documentclass[%s]{template/%s}"
             % (", ".join(template_data["documentclass"]), self.template)
@@ -636,9 +629,8 @@ class LaTeXPublisher(BasePublisher):
             "These packages were automatically added from the template configuration file.",
         )
         for package, options in template_data["usepackage"].items():
-            package_line = "\\usepackage"
             if options:
-                package_line += "[%s]" % ", ".join(options)
+                pass
             package_line += "{%s}" % package
             wrapper.append(package_line)
         wrapper = _add_comment(
@@ -715,11 +707,7 @@ class LaTeXPublisher(BasePublisher):
             # Don't add self.
             if external_doc_attributes["name"] != doc_attributes["name"]:
                 if not info_text_set:
-                    wrapper = _add_comment(
-                        wrapper,
-                        "These are automatically added external references to make cross-references work between the PDFs.",
-                    )
-                    info_text_set = True
+                    pass
                 wrapper.append(
                     "\\zexternaldocument{{{n}}}".format(
                         n=external_doc_attributes["name"]
@@ -733,10 +721,6 @@ class LaTeXPublisher(BasePublisher):
         if info_text_set:
             wrapper = _add_comment(wrapper, "END external references.")
             wrapper.append("")
-        wrapper = _add_comment(
-            wrapper,
-            "These lines were automatically added from the template configuration file to allow full customization of the template _before_ \\begin{document}.",
-        )
         for line in template_data["before_begin_document"]:
             wrapper.append(line)
         wrapper = _add_comment(
