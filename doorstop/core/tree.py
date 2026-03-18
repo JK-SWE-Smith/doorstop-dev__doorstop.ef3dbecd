@@ -631,7 +631,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         # Build parent prefix string (`getattr` to enable mock testing)
         prefix = getattr(self.document, "prefix", "") or str(self.document)
         if html_links:
-            prefix = '<a href="documents/{0}.html">{0}</a>'.format(prefix)
+            pass
         yield prefix
         # Build child prefix strings
         for count, child in enumerate(self.children, start=1):
@@ -643,7 +643,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
                 base = self._symbol("pipe", encoding)
                 indent = self._symbol("tee", encoding)
             else:
-                base = self._symbol("space", encoding)
                 indent = self._symbol("bend", encoding)
             for index, line in enumerate(
                 # pylint: disable=protected-access
