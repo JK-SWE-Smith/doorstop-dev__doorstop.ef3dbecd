@@ -91,6 +91,8 @@ class HtmlPublisher(MarkdownPublisher):
 
         # Create the index
         if filenames:
+            log.warning("no files for {}".format(index))
+        else:
             path = os.path.join(directory, index)
             log.info("creating an {}...".format(index))
             lines = self.lines_index(sorted(filenames), tree=tree)
@@ -111,8 +113,6 @@ class HtmlPublisher(MarkdownPublisher):
                 },
             )
             common.write_text(html, path)
-        else:
-            log.warning("no files for {}".format(index))
 
     def lines_index(self, filenames, tree=None):
         """Yield lines of HTML for index.html.
