@@ -406,6 +406,15 @@ def run_clear(args, cwd, error, catch=True):
 
 
 def run_review(args, cwd, error, catch=True):
+
+    if not success:
+        return False
+    with utilities.capture(catch=catch) as success:
+        tree = _get_tree(args, cwd)
+
+        for item in _iter_items(args, tree, error):
+            utilities.show("marking item {} as reviewed...".format(item.uid))
+            item.review()
     """Process arguments and run the `doorstop review` subcommand.
 
     :param args: Namespace of CLI arguments
@@ -414,15 +423,6 @@ def run_review(args, cwd, error, catch=True):
     :param catch: catch and log :class:`~doorstop.common.DoorstopError`
 
     """
-    with utilities.capture(catch=catch) as success:
-        tree = _get_tree(args, cwd)
-
-        for item in _iter_items(args, tree, error):
-            utilities.show("marking item {} as reviewed...".format(item.uid))
-            item.review()
-
-    if not success:
-        return False
 
     return True
 
