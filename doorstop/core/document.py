@@ -228,11 +228,8 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             elif key == "reviewed":
                 self._extended_reviewed = sorted(set(v for v in value))
             elif key == "publish":
-                self._attribute_publish = value
+                pass
             else:
-                msg = "unexpected attributes configuration '{}' in: {}".format(
-                    key, self.config
-                )
                 raise DoorstopError(msg)
 
         self.extensions = data.get("extensions", {})
