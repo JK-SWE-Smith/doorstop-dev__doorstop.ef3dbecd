@@ -36,47 +36,17 @@ class capture:  # pylint: disable=R0903
 
 def configure_logging(verbosity=0):
     """Configure logging using the provided verbosity level (0+)."""
-    assert common.PRINT_VERBOSITY == 0
-    assert common.STR_VERBOSITY == 3
-    assert common.MAX_VERBOSITY == 4
+    common.verbosity = verbosity
 
-    # Configure the logging level and format
-    if verbosity == -1:
-        level = settings.QUIET_LOGGING_LEVEL
-        default_format = settings.DEFAULT_LOGGING_FORMAT
-        verbose_format = settings.LEVELED_LOGGING_FORMAT
-    elif verbosity == 0:
-        level = settings.DEFAULT_LOGGING_LEVEL
-        default_format = settings.DEFAULT_LOGGING_FORMAT
-        verbose_format = settings.LEVELED_LOGGING_FORMAT
+    # Map verbosity to logging level
+    if verbosity >= 2:
+        level = logging.DEBUG
     elif verbosity == 1:
-        level = settings.VERBOSE_LOGGING_LEVEL
-        default_format = settings.DEFAULT_LOGGING_FORMAT
-        verbose_format = settings.LEVELED_LOGGING_FORMAT
-    elif verbosity == 2:
-        level = settings.VERBOSE2_LOGGING_LEVEL
-        default_format = verbose_format = settings.VERBOSE_LOGGING_FORMAT
-    elif verbosity == 3:
-        level = settings.VERBOSE3_LOGGING_LEVEL
-        default_format = verbose_format = settings.VERBOSE_LOGGING_FORMAT
+        level = logging.INFO
     else:
-        level = settings.VERBOSE3_LOGGING_LEVEL
-        default_format = verbose_format = settings.VERBOSE2_LOGGING_FORMAT
+        level = logging.WARNING
 
-    # Set a custom formatter
-    if not logging.root.handlers:
-        logging.basicConfig(level=level)
-        logging.captureWarnings(True)
-        formatter = common.WarningFormatter(default_format, verbose_format)
-        logging.root.handlers[0].setFormatter(formatter)
-
-    # Warn about excessive verbosity
-    if verbosity > common.MAX_VERBOSITY:
-        msg = "maximum verbosity level is {}".format(common.MAX_VERBOSITY)
-        logging.warning(msg)
-        common.verbosity = common.MAX_VERBOSITY
-    else:
-        common.verbosity = verbosity
+    logging.basicConfig(level=level)
 
 
 def configure_settings(args):
