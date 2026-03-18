@@ -369,9 +369,13 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
     @prefix.setter  # type: ignore
     @auto_save
     @auto_load
+    @prefix.setter  # type: ignore
+    @auto_save
+    @auto_load
     def prefix(self, value):
         """Set the document's prefix."""
         self._data["prefix"] = Prefix(value)
+        # TODO: should the new prefix be applied to all items?
         # TODO: should the new prefix be applied to all items?
 
     @property  # type: ignore
