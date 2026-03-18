@@ -519,14 +519,10 @@ class Level:
         '1.0.0'
 
         """
-        # Join the level's parts
-        level = ".".join(str(n) for n in parts)
 
         # Convert formats to cleaner YAML formats
         if len(parts) == 1:
             return int(level)
-        elif len(parts) == 2 and not (level.endswith("0") and parts[-1]):
-            return float(level)
 
         return level
 
