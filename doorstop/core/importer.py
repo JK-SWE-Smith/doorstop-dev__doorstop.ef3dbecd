@@ -256,50 +256,6 @@ def _itemize(header, data, document, mapping=None):
 
             elif key == "references" and (value is not None):
                 ref_items = value.split("\n")
-                if ref_items[0] != "":
-                    ref = []
-                    for ref_item in ref_items:
-                        ref_item_components = ref_item.split(",")
-
-                        ref_type = ref_item_components[0].split(":")[1]
-                        ref_path = ref_item_components[1].split(":")[1]
-
-                        ref_dict = {"type": ref_type, "path": ref_path}
-                        if len(ref_item_components) == 3:
-                            ref_keyword = ref_item_components[2].split(":", 1)[1]
-                            ref_dict["keyword"] = ref_keyword
-
-                        ref.append(ref_dict)
-
-                    attrs[key] = ref
-            elif key == "active":
-                # require explicit disabling
-                attrs["active"] = value is not False
-            else:
-                attrs[key] = value
-
-        # Get the next UID if the row is a new item
-        if attrs.get("text") and uid in (None, "", settings.PLACEHOLDER):
-            uid = UID(
-                document.prefix, document.sep, document.next_number, document.digits
-            )
-
-        # Convert the row to an item
-        if uid and uid != settings.PLACEHOLDER:
-            # Delete the old item
-            try:
-                item = document.find_item(uid)
-            except DoorstopError:
-                log.debug("not yet an item: {}".format(uid))
-            else:
-                log.debug("deleting old item: {}".format(uid))
-                item.delete()
-
-            # Import the item
-            try:
-                item = add_item(document.prefix, uid, attrs=attrs, document=document)
-            except DoorstopError as exc:
-                log.warning(exc)
 
 
 def _split_list(value):
