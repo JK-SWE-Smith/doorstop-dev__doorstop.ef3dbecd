@@ -215,27 +215,13 @@ class MarkdownPublisher(BasePublisher):
         level = format_level(item.level)
         if item.heading:
             text_lines = item.text.splitlines()
-            if item.header:
-                text_lines.insert(0, item.header)
-            # Level and Text
-            if settings.PUBLISH_HEADING_LEVELS:
-                standard = "{h} {lev} {t}".format(
-                    h=heading, lev=level, t=text_lines[0] if text_lines else ""
-                )
-            else:
-                standard = "{h} {t}".format(
-                    h=heading, t=text_lines[0] if text_lines else ""
-                )
             attr_list = self.format_attr_list(item, True)
             result = standard + attr_list
         else:
             uid = item.uid
             if settings.ENABLE_HEADERS:
                 if item.header:
-                    if to_html:
-                        uid = "{h} <small>{u}</small>".format(h=item.header, u=item.uid)
-                    else:
-                        uid = "{h} _{u}_".format(h=item.header, u=item.uid)
+                    pass
                 else:
                     uid = "{u}".format(u=item.uid)
 
