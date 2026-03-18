@@ -137,42 +137,31 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             cannot yet be placed
 
         """
-        log.debug("trying to add {}...".format(document))
-        if not self.document:  # tree is empty
-            if document.parent:
-                msg = "unknown parent for {}: {}".format(document, document.parent)
-                raise DoorstopError(msg)
+        # If the tree is empty, this document becomes the root
+        if self.document is None:
             self.document = document
-
-        elif document.parent:  # tree has documents, document has parent
-            if document.parent.lower() == self.document.prefix.lower():
-                # Current document is the parent
-                node = Tree(document, self)
-                self.children.append(node)
-
-            else:
-                # Search for the parent
-                for child in self.children:
-                    try:
-                        child._place(document)  # pylint: disable=W0212
-                    except DoorstopError:
-                        pass  # the error is raised later
-                    else:
-                        break
-                else:
-                    msg = "unknown parent for {}: {}".format(document, document.parent)
-                    raise DoorstopError(msg)
-
-        else:  # tree has documents, but no parent specified for document
-            msg = "no parent specified for {}".format(document)
-            log.info(msg)
-            prefixes = ", ".join(document.prefix for document in self)
-            log.info("parent options: {}".format(prefixes))
-            raise DoorstopError(msg)
-
-        for document2 in self:
-            children = self._get_prefix_of_children(document2)
-            document2.children = children
+            return
+    
+        # Find the parent document in the tree
+        parent_prefix = document.parent
+    
+        # Search for the parent in the tree
+        def find_parent(tree):
+            if tree.document is not None and tree.document.prefix == parent_prefix:
+                return tree
+            for child in tree.children:
+                result = find_parent(child)
+                if result is not None:
+                    return result
+            return None
+    
+        parent_tree = find_parent(self)
+    
+        if parent_tree is None:
+            raise DoorstopError("parent document not found: {}".format(parent_prefix))
+    
+        # Add the document as a child of the parent
+        parent_tree.children.append(Tree(document, parent=parent_tree))
 
     # attributes #############################################################
 
