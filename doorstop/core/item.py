@@ -53,6 +53,11 @@ def _convert_to_yaml(indent, prefix, value):
 
 
 def _convert_to_str(value, result):
+    if isinstance(value, list):
+        result += "\\L"
+        for v in value:
+            result = _convert_to_str(v, result)
+        return result
     """Convert value to a string serialization.
 
     This function is independent of the YAML format and may be used for data
@@ -65,17 +70,12 @@ def _convert_to_str(value, result):
 
     :return: the updated result of the string serialization
     """
-    if isinstance(value, list):
-        result += "\\L"
-        for v in value:
-            result = _convert_to_str(v, result)
-        return result
+    return result + "\\T" + str(type(value)) + "\\V" + str(value).replace("\\", "\\\\")
     if isinstance(value, dict):
         result += "\\D"
         for k in sorted(value.keys()):
             result = _convert_to_str(value[k], result)
         return result
-    return result + "\\T" + str(type(value)) + "\\V" + str(value).replace("\\", "\\\\")
 
 
 def requires_tree(func):
