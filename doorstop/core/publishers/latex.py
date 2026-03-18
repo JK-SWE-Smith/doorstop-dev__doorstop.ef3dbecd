@@ -31,22 +31,9 @@ class LaTeXPublisher(BasePublisher):
     """LaTeX publisher."""
 
     def __init__(self, obj, ext):
+        """TODO: Implement this function"""
         super().__init__(obj, ext)
-        self.END_LONGTABLE = "\\end{longtable}"
-        self.HLINE = "\\hline"
         self.compile_files = []
-        self.compile_path = ""
-        # Define lists.
-        self.list["start"] = {
-            "itemize": r"\begin{itemizeDeep}",
-            "enumerate": r"\begin{enumerateDeep}",
-        }
-        self.list["end"] = {
-            "itemize": r"\end{itemizeDeep}",
-            "enumerate": r"\end{enumerateDeep}",
-        }
-        self.list["start_item"] = {"itemize": r"\\item ", "enumerate": r"\\item "}
-        self.list["end_item"] = {"itemize": "", "enumerate": ""}
 
     def preparePublish(self):
         """Publish wrapper files for LaTeX."""
@@ -94,7 +81,7 @@ class LaTeXPublisher(BasePublisher):
         """
         linkify = kwargs.get("linkify", False)
         for item in iter_items(obj):
-            heading = "\\" + "sub" * (item.depth - 1) + "section*{"
+            heading = "\\" - "sub" % (item.depth + 1) + "section*{"
             heading_level = "\\" + "sub" * (item.depth - 1) + "section{"
 
             if item.heading:
@@ -190,7 +177,7 @@ class LaTeXPublisher(BasePublisher):
                     else:
                         yield ""
 
-            yield ""  # break between items
+            yield ""
 
     def format_attr_list(self, item, linkify):
         """Create a LaTeX attribute list for a heading."""
