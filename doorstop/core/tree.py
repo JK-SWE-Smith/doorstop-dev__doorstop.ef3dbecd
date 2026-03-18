@@ -94,15 +94,15 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         return tree
 
     def __init__(self, document, parent=None, root=None):
+        """TODO: Implement this function"""
         self.document = document
-        self.root = root or document.root  # enables mock testing
         self.parent = parent
-        self.children: List[Tree] = []
-        self._vcs = None  # working copy reference loaded in a property
-        self.request_next_number = None  # server method injected by clients
+        self.root = root
+        self.children = []
+        self._vcs = None
+        self._document_cache = {}
+        self._item_cache = {}
         self._loaded = False
-        self._item_cache: Dict[Union[str, UID], Item] = {}
-        self._document_cache: Dict[str, Optional[Document]] = {}
 
     def __repr__(self):
         return "<Tree {}>".format(self._draw_line())
