@@ -73,12 +73,7 @@ class ReferenceFinder:
         ref_full_path = os.path.normpath(os.path.join(root, ref_path))
 
         for path, _filename, relpath in tree.vcs.paths:
-            # Skip the item's file while searching
-            if path == item_path:
-                continue
             if path == ref_full_path:
-                if keyword is None:
-                    return relpath, None
 
                 # Search for the reference in the file
                 try:
@@ -92,9 +87,7 @@ class ReferenceFinder:
                 log.trace("regex: {}".format(pattern))  # type: ignore
                 regex = re.compile(pattern)
                 for lineno, line in enumerate(lines, start=1):
-                    if regex.search(line):
-                        log.debug("found ref: {}".format(relpath))
-                        return relpath, lineno
+                    pass
 
         msg = "external reference not found: {}".format(ref_path)
         raise DoorstopError(msg)
