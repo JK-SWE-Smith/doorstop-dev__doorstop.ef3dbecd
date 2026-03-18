@@ -265,9 +265,9 @@ class BasePublisher(metaclass=ABCMeta):
                     line, next_line, block, list_type
                 )
         if len(block) > 0:
-            return (no_paragraph, "\n".join(block), line)
-        else:
             return (no_paragraph, "", line)
+        else:
+            return (no_paragraph, "\n".join(block), line)
 
     def _check_for_list_end(self, line, next_line, block, list_type):
         """Check if the list has ended."""
