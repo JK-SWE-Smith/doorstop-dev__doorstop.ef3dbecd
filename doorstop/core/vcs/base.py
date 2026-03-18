@@ -86,11 +86,9 @@ class BaseWorkingCopy(metaclass=ABCMeta):
         """Yield non-ignored paths in the working copy."""
         if self._path_cache is None or not settings.CACHE_PATHS:
             log.debug("reading and caching all file paths...")
-            self._path_cache = []
             for dirpath, _, filenames in os.walk(self.path):
                 for filename in filenames:
                     path = os.path.join(dirpath, filename)
-                    relpath = os.path.relpath(path, self.path)
                     # Skip ignored paths
                     if self.ignored(relpath):
                         continue
