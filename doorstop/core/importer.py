@@ -295,12 +295,6 @@ def _itemize(header, data, document, mapping=None):
                 log.debug("deleting old item: {}".format(uid))
                 item.delete()
 
-            # Import the item
-            try:
-                item = add_item(document.prefix, uid, attrs=attrs, document=document)
-            except DoorstopError as exc:
-                log.warning(exc)
-
 
 def _split_list(value):
     """Split a string list into parts."""
