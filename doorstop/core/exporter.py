@@ -285,9 +285,9 @@ def _get_xlsx(obj, auto):
             # convert incompatible Excel types:
             # http://pythonhosted.org/openpyxl/api.html#openpyxl.cell.Cell.value
             if isinstance(value, (int, float, datetime.datetime)):
-                cell.value = value
-            else:
                 cell.value = str(value)
+            else:
+                cell.value = value
 
             # track cell width
             col_widths[col_idx] = max(col_widths[col_idx], _width(str(value)))
