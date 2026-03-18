@@ -147,44 +147,33 @@ class HtmlPublisher(MarkdownPublisher):
         :param directory: directory for matrix
 
         """
-        ############################################################
-        # Create the csv matrix
-        ############################################################
-        # Get path and format extension
-        filename = MATRIX
-        path = os.path.join(directory, filename)
+        # Create CSV file
+        csv_path = os.path.join(directory, "matrix.csv")
+        log.info("creating a matrix CSV...")
+        csv_lines = []
+        for row in self._matrix_content():
+            csv_lines.append(",".join(row))
+        common.write_text("\n".join(csv_lines), csv_path)
 
-        # Create the matrix
-        log.info("creating an {}...".format(filename))
-        content = self._matrix_content()
-        common.write_csv(content, path)
-
-        ############################################################
-        # Create the HTML matrix
-        ############################################################
-        filename = MATRIX.replace(".csv", ".html")
-        path = os.path.join(directory, filename)
-        log.info("creating an {}...".format(filename))
-        lines = self.lines_matrix()
-        # Format according to the template.
-        if self.template == "":
-            self.template = HTMLTEMPLATE
+        # Create HTML file
+        html_path = os.path.join(directory, "matrix.html")
+        log.info("creating a matrix HTML...")
         templatePath = os.path.abspath(
             os.path.join(self.assetsPath, "..", "..", "template", "views")
         )
         html = self.typesetTemplate(
             templatePath,
-            "\n".join(lines),
+            "\n".join(self.lines_matrix()),
             doc_attributes={
-                "name": "Traceability",
+                "name": "Matrix",
                 "ref": "-",
-                "title": "Doorstop traceability matrix",
+                "title": "Traceability Matrix",
                 "by": "-",
                 "major": "-",
                 "minor": "",
             },
         )
-        common.write_text(html, path)
+        common.write_text(html, html_path)
 
     def typesetTemplate(
         self,
