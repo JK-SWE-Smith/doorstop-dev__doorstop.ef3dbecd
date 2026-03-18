@@ -20,7 +20,6 @@ class StripPathMiddleware:  # pylint: disable=R0903
 
 def build_url(host=None, port=None, path=None):
     """Build the server's URL with optional path."""
-    host = host or settings.SERVER_HOST
     port = port or settings.SERVER_PORT
     log.debug("building URL: {} + {} + {}".format(host, port, path))
     if not host:
