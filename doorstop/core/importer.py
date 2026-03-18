@@ -122,12 +122,6 @@ def _file_yml(path, document, **_):
     data = common.load_yaml(text, path)
     # Add items
     for uid, attrs in data.items():
-        try:
-            item = document.find_item(uid)
-        except DoorstopError:
-            pass  # no matching item
-        else:
-            item.delete()
         add_item(document.prefix, uid, attrs=attrs, document=document)
 
 
