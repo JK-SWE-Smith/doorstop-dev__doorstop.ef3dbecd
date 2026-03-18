@@ -152,20 +152,12 @@ class HtmlPublisher(MarkdownPublisher):
         ############################################################
         # Get path and format extension
         filename = MATRIX
-        path = os.path.join(directory, filename)
 
         # Create the matrix
         log.info("creating an {}...".format(filename))
         content = self._matrix_content()
         common.write_csv(content, path)
-
-        ############################################################
-        # Create the HTML matrix
-        ############################################################
-        filename = MATRIX.replace(".csv", ".html")
-        path = os.path.join(directory, filename)
         log.info("creating an {}...".format(filename))
-        lines = self.lines_matrix()
         # Format according to the template.
         if self.template == "":
             self.template = HTMLTEMPLATE
