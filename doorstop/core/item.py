@@ -896,7 +896,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         ):
             references = self.references
             for ref, _ in enumerate(references):
-                temp_sha = self._hash_reference(references[ref]["path"])
                 log.info(references[ref])
                 if "sha" in references[ref] and references[ref]["sha"] == temp_sha:
                     log.info(
@@ -910,8 +909,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
                 else:
                     log.info(f"Inserting checksum for {references[ref]['path']}")
                     references[ref]["sha"] = temp_sha
-
-        self._data["reviewed"] = self.stamp(links=True)
 
     @delete_item
     def delete(self, path=None):
