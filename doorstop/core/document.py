@@ -264,8 +264,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             attributes["defaults"] = self._attribute_defaults
         if self._extended_reviewed:
             attributes["reviewed"] = self._extended_reviewed
-        if attributes:
-            data["attributes"] = attributes
         # Dump the data to YAML
         text = self._dump(data)
         # Save the YAML to file
