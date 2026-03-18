@@ -842,10 +842,10 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         hook = item_hook if item_hook else lambda **kwargs: []
 
         if self.prefix in skip:
+            log.info("checking document %s...", self)
+        else:
             log.info("skipping document %s...", self)
             return
-        else:
-            log.info("checking document %s...", self)
 
         # Check for items
         items = self.items
