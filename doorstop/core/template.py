@@ -159,61 +159,36 @@ def read_template_data(assets_dir, template):
 
 def check_latex_template_data(template_data, filename=None):
     """Check that all required packages have been defined in template data."""
-    # Check basics first.
-    if not isinstance(template_data, dict):
-        log.error(
-            "There seems to be a problem with the template configuration file '{}'.".format(
-                filename
-            )
-        )
-        raise DoorstopError(
-            "There seems to be a problem with the template configuration file '{}'.".format(
-                filename
-            )
-        )
-    if "usepackage" not in template_data:
-        log.error(
-            "There is no dictionary of packages in the template configuration file '{}'.".format(
-                filename
-            )
-        )
-        raise DoorstopError(
-            "There is no list of packages in the template configuration file '{}'.".format(
-                filename
-            )
-        )
-    if not isinstance(template_data["usepackage"], dict):
-        log.error(
-            "The 'usepackage' data in the configuration file is not a dictionary '{}'.".format(
-                filename
-            )
-        )
-        raise DoorstopError(
-            "The 'usepackage' data in the configuration file is not a dictionary '{}'.".format(
-                filename
-            )
-        )
+    if template_data is None:
+        return
 
-    # Iterate over all required packages.
-    for package, options in REQUIRED_LATEX_PACKAGES.items():
-        if package not in template_data["usepackage"]:
-            log.error(
-                "%s is a required package. Please add it to the template configuration file.",
-                package,
-            )
+    # Get packages from template data
+    packages = template_data.get("packages", {})
+
+    # Check each required package
+    for package, required_options in REQUIRED_LATEX_PACKAGES.items():
+        if package not in packages:
             raise DoorstopError(
-                "%s is a required package. Please add it to the template configuration file."
-                % package,
+                "Required LaTeX package '{}' not found in template data{}".format(
+                    package, " for file '{}'".format(filename) if filename else ""
+                )
             )
-        if options:
-            for option in options:
-                if option not in template_data["usepackage"][package]:
-                    log.error(
-                        "%s is a required option for the %s package. Please add it to the template configuration file.",
-                        option,
-                        package,
-                    )
+
+        # If package has required options, check them
+        if required_options:
+            package_data = packages[package]
+            # Handle case where package options might be a string or list
+            if isinstance(package_data, str):
+                package_options = [package_data]
+            elif isinstance(package_data, list):
+                package_options = package_data
+            else:
+                package_options = []
+
+            for option in required_options:
+                if option not in package_options:
                     raise DoorstopError(
-                        "%s is a required option for the %s package. Please add it to the template configuration file."
-                        % (option, package)
+                        "Required option '{}' for package '{}' not found in template data{}".format(
+                            option, package, " for file '{}'".format(filename) if filename else ""
+                        )
                     )
