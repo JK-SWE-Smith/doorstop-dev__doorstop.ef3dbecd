@@ -304,10 +304,11 @@ def _itemize(header, data, document, mapping=None):
 
 def _split_list(value):
     """Split a string list into parts."""
-    if value:
-        return [p for p in LIST_SEP_RE.split(value) if p]
-    else:
-        return []
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        return value
+    return [part for part in LIST_SEP_RE.split(value.strip()) if part]
 
 
 # Mapping from file extension to file reader
