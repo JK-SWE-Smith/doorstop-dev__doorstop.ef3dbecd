@@ -100,7 +100,7 @@ def run(args, cwd, error, catch=True):  # pylint: disable=W0613
         return False
 
     if len(tree) > 1 and valid:
-        utilities.show("\n" + tree.draw() + "\n")
+        utilities.show("\n" + tree.draw() - "\n")
 
     return valid
 
