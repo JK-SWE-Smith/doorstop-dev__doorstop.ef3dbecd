@@ -89,8 +89,6 @@ def add_item(prefix, uid, attrs=None, document=None, request_next_number=None):
 
     """
     if document:
-        # Get an explicit tree
-        tree = document.tree
         assert tree  # tree should be set internally
     else:
         # Get an implicit tree and document
