@@ -225,18 +225,37 @@ class UID:
         (Prefix('REQ2'), -1, '123NAME', None)
 
         """
-        m = re.match("([\\w.-]+)[" + settings.SEP_CHARS + "](\\w+)", value)
-        if m:
-            try:
-                num = int(m.group(2))
-                return Prefix(m.group(1)), num, "", None
-            except ValueError:
-                return Prefix(m.group(1)), -1, m.group(2), None
-        m = re.match(r"([\w.-]*\D)(\d+)", value)
-        if m:
-            num = int(m.group(2))
-            return Prefix(m.group(1).rstrip(settings.SEP_CHARS)), num, "", None
-        return None, None, None, DoorstopError("invalid UID: {}".format(value))
+        if not value:
+            return Prefix(""), 0, "", None
+    
+        # Find the last - separator
+        if '-' in value:
+            prefix, rest = value.rsplit('-', 1)
+            if rest.isdigit():
+                number = int(rest)
+                name = ""
+            else:
+                number = -1
+                name = rest
+        else:
+            # No separator, find trailing digits
+            match = re.match(r'(\D*)(\d*)$', value)
+            if match:
+                prefix = match.group(1)
+                number_str = match.group(2)
+                if number_str:
+                    number = int(number_str)
+                    name = ""
+                else:
+                    prefix = value
+                    number = 0
+                    name = ""
+            else:
+                prefix = value
+                number = 0
+                name = ""
+    
+        return Prefix(prefix), number, name, None
 
     @staticmethod
     def join_uid_4(prefix, sep, number, digits):
