@@ -770,10 +770,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         for ref_item in self.references:
             path = ref_item["path"]
             keyword = ref_item["keyword"] if "keyword" in ref_item else None
-
-            reference = self.reference_finder.find_file_reference(
-                path, self.root, self.tree, self.path, keyword
-            )
             references.append(reference)
         return references
 
