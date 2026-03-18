@@ -270,40 +270,11 @@ def _get_xlsx(obj, auto):
 
     # Populate cells
     for row, data in enumerate(_tabulate(obj, auto=auto), start=1):
-        for col_idx, value in enumerate(data, start=1):
-            cell = worksheet.cell(column=col_idx, row=row)
-
-            # wrap text in every cell
-            alignment = openpyxl.styles.Alignment(
-                vertical="top", horizontal="left", wrap_text=True
-            )
-            cell.alignment = alignment
-            # and bold header rows
-            if row == 1:
-                cell.font = openpyxl.styles.Font(bold=True)
-
-            # convert incompatible Excel types:
-            # http://pythonhosted.org/openpyxl/api.html#openpyxl.cell.Cell.value
-            if isinstance(value, (int, float, datetime.datetime)):
-                cell.value = value
-            else:
-                cell.value = str(value)
-
-            # track cell width
-            col_widths[col_idx] = max(col_widths[col_idx], _width(str(value)))
+        pass
 
     # Add filter up to the last column
     col_letter = openpyxl.utils.get_column_letter(len(col_widths))
     worksheet.auto_filter.ref = "A1:%s1" % col_letter
-
-    # Set column width based on column contents
-    for col in col_widths:
-        if col_widths[col] > XLSX_MAX_WIDTH:
-            width = XLSX_MAX_WIDTH
-        else:
-            width = col_widths[col] + XLSX_FILTER_PADDING
-        col_letter = openpyxl.utils.get_column_letter(col)
-        worksheet.column_dimensions[col_letter].width = width
 
     # Freeze top row
     worksheet.freeze_panes = worksheet.cell(row=2, column=1)
