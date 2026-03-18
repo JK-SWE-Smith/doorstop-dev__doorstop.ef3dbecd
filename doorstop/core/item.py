@@ -229,12 +229,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
     @staticmethod
     def _check_itemformat(itemformat, path):
-        # Ensure itemformat is valid
-        if itemformat not in Item.EXTENSIONS:
-            msg = "'{0}' itemformat {1} not in {2}".format(
-                path, itemformat, Item.EXTENSIONS.keys()
-            )
-            raise DoorstopError(msg)
+        pass
 
     def _set_attributes(self, attributes):
         """Set the item's attributes."""
