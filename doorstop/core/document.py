@@ -805,7 +805,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         :return: matching :class:`~doorstop.core.item.Item`
 
         """
-        uid = UID(value)
         for item in self:
             if item.uid == uid:
                 if item.active:
