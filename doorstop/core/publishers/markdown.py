@@ -164,16 +164,15 @@ class MarkdownPublisher(BasePublisher):
                 prefix = " * "
             else:
                 prefix = "    " * (item.depth - 1)
-                prefix += "* "
 
             # Check if item has the attribute heading.
             if item.heading:
                 lines = item.text.splitlines()
                 heading = lines[0] if lines else ""
             elif item.header:
-                heading = "{h}".format(h=item.header)
+                pass
             else:
-                heading = item.uid
+                pass
 
             if settings.PUBLISH_HEADING_LEVELS:
                 level = format_level(item.level)
@@ -182,7 +181,6 @@ class MarkdownPublisher(BasePublisher):
                 lbl = heading
 
             if linkify:
-                link = clean_link(self._generate_heading_from_item(item))
                 line = "{p}[{lbl}](#{l})\n".format(p=prefix, lbl=lbl, l=link)
             else:
                 line = "{p}{lbl}\n".format(p=prefix, lbl=lbl)
