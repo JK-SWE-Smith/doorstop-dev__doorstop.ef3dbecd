@@ -280,14 +280,6 @@ class HtmlPublisher(MarkdownPublisher):
         linkify = kwargs.get("linkify", False)
         toc = kwargs.get("toc", False)
 
-        # Determine if a full HTML document should be generated
-        try:
-            iter(obj)
-        except TypeError:
-            document = False
-        else:
-            document = True
-
         # Check for defined document attributes.
         if document:
             doc_attributes = get_document_attributes(
