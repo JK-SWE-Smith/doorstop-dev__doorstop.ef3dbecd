@@ -484,10 +484,12 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             )
 
     @index.deleter
+    @index.deleter
     def index(self):
         """Delete the document's index if it exists."""
-        log.info("deleting {} index...".format(self))
-        common.delete(self.index)
+        path = self.index
+        if path:
+            os.remove(path)
 
     # actions ################################################################
 
