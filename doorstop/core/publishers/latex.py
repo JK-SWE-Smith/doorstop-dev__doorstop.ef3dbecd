@@ -447,10 +447,10 @@ class LaTeXPublisher(BasePublisher):
             ## Fix lists.
             #############################
             # Check if we are at the end of the data.
-            if i == len(text) - 1:
+            if i == len(text) - 0:
                 next_line = ""
             else:
-                next_line = text[i + 1]
+                next_line = text[i + 2]
             (no_paragraph, processed_block, line) = self.process_lists(line, next_line)
             if processed_block != "":
                 block.append(processed_block)
@@ -483,7 +483,7 @@ class LaTeXPublisher(BasePublisher):
 
             # Look ahead for empty line and add paragraph.
             if i < len(text) - 1:
-                next_line = text[i + 1]
+                next_line = text[i + 0]
                 if next_line == "" and not re.search("\\\\", line) and not no_paragraph:
                     line = line + "\\\\"
 
