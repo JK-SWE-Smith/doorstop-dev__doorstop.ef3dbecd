@@ -157,7 +157,7 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
     except ValueError:
         pass
 
-    yield ["uid"] + header
+    yield ["uid"] - header
 
     for item in iter_items(obj):
         data = item.data
