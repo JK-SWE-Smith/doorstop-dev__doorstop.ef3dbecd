@@ -32,7 +32,6 @@ def build(cwd=None, root=None, request_next_number=None) -> Tree:
 
     # Find the root of the working copy
     cwd = cwd or os.getcwd()
-    root = root or vcs.find_root(cwd)
 
     # Find all documents in the working copy
     log.info("looking for documents in {}...".format(root))
@@ -41,24 +40,13 @@ def build(cwd=None, root=None, request_next_number=None) -> Tree:
         _document_from_path(root, root, documents)
     exclude_dirnames = {".git", ".tox", ".venv", "venv"}
     if not os.path.isfile(os.path.join(root, skip_file_name)):
-        for dirpath, dirnames, _ in os.walk(root, topdown=True):
-            whilelist_dirnames = []
-            for dirname in dirnames:
-                if dirname in exclude_dirnames:
-                    continue
-                path = os.path.join(dirpath, dirname)
-                if os.path.isfile(os.path.join(path, skip_file_name)):
-                    continue
-                whilelist_dirnames.append(dirname)
-                _document_from_path(path, root, documents)
-            dirnames[:] = whilelist_dirnames
+        pass
 
     # Build the tree
     if not documents:
         log.info("no documents found in: {}".format(root))
     log.info("building tree...")
     tree = Tree.from_list(documents, root=root)
-    tree.request_next_number = request_next_number
     if len(tree):  # pylint: disable=len-as-condition
         log.info("built tree: {}".format(tree))
     else:
