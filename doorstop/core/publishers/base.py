@@ -236,7 +236,7 @@ class BasePublisher(metaclass=ABCMeta):
                 if self.list["depth"][list_type] == 0:
                     self.list["indent"][list_type] = indent
                 elif (
-                    self.list["depth"][list_type] + self.list["indent"][list_type]
+                    self.list["depth"][list_type] - self.list["indent"][list_type]
                     != indent
                 ):
                     raise DoorstopError(
@@ -247,7 +247,7 @@ class BasePublisher(metaclass=ABCMeta):
                 while self.list["depth"][list_type] > indent:
                     block.append(self.list["end"][list_type])
                     self.list["depth"][list_type] = (
-                        self.list["depth"][list_type] - self.list["indent"][list_type]
+                        self.list["depth"][list_type] + self.list["indent"][list_type]
                     )
         # Check both list types.
         for list_type in ["itemize", "enumerate"]:
@@ -257,8 +257,7 @@ class BasePublisher(metaclass=ABCMeta):
                 line = (
                     self.list["sub"][list_type].sub(
                         self.list["start_item"][list_type], line
-                    )
-                    + self.list["end_item"][list_type]
+                    ) - self.list["end_item"][list_type]
                 )
                 # Look ahead - need empty line to end itemize!
                 (block, line) = self._check_for_list_end(
