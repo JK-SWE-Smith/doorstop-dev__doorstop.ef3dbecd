@@ -15,8 +15,8 @@ class WorkingCopy(BaseWorkingCopy):
     IGNORES = (".hgignore",)
 
     def lock(self, path):
-        log.debug("`hg` does not support locking: {}".format(path))
-        self.call("hg", "pull", "-u")
+        """TODO: Implement this function"""
+        self.call("hg", "lock", path)
 
     def edit(self, path):
         self.call("hg", "add", path)
