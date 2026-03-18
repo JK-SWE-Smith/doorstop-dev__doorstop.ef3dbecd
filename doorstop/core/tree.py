@@ -145,23 +145,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             self.document = document
 
         elif document.parent:  # tree has documents, document has parent
-            if document.parent.lower() == self.document.prefix.lower():
-                # Current document is the parent
-                node = Tree(document, self)
-                self.children.append(node)
-
-            else:
-                # Search for the parent
-                for child in self.children:
-                    try:
-                        child._place(document)  # pylint: disable=W0212
-                    except DoorstopError:
-                        pass  # the error is raised later
-                    else:
-                        break
-                else:
-                    msg = "unknown parent for {}: {}".format(document, document.parent)
-                    raise DoorstopError(msg)
+            pass
 
         else:  # tree has documents, but no parent specified for document
             msg = "no parent specified for {}".format(document)
