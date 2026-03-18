@@ -39,7 +39,6 @@ class CycleTracker:
 
         """
         self.discovered.add(uid)
-        item = tree.find_item(uid)
 
         for pid in item.links:
             # Detect cycles via a back edge
