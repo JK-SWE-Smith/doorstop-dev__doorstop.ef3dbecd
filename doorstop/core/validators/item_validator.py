@@ -24,21 +24,24 @@ class ItemValidator:
         :return: indication that the object is valid
 
         """
-        valid = True
-        # Display all issues
-        for issue in self.get_issues(
-            item, skip=skip, document_hook=document_hook, item_hook=item_hook
-        ):
-            if isinstance(issue, DoorstopInfo) and not settings.WARN_ALL:
-                log.info(issue)
-            elif isinstance(issue, DoorstopWarning) and not settings.ERROR_ALL:
-                log.warning(issue)
-            else:
-                assert isinstance(issue, DoorstopError)
-                log.error(issue)
-                valid = False
-        # Return the result
-        return valid
+        # Call document_hook if provided
+        if document_hook is not None:
+            for issue in document_hook(item.document):
+                if isinstance(issue, DoorstopError):
+                    return False
+
+        # Call item_hook if provided
+        if item_hook is not None:
+            for issue in item_hook(item):
+                if isinstance(issue, DoorstopError):
+                    return False
+
+        # Check for errors in the issues
+        for issue in self.get_issues(item, skip, document_hook, item_hook):
+            if isinstance(issue, DoorstopError):
+                return False
+
+        return True
 
     def get_issues(
         self, item, skip=None, document_hook=None, item_hook=None
@@ -82,10 +85,6 @@ class ItemValidator:
             except DoorstopError as exc:
                 yield exc
 
-        # Check links
-        if not item.normative and item.links:
-            yield DoorstopWarning("non-normative, but has links")
-
         # Check links against the document
         yield from self._get_issues_document(item, item.document, skip)
 
@@ -95,17 +94,6 @@ class ItemValidator:
 
             # Check links against both document and tree
             yield from self._get_issues_both(item, item.document, item.tree, skip)
-
-        # Check review status
-        if not item.reviewed:
-            if settings.CHECK_REVIEW_STATUS:
-                if not item.is_reviewed():
-                    if settings.REVIEW_NEW_ITEMS:
-                        item.review()
-                    else:
-                        yield DoorstopInfo("needs initial review")
-                else:
-                    yield DoorstopWarning("unreviewed changes")
 
         # Reformat the file
         if settings.REFORMAT:
