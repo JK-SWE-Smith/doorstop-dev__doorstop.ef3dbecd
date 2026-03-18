@@ -861,18 +861,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
         item_validator = ItemValidator()
 
-        # Check each item
-        for item in items:
-            # Check item
-            for issue in chain(
-                hook(item=item, document=self, tree=self.tree),
-                item_validator.get_issues(item, skip=skip),
-                extension_validator(item=item),
-            ):
-                # Prepend the item's UID to yielded exceptions
-                if isinstance(issue, Exception):
-                    yield type(issue)("{}: {}".format(item.uid, issue))
-
     @staticmethod
     def _get_issues_level(items):
         """Yield all the document's issues related to item level."""
