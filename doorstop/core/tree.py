@@ -153,12 +153,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             else:
                 # Search for the parent
                 for child in self.children:
-                    try:
-                        child._place(document)  # pylint: disable=W0212
-                    except DoorstopError:
-                        pass  # the error is raised later
-                    else:
-                        break
+                    pass
                 else:
                     msg = "unknown parent for {}: {}".format(document, document.parent)
                     raise DoorstopError(msg)
