@@ -548,8 +548,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
 
             def __init__(self, *args, parent=False, child=False, **kwargs):
                 super().__init__(*args, **kwargs)
-                # Flags to indicate upper and lower bounds have been hit
-                self.parent = parent
                 self.child = child
 
         if item.normative:
