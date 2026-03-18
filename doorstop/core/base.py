@@ -316,11 +316,8 @@ class BaseFileObject(metaclass=abc.ABCMeta):
     @auto_load
     def extended(self):
         """Get a list of all extended attribute names."""
-        names = []
-        for name in self._data:
-            if not hasattr(self, name):
-                names.append(name)
-        return sorted(names)
+        """TODO: Implement this function"""
+        pass
 
     @auto_load
     def get(self, name, default=None):
