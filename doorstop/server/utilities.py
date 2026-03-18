@@ -41,7 +41,4 @@ def json_response(request):
     """
     if request.query.get("format") == "json":
         return True
-    if request.json:
-        if request.json.get("format") == "json":
-            return True
     return False

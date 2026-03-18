@@ -319,21 +319,17 @@ def get_attrs(prefix, uid):
 
 
 @get("/documents/<prefix>/items/<uid>/attrs/<name>")
+@get("/documents/<prefix>/items/<uid>/attrs/<name>")
 def get_attr(prefix, uid, name):
     """Read an item's attribute value."""
     document = tree.find_document(prefix)
     item = document.find_item(uid)
-    value = item.data.get(name, None)
+    value = item.data.get(name)
     if utilities.json_response(request):
         data = {"value": value}
         return data
     else:
-        if isinstance(value, str):
-            return value
-        try:
-            return "<br>".join(str(e) for e in value)
-        except TypeError:
-            return str(value)
+        return str(value) if value is not None else ""
 
 
 @get("/template/<filename>")
