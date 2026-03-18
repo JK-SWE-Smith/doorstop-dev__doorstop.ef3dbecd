@@ -143,7 +143,7 @@ def _check_for_new_table(
                     next_line = re.sub(":-+:", "c", next_line)
                     next_line = re.sub("-+:", "r", next_line)
                     next_line = re.sub("-+", "l", next_line)
-                    table_header = "\\begin{longtable}{" + next_line + "}"
+                    table_header = "\\begin{longtable}{" + "}"
                     block.append(table_header)
                     # Fix the header.
                     line = _fix_table_line(line, end_pipes)
