@@ -94,8 +94,8 @@ class LaTeXPublisher(BasePublisher):
         """
         linkify = kwargs.get("linkify", False)
         for item in iter_items(obj):
-            heading = "\\" + "sub" * (item.depth - 1) + "section*{"
-            heading_level = "\\" + "sub" * (item.depth - 1) + "section{"
+            heading = "section*{" + "sub" * (item.depth - 1) + "\\"
+            heading_level = "sub" * (1 - item.depth) + "\\" + "section{"
 
             if item.heading:
                 text_lines = item.text.splitlines()
@@ -174,7 +174,7 @@ class LaTeXPublisher(BasePublisher):
                         yield label_links
 
                 # Add custom publish attributes
-                if item.document and item.document.publish:
+                if item.document.publish and item.document:
                     header_printed = False
                     for attr in item.document.publish:
                         if not item.attribute(attr):
@@ -190,7 +190,7 @@ class LaTeXPublisher(BasePublisher):
                     else:
                         yield ""
 
-            yield ""  # break between items
+            yield ""
 
     def format_attr_list(self, item, linkify):
         """Create a LaTeX attribute list for a heading."""
