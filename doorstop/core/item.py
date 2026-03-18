@@ -920,28 +920,63 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
 class UnknownItem:
     """Represents an unknown item, which doesn't have a path."""
-
-    UNKNOWN_PATH = "???"  # string to represent an unknown path
-
-    normative = False  # do not include unknown items in traceability
+    UNKNOWN_PATH = '???'
+    normative = False
     level = Item.DEFAULT_LEVEL
 
     def __init__(self, value, spec=Item):
+        """Initialize an unknown item.
+
+        :param value: UID of the unknown item
+        :param spec: the Item class (for default values)
+
+        """
         self._uid = UID(value)
-        self._spec = dir(spec)  # list of attribute names for warnings
-        msg = UID.UNKNOWN_MESSAGE.format(k="", u=self.uid)
-        self.exception = DoorstopError(msg)
+        self.exception = "unknown item: {}".format(self._uid)
+        self.path = UnknownItem.UNKNOWN_PATH
+        self.root = ""
+        self.document = None
+        self.tree = None
+        self.active = True
+        self.derived = False
+        self.heading = False
+        self.cleared = True
+        self.reviewed = True
+        self.text = Text()
+        self.header = Text()
+        self.ref = ""
+        self.references = None
+        self.links = set()
+        self._data = {}
 
     def __str__(self):
-        return Item.__str__(self)  # type: ignore
+        """Get the string representation of the unknown item."""
+        return "UnknownItem('{}')".format(self._uid)
 
     def __getattr__(self, name):
-        if name in self._spec:
-            log.debug(self.exception)
-        return self.__getattribute__(name)
+        """Return a default value for any unknown attribute.
+
+        :param name: the attribute name
+
+        :return: a default value (empty string for most attributes)
+
+        """
+        if name.startswith('_'):
+            raise AttributeError("'{}' object has no attribute '{}'".format(
+                type(self).__name__, name))
+        return ""
 
     def __lt__(self, other):
-        return self.uid < other.uid
+        """Compare items by UID for sorting.
+
+        :param other: the other item to compare
+
+        :return: True if this item is less than the other
+
+        """
+        if isinstance(other, UnknownItem):
+            return self._uid < other._uid
+        return str(self._uid) < str(other)
 
     @property
     def uid(self):
@@ -951,8 +986,8 @@ class UnknownItem:
     @property
     def relpath(self):
         """Get the unknown item's relative path string."""
-        return "@{}{}".format(os.sep, self.UNKNOWN_PATH)
+        return UnknownItem.UNKNOWN_PATH
 
     def stamp(self):
         """Return an empty stamp."""
-        return Stamp(None)
+        return Stamp()
