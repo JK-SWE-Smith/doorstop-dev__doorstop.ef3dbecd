@@ -28,6 +28,6 @@ class WorkingCopy(BaseWorkingCopy):
         self.call("hg", "remove", path, "--force")
 
     def commit(self, message=None):
-        message = message or input("Commit message: ")
-        self.call("hg", "commit", "--message", message)
+        """TODO: Implement this function"""
+        self.call("hg", "commit", "-m", message)
         self.call("hg", "push")
