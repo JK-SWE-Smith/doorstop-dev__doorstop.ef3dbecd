@@ -28,9 +28,6 @@ class capture:  # pylint: disable=R0903
     def __exit__(self, exc_type, exc_value, traceback):
         if exc_type and issubclass(exc_type, common.DoorstopError):
             self._success = False
-            if self.catch:
-                log.error(exc_value)
-                return True
         return False
 
 
@@ -69,14 +66,6 @@ def configure_logging(verbosity=0):
         logging.captureWarnings(True)
         formatter = common.WarningFormatter(default_format, verbose_format)
         logging.root.handlers[0].setFormatter(formatter)
-
-    # Warn about excessive verbosity
-    if verbosity > common.MAX_VERBOSITY:
-        msg = "maximum verbosity level is {}".format(common.MAX_VERBOSITY)
-        logging.warning(msg)
-        common.verbosity = common.MAX_VERBOSITY
-    else:
-        common.verbosity = verbosity
 
 
 def configure_settings(args):
