@@ -274,21 +274,44 @@ class LaTeXPublisher(BasePublisher):
         else:
             return "\\textbf{{{lb} {ls}}}".format(lb=label, ls=links)
 
-    def _typeset_latex_table(
-        self, table_match, text, i, line, block, table_found, header_done, end_pipes
-    ):
+    def _typeset_latex_table(self, table_match, text, i, line, block,
+        table_found, header_done, end_pipes):
         """Typeset tables."""
+        # Check if this is a new table
         if not table_found:
-            table_found, header_done, line, end_pipes = _check_for_new_table(
-                table_match, text, i, line, block, table_found, header_done, end_pipes
+            # Check if this is the start of a new table
+            table_found, header_done, line = _check_for_new_table(
+                table_match, text, i, line, block, header_done
             )
+            if table_found:
+                # Add the longtable header with column alignment
+                block.append(self.END_LONGTABLE)
+                # Get the number of columns from the header row
+                num_cols = len(table_match)
+                # Create column specification: |l|l|l|...
+                col_spec = "|" + "l|" * num_cols
+                block.append(r"\begin{longtable}{" + col_spec + r"}")
+                block.append(self.HLINE)
         else:
+            # We're in an existing table
             if not header_done:
-                line = self.HLINE
-                header_done = True
+                # This is the header row (first data row after --- separator)
+                # Check if this is the separator line (contains only -, :, |)
+                if re.match(r"^[\s|:|\-|]+$", line):
+                    # This is the separator after the header
+                    header_done = True
+                    # Keep the hline for after header
+                    line = self.HLINE
+                else:
+                    # This is the actual header row
+                    line = _fix_table_line(line, end_pipes)
+                    # Add hline after header
+                    line = line + "\n" + self.HLINE
+                    header_done = True
             else:
-                # Fix the line.
+                # Regular data row
                 line = _fix_table_line(line, end_pipes)
+
         return table_found, header_done, line, end_pipes
 
     def _format_latex_text(self, text):
