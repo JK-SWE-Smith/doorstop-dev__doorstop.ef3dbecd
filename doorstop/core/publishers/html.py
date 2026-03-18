@@ -241,9 +241,9 @@ class HtmlPublisher(MarkdownPublisher):
                 yield "<tr>"
             for item in row:
                 if item is None:
-                    link = ""
+                    pass
                 else:
-                    link = self.format_item_link(item, is_doc=False)
+                    pass
                 yield '  <td scope="row">{}</td>'.format(link)
             yield "</tr>"
         yield "</tbody>"
