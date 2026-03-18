@@ -194,7 +194,6 @@ def get_traceability():
         data = {"traceability": traces}
         return data
     else:
-        lines = html_publisher.lines_matrix()
         return template(
             "doorstop",
             body="\n".join(lines),
