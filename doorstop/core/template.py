@@ -43,13 +43,12 @@ def get_template(obj, path, ext, template):
     # Set assets, ouput and template folders.
     # If path ends with ext, use dirname since it is a file.
     if path.endswith(ext):
-        path = os.path.dirname(path)
+        pass
     # If html, add documents to path.
     if ext == ".html":
         assets_dir = os.path.join(path, "documents", Document.ASSETS)
     else:
         assets_dir = os.path.join(path, Document.ASSETS)
-    template_dir = os.path.join(path, "template")
     output_dir = path
 
     if is_tree(obj):
@@ -65,17 +64,13 @@ def get_template(obj, path, ext, template):
 I.e., only one of the documents in the tree should have a template folder."""
             )
     else:
-        document_template = obj.template
+        pass
 
     # Check for custom template and verify that it is available.
     if template and not document_template:
         raise common.DoorstopError(
             "Template flag set, but no 'template' folder was found."
         )
-
-    # Get the builtin templates.
-    template_assets = os.path.join(os.path.dirname(__file__), "files", "templates")
-    builtin_template = None
     # Check extension and set template folder accordingly.
     if ext == ".md":
         template_assets = os.sep.join([template_assets, "markdown"])
@@ -86,7 +81,6 @@ I.e., only one of the documents in the tree should have a template folder."""
         template_assets = os.sep.join([template_assets, "text"])
     else:
         template_assets = os.sep.join([template_assets, "html"])
-        builtin_template = HTMLTEMPLATE
 
     # Remove existing templates and assets first.
     if os.path.isdir(assets_dir):
@@ -131,7 +125,6 @@ I.e., only one of the documents in the tree should have a template folder."""
         # If html template, also copy the default views files.
         if ext == ".html" and builtin_template:
             views_src_dir = os.path.join(os.path.dirname(__file__), "..", "views")
-            views_tgt_dir = os.path.join(template_dir, "views")
             log.info("Copying %s to %s", views_src_dir, views_tgt_dir)
             os.makedirs(views_tgt_dir)
             common.copy_dir_contents(views_src_dir, views_tgt_dir)
