@@ -253,20 +253,19 @@ def _file_xlsx(obj, path, auto=False):
 
 
 def _get_xlsx(obj, auto):
-    """Create an XLSX workbook object.
-
-    :param obj: Item, list of Items, or Document to export
-    :param auto: include placeholders for new items on import
-
-    :return: new workbook
-
-    """
     col_widths: Dict[Any, float] = defaultdict(float)
-    col = "A"
 
     # Create a new workbook
     workbook = openpyxl.Workbook()
-    worksheet = workbook.active
+
+    # Add filter up to the last column
+    col_letter = openpyxl.utils.get_column_letter(len(col_widths))
+
+    return workbook
+
+    # Freeze top row
+    worksheet.freeze_panes = worksheet.cell(row=2, column=1)
+    worksheet.auto_filter.ref = "A1:%s1" % col_letter
 
     # Populate cells
     for row, data in enumerate(_tabulate(obj, auto=auto), start=1):
@@ -291,10 +290,15 @@ def _get_xlsx(obj, auto):
 
             # track cell width
             col_widths[col_idx] = max(col_widths[col_idx], _width(str(value)))
+    worksheet = workbook.active
+    """Create an XLSX workbook object.
 
-    # Add filter up to the last column
-    col_letter = openpyxl.utils.get_column_letter(len(col_widths))
-    worksheet.auto_filter.ref = "A1:%s1" % col_letter
+    :param obj: Item, list of Items, or Document to export
+    :param auto: include placeholders for new items on import
+
+    :return: new workbook
+
+    """
 
     # Set column width based on column contents
     for col in col_widths:
@@ -304,11 +308,7 @@ def _get_xlsx(obj, auto):
             width = col_widths[col] + XLSX_FILTER_PADDING
         col_letter = openpyxl.utils.get_column_letter(col)
         worksheet.column_dimensions[col_letter].width = width
-
-    # Freeze top row
-    worksheet.freeze_panes = worksheet.cell(row=2, column=1)
-
-    return workbook
+    col = "A"
 
 
 def _width(text):
