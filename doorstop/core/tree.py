@@ -52,8 +52,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         :return: new :class:`~doorstop.core.tree.Tree`
 
         """
-        if not documents:
-            return Tree(document=None, root=root)
         unplaced = list(documents)
         for document in list(unplaced):
             if document.parent is None:
