@@ -670,47 +670,43 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         :param document: :class:`~doorstop.core.document.Document` to order
 
         """
-        if isinstance(section, dict):  # a section
-            # Get the item and subsection
-            uid = list(section.keys())[0]
-            if uid == "text":
-                return
-            subsection = section[uid]
-
-            # An item is a header if it has a subsection
-            level.heading = False
-            item_text = ""
-            if isinstance(subsection, str):
-                item_text = subsection
-            elif isinstance(subsection, list):
-                if "text" in subsection[0]:
-                    item_text = subsection[0]["text"]
-                    if len(subsection) > 1:
-                        level.heading = True
-
+        for entry in section:
+            # Get the UID from the entry (the key that is not 'text')
+            uid = None
+            for key in entry:
+                if key != 'text':
+                    uid = key
+                    break
+        
+            if uid is None:
+                continue
+        
+            # Find or create the item in the document
             try:
                 item = document.find_item(uid)
-                item.level = level
-                log.info("Found ({}): {}".format(uid, level))
-                list_of_ids.append(uid)
             except DoorstopError:
-                item = document.add_item(level=level, reorder=False)
-                list_of_ids.append(item.uid)
-                if level.heading:
-                    item.normative = False
-                item.text = item_text
-                log.info("Created ({}): {}".format(item.uid, level))
-
-            # Process the heading's subsection
-            if subsection:
-                Document._reorder_section(subsection, level >> 1, document, list_of_ids)
-
-        elif isinstance(section, list):  # a list of sections
-            # Process each subsection
-            for index, subsection in enumerate(section):
-                Document._reorder_section(
-                    subsection, level + index, document, list_of_ids
-                )
+                # Item doesn't exist, create a new one with the comment as text
+                text = entry.get('text', '')
+                log.info("Creating new item %s", uid)
+                item = document.add_item(name=uid, reorder=False)
+                if text:
+                    item.text = text
+        
+            # Update the item's level
+            item.level = level.copy()
+        
+            # Add UID to the list of IDs
+            list_of_ids.append(item.uid)
+        
+            # Check for children (nested items)
+            # Children are entries in the dict that are lists containing dicts
+            for key, value in entry.items():
+                if key != 'text' and isinstance(value, list):
+                    for child in value:
+                        if isinstance(child, dict):
+                            # Recursively process children with incremented level
+                            child_level = level + 1
+                            Document._reorder_section([child], child_level, document, list_of_ids)
 
     @staticmethod
     def _reorder_automatic(items, start=None, keep=None):
