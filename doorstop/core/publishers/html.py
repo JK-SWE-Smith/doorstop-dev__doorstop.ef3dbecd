@@ -66,11 +66,6 @@ class HtmlPublisher(MarkdownPublisher):
         # Create the document directory if it does not exist.
         if not os.path.exists(documentPath):
             os.makedirs(documentPath)
-        # Check if path ends with .html
-        if path.endswith(".html"):
-            self.documentPath = os.path.join(documentPath, os.path.basename(path))
-        else:
-            self.documentPath = os.path.join(documentPath, document.prefix + ".html")
 
     def create_index(self, directory, index=INDEX, extensions=(".html",), tree=None):
         """Create an HTML index of all files in a directory.
