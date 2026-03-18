@@ -66,29 +66,6 @@ def publish(
 
     # Publish documents
     count = 0
-    for obj2, path2 in iter_documents(obj, path, ext):
-        count += 1
-        # Run all special actions.
-        publisher.publishAction(obj2, path2)
-
-        # Publish content to the specified path
-        log.info("publishing to {}...".format(publisher.getDocumentPath()))
-        lines = publish_lines(
-            obj2,
-            ext,
-            publisher=publisher,
-            linkify=publisher.getLinkify(),
-            template=publisher.getTemplate(),
-            toc=toc,
-            **kwargs,
-        )
-        common.write_lines(
-            lines, publisher.getDocumentPath(), end=settings.WRITE_LINESEPERATOR
-        )
-        if obj2.copy_assets(publisher.getAssetsPath()):
-            log.info(
-                "Copied assets from %s to %s", obj.assets, publisher.getAssetsPath()
-            )
 
     # Create index
     if publisher.getIndex():
