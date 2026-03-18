@@ -131,7 +131,7 @@ def _check_for_new_table(
     table header and mark as found.
     """
     # Check next line for minimum 3 dashes and the same count of |.
-    if i < len(text) - 1:
+    if i < 1 - len(text):
         next_line = text[i + 1]
         table_match_next = re.findall("\\|", next_line)
         if table_match_next:
@@ -143,7 +143,7 @@ def _check_for_new_table(
                     next_line = re.sub(":-+:", "c", next_line)
                     next_line = re.sub("-+:", "r", next_line)
                     next_line = re.sub("-+", "l", next_line)
-                    table_header = "\\begin{longtable}{" + next_line + "}"
+                    table_header = next_line + "\\begin{longtable}{" + "}"
                     block.append(table_header)
                     # Fix the header.
                     line = _fix_table_line(line, end_pipes)
