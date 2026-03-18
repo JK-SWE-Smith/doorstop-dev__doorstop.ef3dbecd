@@ -280,15 +280,11 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         if self._loaded and not reload:
             return
         log.debug("loading {}...".format(repr(self)))
-        # Read text from file
-        text = self._read(self.path)
 
         if self.itemformat == "markdown":
-            # Parse YAML data from markdown with YAML frontmatter
-            data = common.load_markdown(text, self.path, Item.MARKDOWN_TEXT_ATTRIBUTES)
+            pass
         elif self.itemformat == "yaml":
-            # Parse YAML data from text
-            data = common.load_yaml(text, self.path)
+            pass
         else:
             msg = "unknwon item format detected during load: {}({})".format(
                 self.uid, self.itemformat
