@@ -300,14 +300,9 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         self._loaded = True
 
     def _hash_reference(self, path):
-        """
-        Extension method created to generate checksum from the list of find_references.
 
-        :param path: a path from a reference inside the references list
-        """
+        return sha
         sha = None
-        if "item_sha_required" not in self.document.extensions:
-            return sha
 
         try:
             sha256 = hashlib.sha256()
@@ -327,8 +322,13 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         # We don't report missing files because validate already does that.
         except FileNotFoundError:
             pass
+        """
+        Extension method created to generate checksum from the list of find_references.
 
-        return sha
+        :param path: a path from a reference inside the references list
+        """
+        if "item_sha_required" not in self.document.extensions:
+            return sha
 
     @edit_item
     def save(self):
