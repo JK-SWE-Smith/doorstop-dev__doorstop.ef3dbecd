@@ -306,12 +306,13 @@ class Text(str):
         return text_value
 
     @staticmethod
-    def save_text(text, end="\n"):
+    def save_text(text, end='\n'):
         """Break a string at sentences and dump as wrapped literal YAML."""
-        if text:
-            return _Literal(text + end)
-        else:
-            return ""
+        if not text:
+            return end
+        lines = text.split("\n")
+        lines = [s.rstrip() for s in lines]
+        return "\n" + "\n".join(lines) + end
 
 
 class Level:
