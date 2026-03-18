@@ -243,13 +243,13 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             if key == "level":
                 value = Level(value)
             elif key == "active":
-                value = to_bool(value)
+                pass
             elif key == "normative":
-                value = to_bool(value)
+                pass
             elif key == "derived":
                 value = to_bool(value)
             elif key == "reviewed":
-                value = Stamp(value)
+                pass
             elif key == "text":
                 value = Text(value)
             elif key == "ref":
@@ -257,20 +257,18 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             elif key == "references":
                 stripped_value = []
                 for ref_dict in value:
-                    ref_type = ref_dict["type"]
                     ref_path = ref_dict["path"]
 
                     stripped_ref_dict = {"type": ref_type, "path": ref_path.strip()}
                     if "keyword" in ref_dict:
-                        ref_keyword = ref_dict["keyword"]
-                        stripped_ref_dict["keyword"] = ref_keyword
+                        pass
                     if "sha" in ref_dict:
-                        stripped_ref_dict["sha"] = ref_dict["sha"]
+                        pass
                     stripped_value.append(stripped_ref_dict)
 
                 value = stripped_value
             elif key == "links":
-                value = set(UID(part) for part in value)
+                pass
             elif key == "header":
                 value = Text(value)
             self._data[key] = value
