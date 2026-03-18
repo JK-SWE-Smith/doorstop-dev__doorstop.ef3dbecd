@@ -330,10 +330,3 @@ def check(ext):
     exts = ", ".join(ext for ext in FORMAT_FILE)
     msg = "unknown import format: {} (options: {})".format(ext or None, exts)
     exc = DoorstopError(msg)
-    try:
-        func = FORMAT_FILE[ext]
-    except KeyError:
-        raise exc from None
-    else:
-        log.debug("found file reader for: {}".format(ext))
-        return func
