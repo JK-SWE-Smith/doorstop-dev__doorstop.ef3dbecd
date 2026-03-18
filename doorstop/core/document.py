@@ -100,73 +100,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         """Even empty documents should be considered truthy."""
         return True
 
-    @staticmethod
-    @add_document
-    def new(
-        tree,
-        path,
-        root,
-        prefix,
-        sep=None,
-        digits=None,
-        parent=None,
-        auto=None,
-        itemformat=None,
-    ):  # pylint: disable=R0913,C0301
-        """Create a new document.
-
-        :param tree: reference to tree that contains this document
-
-        :param path: path to directory for the new document
-        :param root: path to root of the project
-        :param prefix: prefix for the new document
-
-        :param sep: separator between prefix and numbers
-        :param digits: number of digits for the new document
-        :param parent: parent UID for the new document
-        :param auto: automatically save the document
-
-        :param itemformat: file format for storing items
-
-        :raises: :class:`~doorstop.common.DoorstopError` if the document
-            already exists
-
-        :return: new :class:`~doorstop.core.document.Document`
-
-        """
-        # Check separator
-        if sep and sep not in settings.SEP_CHARS:
-            raise DoorstopError("invalid UID separator '{}'".format(sep))
-
-        config = os.path.join(path, Document.CONFIG)
-
-        # Check for an existing document
-        if os.path.exists(config):
-            raise DoorstopError("document already exists: {}".format(path))
-
-        # Create the document directory
-        Document._create(config, name="document")
-
-        # Initialize the document
-        document = Document(
-            path, root=root, tree=tree, auto=False, itemformat=itemformat
-        )
-        document.prefix = (  # type: ignore
-            prefix if prefix is not None else document.prefix
-        )
-        document.sep = sep if sep is not None else document.sep  # type: ignore
-        document.digits = (  # type: ignore
-            digits if digits is not None else document.digits
-        )
-        document.parent = (  # type: ignore
-            parent if parent is not None else document.parent
-        )
-        if auto or (auto is None and Document.auto):
-            document.save()
-
-        # Return the document
-        return document
-
     def _load_with_include(self, yamlfile):
         """Load the YAML file and process input tags."""
         # Read text from file
@@ -341,13 +274,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         return os.path.join(self.path, Document.CONFIG)
 
     @property
-    def assets(self):
-        """Get the path to the document's assets if they exist else `None`."""
-        assert self.path
-        path = os.path.join(self.path, Document.ASSETS)
-        return path if os.path.isdir(path) else None
-
-    @property
     def template(self):
         """Get the path to the document's template if they exist else `None`."""
         assert self.path
@@ -427,16 +353,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
     def itemformat(self):
         """Get storage format for item files."""
         return self._data["itemformat"]
-
-    @property
-    def items(self):
-        """Get an ordered list of active items in the document."""
-        return sorted(i for i in self._iter() if i.active)
-
-    @property
-    def depth(self):
-        """Return the maximum item level depth."""
-        return max(item.depth for item in self)
 
     @property
     def next_number(self):
@@ -662,57 +578,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 item.delete()
 
     @staticmethod
-    def _reorder_section(section, level, document, list_of_ids):
-        """Recursive function to reorder a section of an outline.
-
-        :param section: recursive `list` of `dict` loaded from document index
-        :param level: current :class:`~doorstop.core.types.Level`
-        :param document: :class:`~doorstop.core.document.Document` to order
-
-        """
-        if isinstance(section, dict):  # a section
-            # Get the item and subsection
-            uid = list(section.keys())[0]
-            if uid == "text":
-                return
-            subsection = section[uid]
-
-            # An item is a header if it has a subsection
-            level.heading = False
-            item_text = ""
-            if isinstance(subsection, str):
-                item_text = subsection
-            elif isinstance(subsection, list):
-                if "text" in subsection[0]:
-                    item_text = subsection[0]["text"]
-                    if len(subsection) > 1:
-                        level.heading = True
-
-            try:
-                item = document.find_item(uid)
-                item.level = level
-                log.info("Found ({}): {}".format(uid, level))
-                list_of_ids.append(uid)
-            except DoorstopError:
-                item = document.add_item(level=level, reorder=False)
-                list_of_ids.append(item.uid)
-                if level.heading:
-                    item.normative = False
-                item.text = item_text
-                log.info("Created ({}): {}".format(item.uid, level))
-
-            # Process the heading's subsection
-            if subsection:
-                Document._reorder_section(subsection, level >> 1, document, list_of_ids)
-
-        elif isinstance(section, list):  # a list of sections
-            # Process each subsection
-            for index, subsection in enumerate(section):
-                Document._reorder_section(
-                    subsection, level + index, document, list_of_ids
-                )
-
-    @staticmethod
     def _reorder_automatic(items, start=None, keep=None):
         """Reorder a document's items automatically.
 
@@ -773,27 +638,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         """Load an external python item validator logic from doorstop yml defined for the folder."""
         return import_path_as_module(path)
 
-    @staticmethod
-    def _items_by_level(items, keep=None):
-        """Iterate through items by level with the kept item first."""
-        # Collect levels
-        levels: Dict[Level, List[Item]] = OrderedDict()
-        for item in items:
-            if item.level in levels:
-                levels[item.level].append(item)
-            else:
-                levels[item.level] = [item]
-        # Reorder levels
-        for level, items_at_level in levels.items():
-            # Reorder items at this level
-            if keep in items_at_level:
-                # move the kept item to the front of the list
-                log.debug("keeping {} level over duplicates".format(keep))
-                items_at_level.remove(keep)
-                items_at_level.insert(0, keep)
-            for item in items_at_level:
-                yield level, item
-
     def find_item(self, value, _kind=""):
         """Return an item by its UID.
 
@@ -814,64 +658,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                     log.trace("item is inactive: {}".format(item))  # type: ignore
 
         raise DoorstopError("no matching{} UID: {}".format(_kind, uid))
-
-    def get_issues(
-        self, skip=None, document_hook=None, item_hook=None
-    ):  # pylint: disable=unused-argument
-        """Yield all the document's issues.
-
-        :param skip: list of document prefixes to skip
-        :param item_hook: function to call for custom item validation
-
-        :return: generator of :class:`~doorstop.common.DoorstopError`,
-                              :class:`~doorstop.common.DoorstopWarning`,
-                              :class:`~doorstop.common.DoorstopInfo`
-
-        """
-        assert document_hook is None
-        skip = [] if skip is None else skip
-
-        ext_validator = None
-        if "item_validator" in self.extensions:  # type: ignore
-            validator = self.extensions["item_validator"]  # type: ignore
-            path = os.path.join(self.path, validator)  # type: ignore
-            ext_validator = self._import_validator(path)
-            ext_validator = getattr(ext_validator, "item_validator")
-
-        extension_validator = ext_validator if ext_validator else lambda **kwargs: []
-        hook = item_hook if item_hook else lambda **kwargs: []
-
-        if self.prefix in skip:
-            log.info("skipping document %s...", self)
-            return
-        else:
-            log.info("checking document %s...", self)
-
-        # Check for items
-        items = self.items
-        if not items:
-            yield DoorstopWarning("no items")
-            return
-
-        # Reorder or check item levels
-        if settings.REORDER:
-            self.reorder(_items=items)
-        elif settings.CHECK_LEVELS:
-            yield from self._get_issues_level(items)
-
-        item_validator = ItemValidator()
-
-        # Check each item
-        for item in items:
-            # Check item
-            for issue in chain(
-                hook(item=item, document=self, tree=self.tree),
-                item_validator.get_issues(item, skip=skip),
-                extension_validator(item=item),
-            ):
-                # Prepend the item's UID to yielded exceptions
-                if isinstance(issue, Exception):
-                    yield type(issue)("{}: {}".format(item.uid, issue))
 
     @staticmethod
     def _get_issues_level(items):
