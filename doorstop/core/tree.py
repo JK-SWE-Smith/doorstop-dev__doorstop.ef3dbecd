@@ -232,7 +232,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         try:
             self._place(document)
         except DoorstopError:
-            msg = "deleting unplaced directory {}...".format(document.path)
             log.debug(msg)
             document.delete()
             raise
