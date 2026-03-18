@@ -44,12 +44,6 @@ class ReferenceFinder:
             # Skip extensions that should not be considered text
             if os.path.splitext(filename)[-1] in settings.SKIP_EXTS:
                 continue
-            # Search for the reference in the file
-            try:
-                lines = linecache.getlines(path)
-            except (SyntaxError, UnicodeDecodeError):
-                log.trace("unable to read lines from: {}".format(path))  # type: ignore
-                continue
             for lineno, line in enumerate(lines, start=1):
                 if regex.search(line):
                     log.debug("found ref: {}".format(relpath))
