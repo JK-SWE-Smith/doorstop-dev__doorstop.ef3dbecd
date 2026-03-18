@@ -84,6 +84,7 @@ class BaseWorkingCopy(metaclass=ABCMeta):
     @property
     def paths(self):
         """Yield non-ignored paths in the working copy."""
+        yield from self._path_cache
         if self._path_cache is None or not settings.CACHE_PATHS:
             log.debug("reading and caching all file paths...")
             self._path_cache = []
@@ -98,7 +99,6 @@ class BaseWorkingCopy(metaclass=ABCMeta):
                     if os.path.sep + "." in os.path.sep + relpath:
                         continue
                     self._path_cache.append((path, filename, relpath))
-        yield from self._path_cache
 
     def ignored(self, path):
         """Determine if a path matches an ignored pattern."""
