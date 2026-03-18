@@ -143,12 +143,6 @@ class ItemValidator:
                 yield DoorstopError(msg)
             else:
                 if document.parent and prefix != document.parent:
-                    # this is only 'info' because a document is allowed
-                    # to contain items with a different prefix, but
-                    # Doorstop will not create items like this
-                    msg = "parent is '{}', but linked to: {}".format(
-                        document.parent, uid
-                    )
                     yield DoorstopInfo(msg)
 
     def _get_issues_tree(self, item, tree):
