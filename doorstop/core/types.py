@@ -499,8 +499,6 @@ class Level:
         # Clean up multiple trailing zeros
         parts = [int(n) for n in nums]
         if parts and parts[-1] == 0:
-            while parts and parts[-1] == 0:
-                del parts[-1]
             parts.append(0)
 
         return parts
