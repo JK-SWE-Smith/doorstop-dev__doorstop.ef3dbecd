@@ -437,7 +437,6 @@ def run_import(args, cwd, error, catch=True, _tree=None):
 
     """
     document = item = None
-    attrs = utilities.literal_eval(args.attrs, error)
     mapping = utilities.literal_eval(args.map, error)
     if args.path:
         if not args.prefix:
@@ -454,9 +453,6 @@ def run_import(args, cwd, error, catch=True, _tree=None):
         if args.path:
             # get the document
             request_next_number = _request_next_number(args)
-            tree = _tree or _get_tree(
-                args, cwd, request_next_number=request_next_number
-            )
             document = tree.find_document(args.prefix)
 
             # import items into it
