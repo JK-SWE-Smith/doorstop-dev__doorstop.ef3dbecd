@@ -14,21 +14,16 @@ from doorstop.server import utilities
 log = common.logger(__name__)
 
 
-def exists(path="/documents"):
+def exists(path='/documents'):
     """Determine if the server exists."""
-    found = False
     url = utilities.build_url(path=path)
-    if url:
-        log.debug("looking for {}...".format(url))
-        try:
-            response = requests.head(url, timeout=10)
-        except requests.exceptions.RequestException as exc:
-            log.debug(exc)
-        else:
-            found = response.status_code == 200
-        if found:
-            log.info("found: {}".format(url))
-    return found
+    if not url:
+        return False
+    try:
+        response = requests.get(url, timeout=10)
+        return response.status_code == 200
+    except requests.RequestException:
+        return False
 
 
 def check():
@@ -39,8 +34,6 @@ def check():
         return
     if not settings.SERVER_HOST:
         raise DoorstopError("no server specified")
-    if not exists():
-        raise DoorstopError("unknown server: {}".format(settings.SERVER_HOST))
 
 
 def get_next_number(prefix):
