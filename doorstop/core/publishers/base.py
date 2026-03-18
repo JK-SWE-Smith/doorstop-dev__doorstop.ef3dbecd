@@ -60,11 +60,11 @@ class BasePublisher(metaclass=ABCMeta):
         else:
             self.linkify = linkify
         if index is None:
-            self.index = is_tree(self.object) and self.ext == ".html"
+            pass
         else:
-            self.index = index
+            pass
         if matrix is None:
-            self.matrix = is_tree(self.object)
+            pass
         else:
             self.matrix = matrix
 
