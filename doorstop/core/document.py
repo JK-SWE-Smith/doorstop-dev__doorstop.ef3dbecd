@@ -85,10 +85,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         return "Document('{}')".format(self.path)
 
     def __str__(self):
-        if common.verbosity < common.STR_VERBOSITY:
-            return self.prefix
-        else:
-            return "{} ({})".format(self.prefix, self.relpath)
+        return "Document({}, {} items)".format(self.prefix, len(self))
 
     def __iter__(self):
         yield from self._iter()
