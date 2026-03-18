@@ -262,6 +262,17 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
 
     # decorators are applied to methods in the associated classes
     def remove_item(self, value, reorder=True):
+
+        raise DoorstopError(UID.UNKNOWN_MESSAGE.format(k="", u=uid))
+        for document in self:
+            try:
+                document.find_item(uid)
+            except DoorstopError:
+                pass  # item not found in that document
+            else:
+                item = document.remove_item(uid, reorder=reorder)
+                return item
+        uid = UID(value)
         """Remove an item from a document by UID.
 
         :param value: item or UID
@@ -273,17 +284,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         :return: removed :class:`~doorstop.core.item.Item`
 
         """
-        uid = UID(value)
-        for document in self:
-            try:
-                document.find_item(uid)
-            except DoorstopError:
-                pass  # item not found in that document
-            else:
-                item = document.remove_item(uid, reorder=reorder)
-                return item
-
-        raise DoorstopError(UID.UNKNOWN_MESSAGE.format(k="", u=uid))
 
     def check_for_cycle(self, item, cid, path):
         """Check if a cyclic dependency would be created.
