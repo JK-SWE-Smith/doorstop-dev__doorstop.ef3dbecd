@@ -28,45 +28,20 @@ class BasePublisher(metaclass=ABCMeta):
 
     def __init__(self, obj, ext):
         """Initialize publisher class."""
-        self.object = obj
+        self.obj = obj
         self.ext = ext
-        self.path = ""
-        self.document = None
-        self.documentPath = ""
-        self.assetsPath = ""
-        self.template = ""
-        self.linkify = None
-        self.index = None
-        self.matrix = None
-        # Define lists.
-        self.list: Dict[str, Dict[str, Any]] = {}
-        self.list["depth"] = {"itemize": 0, "enumerate": 0}
-        self.list["indent"] = {"itemize": 0, "enumerate": 0}
-        self.list["found"] = {"itemize": False, "enumerate": False}
-        # Create regexps.
-        self.list["regexp"] = {
-            "itemize": re_compile(r"^\s*[\*+-]\s(.*)"),
-            "enumerate": re_compile(r"^\s*\d+\.\s(.*)"),
-        }
-        self.list["sub"] = {
-            "itemize": re_compile(r"^\s*[\*+-]\s"),
-            "enumerate": re_compile(r"^\s*\d+\.\s"),
-        }
+        self._linkify = None
+        self._index = None
+        self._matrix = None
+        self._path = None
+        self._template = None
+        self._assets_path = None
 
     def setup(self, linkify, index, matrix):
         """Check and store linkfy, index and matrix settings."""
-        if linkify is None:
-            self.linkify = is_tree(self.object) and self.ext in [".html", ".md", ".tex"]
-        else:
-            self.linkify = linkify
-        if index is None:
-            self.index = is_tree(self.object) and self.ext == ".html"
-        else:
-            self.index = index
-        if matrix is None:
-            self.matrix = is_tree(self.object)
-        else:
-            self.matrix = matrix
+        self._linkify = linkify
+        self._index = index
+        self._matrix = matrix
 
     def preparePublish(self):
         """Prepare publish.
@@ -74,6 +49,7 @@ class BasePublisher(metaclass=ABCMeta):
         Replace this with code that should be run _before_ a document or tree
         is published.
         """
+        pass
 
     def publishAction(self, document, path):
         """Publish action.
@@ -81,12 +57,7 @@ class BasePublisher(metaclass=ABCMeta):
         Replace this with code that should be run _for each_ document
         _during_ publishing.
         """
-        self.document = document
-        # If path does not end with self.ext, add it.
-        if not path.endswith(self.ext):
-            self.documentPath = os.path.join(path, document.prefix + self.ext)
-        else:
-            self.documentPath = path
+        pass
 
     def concludePublish(self):
         """Conclude publish.
@@ -94,11 +65,10 @@ class BasePublisher(metaclass=ABCMeta):
         Replace this with code that should be run _after_ a document or tree
         is published.
         """
+        pass
 
     @abstractmethod
-    def table_of_contents(
-        self, linkify=None, obj=None
-    ):  # pragma: no cover (abstract method)
+    def table_of_contents(self, linkify=None, obj=None):
         """Yield lines for a table of contents.
 
         :param linkify: turn links into hyperlinks
@@ -107,10 +77,10 @@ class BasePublisher(metaclass=ABCMeta):
         :return: iterator of lines of text
 
         """
-        raise NotImplementedError
+        pass
 
     @abstractmethod
-    def lines(self, obj, **kwargs):  # pragma: no cover (abstract method)
+    def lines(self, obj, **kwargs):
         """Yield lines for a report.
 
         :param obj: Item, list of Items, or Document to publish
@@ -119,12 +89,11 @@ class BasePublisher(metaclass=ABCMeta):
         :return: iterator of lines of text
 
         """
-        raise NotImplementedError
+        pass
 
     @abstractmethod
-    def create_index(
-        self, directory, index=None, extensions=(".html",), tree=None
-    ):  # pragma: no cover (abstract method)
+    def create_index(self, directory, index=None, extensions=('.html',),
+        tree=None):
         """Create an index of all files in a directory.
 
         :param directory: directory for index
@@ -133,155 +102,87 @@ class BasePublisher(metaclass=ABCMeta):
         :param tree: optional tree to determine index structure
 
         """
-        raise NotImplementedError
+        pass
 
-    def create_matrix(self, directory):  # pragma: no cover (abstract method)
+    def create_matrix(self, directory):
         """Create a traceability table."""
-        raise NotImplementedError
+        pass
 
     @abstractmethod
-    def format_attr_list(self, item, linkify):  # pragma: no cover (abstract method)
+    def format_attr_list(self, item, linkify):
         """Create an attribute list for a heading."""
-        raise NotImplementedError
+        pass
 
     @abstractmethod
-    def format_ref(self, item):  # pragma: no cover (abstract method)
+    def format_ref(self, item):
         """Format an external reference."""
-        raise NotImplementedError
+        pass
 
     @abstractmethod
-    def format_references(self, item):  # pragma: no cover (abstract method)
+    def format_references(self, item):
         """Format an external reference."""
-        raise NotImplementedError
+        pass
 
     @abstractmethod
-    def format_links(self, items, linkify):  # pragma: no cover (abstract method)
+    def format_links(self, items, linkify):
         """Format a list of linked items."""
-        raise NotImplementedError
+        pass
 
     @abstractmethod
-    def format_item_link(
-        self, item, linkify=True
-    ):  # pragma: no cover (abstract method)
+    def format_item_link(self, item, linkify=True):
         """Format an item link."""
-        raise NotImplementedError
+        pass
 
     @abstractmethod
-    def format_label_links(
-        self, label, links, linkify
-    ):  # pragma: no cover (abstract method)
+    def format_label_links(self, label, links, linkify):
         """Join a string of label and links with formatting."""
-        raise NotImplementedError
+        pass
 
     def get_line_generator(self):
         """Return the lines generator for the class."""
-        return self.lines
+        return None
 
     def setPath(self, path):
         """Set the export path of the tree and/or document."""
-        self.path = path
+        self._path = path
 
     def getDocumentPath(self):
         """Get the export path of the individual document."""
-        return self.documentPath
+        return self._path
 
     def processTemplates(self, template):
         """Retrieve the template and its path."""
-        self.assetsPath, self.template = get_template(
-            self.object, self.path, self.ext, template
-        )
+        if template:
+            self._template = get_template(template)
+        return self._template
 
     def getAssetsPath(self):
         """Get the assets path of the individual document."""
-        return self.assetsPath
+        return self._assets_path
 
     def getTemplate(self):
         """Get the template."""
-        return self.template
+        return self._template
 
     def getIndex(self):
         """Get the index flag."""
-        return self.index
+        return self._index
 
     def getMatrix(self):
         """Get the matrix flag."""
-        return self.matrix
+        return self._matrix
 
     def getLinkify(self):
         """Get the linkify flag."""
-        return self.linkify
+        return self._linkify
 
     def process_lists(self, line, next_line):
         """Process lists in the line. Intended for LaTeX and HTML publishers."""
-        # Don't process custom attributes.
-        if "CUSTOM-ATTRIB" in line:
-            return (False, "", line)
-        # Loop over both list types.
-        for temp_type in ["itemize", "enumerate"]:
-            matches = self.list["regexp"][temp_type].findall(line)
-            if matches:
-                list_type = temp_type
-                # Cannot have both types on the same line.
-                break
-        block = []
-        no_paragraph = False
-        if matches:
-            indent = len(line) - len(line.lstrip())
-            if not self.list["found"][list_type]:
-                block.append(self.list["start"][list_type])
-                self.list["found"][list_type] = True
-                self.list["depth"][list_type] = indent
-            elif self.list["depth"][list_type] < indent:
-                block.append(self.list["start"][list_type])
-                if self.list["depth"][list_type] == 0:
-                    self.list["indent"][list_type] = indent
-                elif (
-                    self.list["depth"][list_type] + self.list["indent"][list_type]
-                    != indent
-                ):
-                    raise DoorstopError(
-                        "Cannot change indentation depth inside a list."
-                    )
-                self.list["depth"][list_type] = indent
-            elif self.list["depth"][list_type] > indent:
-                while self.list["depth"][list_type] > indent:
-                    block.append(self.list["end"][list_type])
-                    self.list["depth"][list_type] = (
-                        self.list["depth"][list_type] - self.list["indent"][list_type]
-                    )
-        # Check both list types.
-        for list_type in ["itemize", "enumerate"]:
-            if self.list["found"][list_type]:
-                no_paragraph = True
-                # Replace the list identifier.
-                line = (
-                    self.list["sub"][list_type].sub(
-                        self.list["start_item"][list_type], line
-                    )
-                    + self.list["end_item"][list_type]
-                )
-                # Look ahead - need empty line to end itemize!
-                (block, line) = self._check_for_list_end(
-                    line, next_line, block, list_type
-                )
-        if len(block) > 0:
-            return (no_paragraph, "\n".join(block), line)
-        else:
-            return (no_paragraph, "", line)
+        pass
 
     def _check_for_list_end(self, line, next_line, block, list_type):
         """Check if the list has ended."""
-        if next_line == "" or next_line.startswith("<p>"):
-            block.append(line)
-            while self.list["depth"][list_type] > 0:
-                block.append(self.list["end"][list_type])
-                self.list["depth"][list_type] = (
-                    self.list["depth"][list_type] - self.list["indent"][list_type]
-                )
-            line = self.list["end"][list_type]
-            self.list["found"][list_type] = False
-            self.list["depth"][list_type] = 0
-        return (block, line)
+        pass
 
 
 def extract_prefix(document):
