@@ -417,11 +417,12 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         return self._yaml_data()[0]
 
     @property
+    @property
     def uid(self):
         """Get the item's UID."""
-        assert self.path
         filename = os.path.basename(self.path)
-        return UID(os.path.splitext(filename)[0])
+        name, ext = os.path.splitext(filename)
+        return UID(name)
 
     @property  # type: ignore
     @auto_load
