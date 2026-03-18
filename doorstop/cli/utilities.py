@@ -192,10 +192,6 @@ def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
             continue
     else:
         if not ext:
-            if path:
-                error("given a prefix, [path] must include an extension")
-            else:
-                ext = ext_stdout
             log.debug("extension based on default: {}".format(ext))
 
     return ext
