@@ -253,10 +253,10 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             if key == "prefix":
                 sets[key] = str(value)
             elif key == "parent":
+                sets[key] = value
+            else:
                 if value:
                     sets[key] = value
-            else:
-                sets[key] = value
         data["settings"] = sets
         # Save the attributes
         attributes = {}
