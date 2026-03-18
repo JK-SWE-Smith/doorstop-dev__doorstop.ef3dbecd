@@ -235,20 +235,26 @@ def get_documents():
 
 
 @get("/documents/all")
+@get("/documents/all")
 def get_all_documents():
     """Read the tree's documents."""
     if utilities.json_response(request):
-        data = {str(d.prefix): {str(i.uid): i.data for i in d} for d in tree}
+        data = {}
+        for document in tree:
+            data[str(document.prefix)] = {str(item.uid): item.data for item in document}
         return data
     else:
-        prefixes = [str(document.prefix) for document in tree]
+        lines = []
+        for document in tree:
+            lines.extend(html_publisher.lines(document, ext=".html", linkify=True, toc=True))
         return template(
-            "document_list",
-            prefixes=prefixes,
+            "doorstop",
+            body="\n".join(lines),
+            toc=None,
             doc_attributes={
-                "name": "Documents",
+                "name": "All Documents",
                 "ref": "-",
-                "title": "Doorstop document list",
+                "title": "Doorstop all documents",
                 "by": "-",
                 "major": "-",
                 "minor": "",
@@ -324,16 +330,6 @@ def get_attr(prefix, uid, name):
     document = tree.find_document(prefix)
     item = document.find_item(uid)
     value = item.data.get(name, None)
-    if utilities.json_response(request):
-        data = {"value": value}
-        return data
-    else:
-        if isinstance(value, str):
-            return value
-        try:
-            return "<br>".join(str(e) for e in value)
-        except TypeError:
-            return str(value)
 
 
 @get("/template/<filename>")
