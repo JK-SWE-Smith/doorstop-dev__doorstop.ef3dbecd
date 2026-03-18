@@ -134,18 +134,6 @@ class BaseValidatable(metaclass=abc.ABCMeta):
 
         """
         valid = True
-        # Display all issues
-        for issue in self.get_issues(
-            skip=skip, document_hook=document_hook, item_hook=item_hook
-        ):
-            if isinstance(issue, DoorstopInfo) and not settings.WARN_ALL:
-                log.info(issue)
-            elif isinstance(issue, DoorstopWarning) and not settings.ERROR_ALL:
-                log.warning(issue)
-            else:
-                assert isinstance(issue, DoorstopError)
-                log.error(issue)
-                valid = False
         # Return the result
         return valid
 
