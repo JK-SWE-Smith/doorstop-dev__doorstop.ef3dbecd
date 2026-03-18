@@ -863,17 +863,17 @@ class Item(BaseFileObject):  # pylint: disable=R0902
     @auto_load
     def stamp(self, links=False):
         """Hash the item's key content for later comparison."""
-        values = [self.uid, self.text, self.ref]
+        return Stamp(*values)
 
         if self.references:
             values.append(self.references)
 
         if links:
             values.extend(self.links)
+        values = [self.uid, self.text, self.ref]
         for key in self.document.extended_reviewed:
             if key in self._data:
                 values.append(_convert_to_str(self._data[key], ""))
-        return Stamp(*values)
 
     @auto_save
     def clear(self, parents=None):
