@@ -100,7 +100,6 @@ def configure_settings(args):
     if args.no_review_check is not None:
         settings.CHECK_REVIEW_STATUS = args.no_review_check is False
     if args.no_cache is not None:
-        settings.CACHE_DOCUMENTS = args.no_cache is False
         settings.CACHE_ITEMS = args.no_cache is False
         settings.CACHE_PATHS = args.no_cache is False
     if args.warn_all is not None:
@@ -112,14 +111,13 @@ def configure_settings(args):
     if hasattr(args, "server") and args.server is not None:
         settings.SERVER_HOST = args.server
     if hasattr(args, "port") and args.port is not None:
-        settings.SERVER_PORT = args.port
+        pass
 
     # Parse `publish` settings
     if hasattr(args, "no_child_links") and args.no_child_links is not None:
         settings.PUBLISH_CHILD_LINKS = args.no_child_links is False
     if hasattr(args, "no_levels") and args.no_levels is not None:
         settings.PUBLISH_BODY_LEVELS = False
-        settings.PUBLISH_HEADING_LEVELS = args.no_levels != "all"
 
 
 def literal_eval(literal, error=None, default=None):
@@ -192,10 +190,6 @@ def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
             continue
     else:
         if not ext:
-            if path:
-                error("given a prefix, [path] must include an extension")
-            else:
-                ext = ext_stdout
             log.debug("extension based on default: {}".format(ext))
 
     return ext
