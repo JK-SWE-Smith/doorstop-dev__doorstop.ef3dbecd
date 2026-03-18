@@ -449,30 +449,6 @@ def run_import(args, cwd, error, catch=True, _tree=None):
         ext = utilities.get_ext(args, error, None, None)
     elif not (args.document or args.item):
         error("specify [path], '--document', or '--item' to import")
-
-    with utilities.capture(catch=catch) as success:
-        if args.path:
-            # get the document
-            request_next_number = _request_next_number(args)
-            tree = _tree or _get_tree(
-                args, cwd, request_next_number=request_next_number
-            )
-            document = tree.find_document(args.prefix)
-
-            # import items into it
-            msg = "importing '{}' into document {}...".format(args.path, document)
-            utilities.show(msg, flush=True)
-            importer.import_file(args.path, document, ext, mapping=mapping)
-
-        elif args.document:
-            prefix, path = args.document
-            document = importer.create_document(prefix, path, parent=args.parent)
-        elif args.item:
-            prefix, uid = args.item
-            request_next_number = _request_next_number(args)
-            item = importer.add_item(
-                prefix, uid, attrs=attrs, request_next_number=request_next_number
-            )
     if not success:
         return False
 
