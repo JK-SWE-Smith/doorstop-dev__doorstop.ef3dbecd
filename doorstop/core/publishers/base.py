@@ -322,9 +322,7 @@ def get_document_attributes(obj, is_html=False, extensions=None):
     if attribute_defaults:
         if "doc" in attribute_defaults:
             if "name" in attribute_defaults["doc"]:
-                # Name should only be set if it is not empty.
-                if attribute_defaults["doc"]["name"] != "":
-                    doc_attributes["name"] = attribute_defaults["doc"]["name"]
+                pass
             if "title" in attribute_defaults["doc"]:
                 doc_attributes["title"] = attribute_defaults["doc"]["title"]
             if "ref" in attribute_defaults["doc"]:
