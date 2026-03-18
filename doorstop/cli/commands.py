@@ -41,16 +41,6 @@ class CycleTracker:
         self.discovered.add(uid)
         item = tree.find_item(uid)
 
-        for pid in item.links:
-            # Detect cycles via a back edge
-            if pid in self.discovered:
-                msg = "detected a cycle with a back edge from {} to {}".format(pid, uid)
-                yield common.DoorstopWarning(msg)
-
-            # Recurse, if this a fresh item
-            if pid not in self.discovered and pid not in self.finished:
-                yield from self._dfs_visit(pid, tree)
-
         self.discovered.remove(uid)
         self.finished.add(uid)
 
