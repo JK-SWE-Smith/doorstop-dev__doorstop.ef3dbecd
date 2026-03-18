@@ -343,30 +343,11 @@ class Level:
         if not value:
             self._adjust()
 
-    def __repr__(self):
-        if self.heading:
-            level = ".".join(str(n) for n in self._parts)
-            return "Level('{}', heading=True)".format(level)
-        else:
-            return "Level('{}')".format(str(self))
-
     def __str__(self):
         return ".".join(str(n) for n in self.value)
 
-    def __iter__(self):
-        return iter(self._parts)
-
     def __len__(self):
         return len(self._parts)
-
-    def __eq__(self, other):
-        if other:
-            parts = list(other)
-            if parts and not parts[-1]:
-                parts.pop(-1)
-            return self._parts == parts
-        else:
-            return False
 
     def __ne__(self, other):
         return not self == other
@@ -438,12 +419,6 @@ class Level:
             return self
         else:
             return self.__irshift__(abs(value))
-
-    @property
-    def value(self):
-        """Get a tuple for the level's value with heading indications."""
-        parts = self._parts + ([0] if self.heading else [])
-        return tuple(parts)
 
     @property
     def yaml(self):
