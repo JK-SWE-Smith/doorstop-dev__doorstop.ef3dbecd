@@ -205,10 +205,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
         if document:
             itemformat = document.itemformat
-        elif itemformat_default:
-            itemformat = itemformat_default
-        else:
-            itemformat = Item.DEFAULT_ITEMFORMAT
         Item._check_itemformat(itemformat, path)
 
         fileext = Item.EXTENSIONS[itemformat][0]
@@ -222,8 +218,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             document, path2, root=root, tree=tree, auto=False, itemformat=itemformat
         )
         item.level = level if level is not None else item.level  # type: ignore
-        if auto or (auto is None and Item.auto):
-            item.save()
         # Return the item
         return item
 
