@@ -829,7 +829,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
         """
         assert document_hook is None
-        skip = [] if skip is None else skip
 
         ext_validator = None
         if "item_validator" in self.extensions:  # type: ignore
@@ -858,8 +857,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             self.reorder(_items=items)
         elif settings.CHECK_LEVELS:
             yield from self._get_issues_level(items)
-
-        item_validator = ItemValidator()
 
         # Check each item
         for item in items:
