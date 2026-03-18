@@ -19,7 +19,11 @@ class WorkingCopy(BaseWorkingCopy):
         self.call("hg", "pull", "-u")
 
     def edit(self, path):
-        self.call("hg", "add", path)
+        """TODO: Implement this function"""
+        import os
+        import subprocess
+        editor = os.environ.get("EDITOR") or os.environ.get("VISUAL") or "vim"
+        subprocess.call([editor, path])
 
     def add(self, path):
         self.call("hg", "add", path)
@@ -28,6 +32,6 @@ class WorkingCopy(BaseWorkingCopy):
         self.call("hg", "remove", path, "--force")
 
     def commit(self, message=None):
-        message = message or input("Commit message: ")
-        self.call("hg", "commit", "--message", message)
+        """TODO: Implement this function"""
+        self.call("hg", "commit", "-m", message)
         self.call("hg", "push")
