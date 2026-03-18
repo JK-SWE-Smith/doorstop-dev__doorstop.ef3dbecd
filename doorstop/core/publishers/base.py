@@ -213,61 +213,51 @@ class BasePublisher(metaclass=ABCMeta):
 
     def process_lists(self, line, next_line):
         """Process lists in the line. Intended for LaTeX and HTML publishers."""
-        # Don't process custom attributes.
-        if "CUSTOM-ATTRIB" in line:
-            return (False, "", line)
-        # Loop over both list types.
-        for temp_type in ["itemize", "enumerate"]:
-            matches = self.list["regexp"][temp_type].findall(line)
-            if matches:
-                list_type = temp_type
-                # Cannot have both types on the same line.
-                break
+        # Initialize list end markers if not present
+        if "end" not in self.list:
+            self.list["end"] = {"itemize": "", "enumerate": ""}
+
         block = []
-        no_paragraph = False
-        if matches:
-            indent = len(line) - len(line.lstrip())
-            if not self.list["found"][list_type]:
-                block.append(self.list["start"][list_type])
-                self.list["found"][list_type] = True
-                self.list["depth"][list_type] = indent
-            elif self.list["depth"][list_type] < indent:
-                block.append(self.list["start"][list_type])
-                if self.list["depth"][list_type] == 0:
-                    self.list["indent"][list_type] = indent
-                elif (
-                    self.list["depth"][list_type] + self.list["indent"][list_type]
-                    != indent
-                ):
-                    raise DoorstopError(
-                        "Cannot change indentation depth inside a list."
-                    )
-                self.list["depth"][list_type] = indent
-            elif self.list["depth"][list_type] > indent:
-                while self.list["depth"][list_type] > indent:
-                    block.append(self.list["end"][list_type])
-                    self.list["depth"][list_type] = (
-                        self.list["depth"][list_type] - self.list["indent"][list_type]
-                    )
-        # Check both list types.
-        for list_type in ["itemize", "enumerate"]:
-            if self.list["found"][list_type]:
-                no_paragraph = True
-                # Replace the list identifier.
-                line = (
-                    self.list["sub"][list_type].sub(
-                        self.list["start_item"][list_type], line
-                    )
-                    + self.list["end_item"][list_type]
-                )
-                # Look ahead - need empty line to end itemize!
-                (block, line) = self._check_for_list_end(
-                    line, next_line, block, list_type
-                )
-        if len(block) > 0:
-            return (no_paragraph, "\n".join(block), line)
+        list_type = None
+
+        # Check for itemize list
+        match = self.list["regexp"]["itemize"].match(line)
+        if match:
+            list_type = "itemize"
         else:
-            return (no_paragraph, "", line)
+            # Check for enumerate list
+            match = self.list["regexp"]["enumerate"].match(line)
+            if match:
+                list_type = "enumerate"
+
+        if list_type:
+            # Calculate indent based on leading whitespace
+            indent = len(line) - len(line.lstrip())
+        
+            # Start list if not found
+            if not self.list["found"][list_type]:
+                self.list["found"][list_type] = True
+                self.list["depth"][list_type] = 1
+                self.list["indent"][list_type] = indent
+                # Prepend start marker - subclasses should override to provide format-specific markers
+                line = self.list.get("start", {}).get(list_type, "") + line
+
+            # Handle nested lists
+            elif indent < self.list["indent"][list_type]:
+                # End current list and start a new nested list
+                block.append(self.list["end"][list_type])
+                self.list["depth"][list_type] = (
+                    self.list["depth"][list_type] - self.list["indent"][list_type]
+                )
+                self.list["indent"][list_type] = indent
+                self.list["depth"][list_type] = self.list["depth"][list_type] + 1
+                line = self.list.get("start", {}).get(list_type, "") + line
+
+        # Check for list end
+        if list_type and self.list["found"][list_type]:
+            block, line = self._check_for_list_end(line, next_line, block, list_type)
+
+        return block, line
 
     def _check_for_list_end(self, line, next_line, block, list_type):
         """Check if the list has ended."""
@@ -301,7 +291,7 @@ def format_level(level):
     """Convert a level to a string and keep zeros if not a top level."""
     text = str(level)
     if text.endswith(".0") and len(text) > 3:
-        text = text[:-2]
+        pass
     return text
 
 
