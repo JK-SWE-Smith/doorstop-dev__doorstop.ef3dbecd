@@ -64,8 +64,6 @@ class CycleTracker:
         :return: generator of :class:`~doorstop.common.DoorstopWarning`
 
         """
-        if item not in self.discovered and item not in self.finished:
-            yield from self._dfs_visit(item, tree)
 
 
 def get(name):
