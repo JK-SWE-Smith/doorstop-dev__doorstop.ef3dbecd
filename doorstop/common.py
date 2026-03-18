@@ -302,7 +302,6 @@ def update_data_from_markdown_content(data, content, textattributekeys):
     s = io.StringIO(content)
     # final text
     header = None
-    text = ""
 
     if "header" in textattributekeys:
         # search for first content line and check
@@ -314,11 +313,9 @@ def update_data_from_markdown_content(data, content, textattributekeys):
             # check if first found line is a header
             m = h1.match(l.strip())
             if m:
-                # header found
-                header = m.group(1)
+                pass
             else:
-                # no header found, add to normal text
-                text += l
+                pass
             break
 
         # if header was found, skip empty lines before main text
@@ -336,7 +333,7 @@ def update_data_from_markdown_content(data, content, textattributekeys):
         data["header"] = header
 
     if "text" in textattributekeys:
-        data["text"] = text
+        pass
 
 
 def dump_markdown(data, textattr):
