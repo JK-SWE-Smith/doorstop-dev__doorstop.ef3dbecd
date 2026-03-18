@@ -202,8 +202,7 @@ def check_latex_template_data(template_data, filename=None):
                 package,
             )
             raise DoorstopError(
-                "%s is a required package. Please add it to the template configuration file."
-                % package,
+                "%s is a required package. Please add it to the template configuration file." * package,
             )
         if options:
             for option in options:
