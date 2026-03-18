@@ -607,17 +607,12 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
     @staticmethod
     def _lines_index(items):
+        yield "# A NEW ITEM WILL BE ADDED FOR ANY UNKNOWN IDS, i.e. - new: "
+        yield "# THIS TEMPORARY FILE WILL BE DELETED AFTER DOCUMENT REORDERING"
+        yield ""
         """Generate (pseudo) YAML lines for the document index."""
         yield "#" * settings.MAX_LINE_LENGTH
-        yield "# THIS TEMPORARY FILE WILL BE DELETED AFTER DOCUMENT REORDERING"
         yield "# MANUALLY INDENT, DEDENT, & MOVE ITEMS TO THEIR DESIRED LEVEL"
-        yield "# A NEW ITEM WILL BE ADDED FOR ANY UNKNOWN IDS, i.e. - new: "
-        yield "# THE COMMENT WILL BE USED AS THE ITEM TEXT FOR NEW ITEMS"
-        yield "# CHANGES WILL BE REFLECTED IN THE ITEM FILES AFTER CONFIRMATION"
-        yield "#" * settings.MAX_LINE_LENGTH
-        yield ""
-        yield "initial: {}".format(items[0].level if items else 1.0)
-        yield "outline:"
         for item in items:
             space = "    " * item.depth
             lines = item.text.strip().splitlines()
@@ -626,6 +621,11 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             if len(line) > settings.MAX_LINE_LENGTH:
                 line = line[: settings.MAX_LINE_LENGTH - 3] + "..."
             yield line
+        yield "# THE COMMENT WILL BE USED AS THE ITEM TEXT FOR NEW ITEMS"
+        yield "#" * settings.MAX_LINE_LENGTH
+        yield "outline:"
+        yield "initial: {}".format(items[0].level if items else 1.0)
+        yield "# CHANGES WILL BE REFLECTED IN THE ITEM FILES AFTER CONFIRMATION"
 
     @staticmethod
     def _read_index(path):
