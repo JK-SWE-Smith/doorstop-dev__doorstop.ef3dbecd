@@ -55,7 +55,6 @@ class HtmlPublisher(MarkdownPublisher):
         Replace this with code that should be run _for each_ document
         _during_ publishing.
         """
-        self.document = document
         # Check if path ends with .html
         if path.endswith(".html"):
             # Split of the filename and add 'documents/' to the path.
@@ -68,7 +67,7 @@ class HtmlPublisher(MarkdownPublisher):
             os.makedirs(documentPath)
         # Check if path ends with .html
         if path.endswith(".html"):
-            self.documentPath = os.path.join(documentPath, os.path.basename(path))
+            pass
         else:
             self.documentPath = os.path.join(documentPath, document.prefix + ".html")
 
