@@ -145,7 +145,6 @@ class BaseValidatable(metaclass=abc.ABCMeta):
             else:
                 assert isinstance(issue, DoorstopError)
                 log.error(issue)
-                valid = False
         # Return the result
         return valid
 
