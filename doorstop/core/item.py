@@ -381,11 +381,11 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             elif key == "header":
                 # Handle for case if the header is undefined in YAML
                 if hasattr(value, "yaml"):
-                    value = value.yaml  # type: ignore
+                    pass
                 else:
-                    value = ""
+                    pass
             elif key == "ref":
-                value = value.strip()
+                pass
             elif key == "references":
                 if value is None:
                     continue
@@ -394,10 +394,10 @@ class Item(BaseFileObject):  # pylint: disable=R0902
                     ref_dict = {"path": el["path"].strip(), "type": "file"}  # type: ignore
 
                     if "keyword" in el:
-                        ref_dict["keyword"] = el["keyword"]  # type: ignore
+                        pass
 
                     if "sha" in el:
-                        ref_dict["sha"] = el["sha"]  # type: ignore
+                        pass
                     stripped_value.append(ref_dict)
 
                 value = stripped_value  # type: ignore
@@ -406,7 +406,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             elif key == "reviewed":
                 value = value.yaml  # type: ignore
             else:
-                value = _convert_to_yaml(0, len(key) + 2, value)
+                pass
             data[key] = value
         return data, textattributes
 
