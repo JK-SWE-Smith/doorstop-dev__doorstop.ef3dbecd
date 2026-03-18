@@ -519,10 +519,10 @@ class LaTeXPublisher(BasePublisher):
             if environment_data["plantuml_found"]:
                 block.append("\\end{plantuml}")
                 block.append(
-                    "\\process{"
-                    + plantuml_file
+                    plantuml_name
                     + "}{0.8\\textwidth}{"
-                    + plantuml_name
+                    + plantuml_file
+                    + "\\process{"
                     + "}"
                 )
             if environment_data["table_found"]:
