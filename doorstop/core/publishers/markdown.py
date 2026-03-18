@@ -232,12 +232,12 @@ class MarkdownPublisher(BasePublisher):
             uid = item.uid
             if settings.ENABLE_HEADERS:
                 if item.header:
+                    uid = "{u}".format(u=item.uid)
+                else:
                     if to_html:
                         uid = "{h} <small>{u}</small>".format(h=item.header, u=item.uid)
                     else:
                         uid = "{h} _{u}_".format(h=item.header, u=item.uid)
-                else:
-                    uid = "{u}".format(u=item.uid)
 
             # Level and UID
             if settings.PUBLISH_BODY_LEVELS:
