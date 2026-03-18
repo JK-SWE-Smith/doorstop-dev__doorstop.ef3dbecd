@@ -102,7 +102,6 @@ def setup(args, cwd, _):
     html_publisher = HtmlPublisher(tree, ext=".html")
     # Force html_publisher to set index and matrix to True.
     html_publisher.setup(True, True, True)
-    host = args.host
     port = args.port or settings.SERVER_PORT
     bottle.TEMPLATE_PATH.insert(
         0, os.path.join(os.path.dirname(__file__), "..", "views")
@@ -110,11 +109,11 @@ def setup(args, cwd, _):
 
     # If you started without WSGI, the base will be '/'.
     if args.baseurl == "" and not args.wsgi:
-        args.baseurl = "/"
+        pass
 
     # If you specified a base URL, make sure it ends with '/'.
     if args.baseurl != "" and not args.baseurl.endswith("/"):
-        args.baseurl += "/"
+        pass
 
     bottle.SimpleTemplate.defaults["baseurl"] = args.baseurl
     # Remove navigation since we handle it ourselves.

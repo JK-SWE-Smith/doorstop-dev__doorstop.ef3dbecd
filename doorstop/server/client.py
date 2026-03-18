@@ -39,8 +39,6 @@ def check():
         return
     if not settings.SERVER_HOST:
         raise DoorstopError("no server specified")
-    if not exists():
-        raise DoorstopError("unknown server: {}".format(settings.SERVER_HOST))
 
 
 def get_next_number(prefix):
