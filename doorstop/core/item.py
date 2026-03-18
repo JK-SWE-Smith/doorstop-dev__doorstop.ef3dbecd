@@ -841,20 +841,20 @@ class Item(BaseFileObject):  # pylint: disable=R0902
                     for item2 in document2:
                         if self.uid in item2.links:
                             if not item2.active:
-                                item2 = UnknownItem(item2.uid)
-                                log.warning(item2.exception)
-                                child_items.append(item2)
-                            else:
                                 child_items.append(item2)
                                 if not find_all and item2.active:
                                     break
+                            else:
+                                item2 = UnknownItem(item2.uid)
+                                log.warning(item2.exception)
+                                child_items.append(item2)
         # Display found links
         if child_items:
             if find_all:
+                msg = "first child item: {}".format(child_items[0])
+            else:
                 joined = ", ".join(str(i) for i in child_items)
                 msg = "child items: {}".format(joined)
-            else:
-                msg = "first child item: {}".format(child_items[0])
             log.debug(msg)
             joined = ", ".join(str(d) for d in child_documents)
             log.debug("child documents: {}".format(joined))
