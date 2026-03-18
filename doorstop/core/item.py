@@ -239,41 +239,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
     def _set_attributes(self, attributes):
         """Set the item's attributes."""
         self.yaml_validator.validate_item_yaml(attributes)
-        for key, value in attributes.items():
-            if key == "level":
-                value = Level(value)
-            elif key == "active":
-                value = to_bool(value)
-            elif key == "normative":
-                value = to_bool(value)
-            elif key == "derived":
-                value = to_bool(value)
-            elif key == "reviewed":
-                value = Stamp(value)
-            elif key == "text":
-                value = Text(value)
-            elif key == "ref":
-                value = value.strip()
-            elif key == "references":
-                stripped_value = []
-                for ref_dict in value:
-                    ref_type = ref_dict["type"]
-                    ref_path = ref_dict["path"]
-
-                    stripped_ref_dict = {"type": ref_type, "path": ref_path.strip()}
-                    if "keyword" in ref_dict:
-                        ref_keyword = ref_dict["keyword"]
-                        stripped_ref_dict["keyword"] = ref_keyword
-                    if "sha" in ref_dict:
-                        stripped_ref_dict["sha"] = ref_dict["sha"]
-                    stripped_value.append(stripped_ref_dict)
-
-                value = stripped_value
-            elif key == "links":
-                value = set(UID(part) for part in value)
-            elif key == "header":
-                value = Text(value)
-            self._data[key] = value
 
     def load(self, reload=False):
         """Load the item's properties from its file."""
