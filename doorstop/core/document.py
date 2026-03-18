@@ -325,12 +325,17 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
     def copy_assets(self, dest):
         """Copy the contents of the assets directory."""
-        if not self.assets:
-            return
-        # Create folder if it does not exist.
-        if not os.path.isdir(dest):
-            os.makedirs(dest)
-        common.copy_dir_contents(self.assets, dest)
+        assets = self.assets
+        if assets:
+            import shutil
+            os.makedirs(dest, exist_ok=True)
+            for item in os.listdir(assets):
+                src = os.path.join(assets, item)
+                dst = os.path.join(dest, item)
+                if os.path.isdir(src):
+                    shutil.copytree(src, dst, dirs_exist_ok=True)
+                else:
+                    shutil.copy2(src, dst)
 
     # properties #############################################################
 
