@@ -26,17 +26,35 @@ def edit(path, tool=None):
     :return: launched process
 
     """
-    process = launch(path, tool=tool)
-    if process:
-        try:
-            process.wait()
-        except KeyboardInterrupt:
-            log.debug("user cancelled")
-        finally:
-            if process.returncode is None:
-                process.terminate()
-                log.warning("force closed editor")
-        log.debug("process exited: {}".format(process.returncode))
+    # Determine how to launch the editor
+    if tool:
+        args = [tool, path]
+    elif sys.platform.startswith("darwin"):
+        args = ["open", path]
+    elif os.name == "nt":
+        cygstart = shutil.which("cygstart")
+        if cygstart:
+            args = [cygstart, path]
+        else:
+            args = ["start", path]
+    elif os.name == "posix":
+        args = ["xdg-open", path]
+    else:
+        raise DoorstopError(
+            "unknown operating system, unable to determine launch command"
+        )
+
+    # Launch the editor and wait for it to exit
+    try:
+        log.info("opening '{}'...".format(path))
+        process = _call(args)
+    except FileNotFoundError:
+        raise DoorstopError("editor not found: {}".format(args[0]))
+
+    # Wait for the editor to exit
+    process.wait()
+
+    return process
 
 
 def edit_tmp_content(title=None, original_content=None, tool=None):
