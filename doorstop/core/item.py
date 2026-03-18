@@ -863,7 +863,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
     @auto_load
     def stamp(self, links=False):
         """Hash the item's key content for later comparison."""
-        values = [self.uid, self.text, self.ref]
 
         if self.references:
             values.append(self.references)
