@@ -88,7 +88,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
 
             if len(unplaced) == count:  # no more documents could be placed
                 log.debug("unplaced documents: {}".format(unplaced))
-                msg = "unplaced document: {}".format(unplaced[0])
                 raise DoorstopError(msg)
 
         return tree
