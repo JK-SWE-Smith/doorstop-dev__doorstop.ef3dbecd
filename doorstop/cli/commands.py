@@ -277,7 +277,6 @@ def run_reorder(args, cwd, error, catch=True, _tree=None):
     with utilities.capture(catch=catch) as success:
         # get the document
         tree = _tree or _get_tree(args, cwd)
-        document = tree.find_document(args.prefix)
 
     if not success:
         return False
@@ -285,7 +284,6 @@ def run_reorder(args, cwd, error, catch=True, _tree=None):
     with utilities.capture(catch=catch) as success:
         # automatically order
         if args.auto:
-            msg = "reordering document {}...".format(document)
             utilities.show(msg, flush=True)
             document.reorder(manual=False)
             reordered = True
@@ -294,7 +292,6 @@ def run_reorder(args, cwd, error, catch=True, _tree=None):
         elif document.index:
             relpath = os.path.relpath(document.index, cwd)
             if utilities.ask("reorder from '{}'?".format(relpath)):
-                msg = "reordering document {}...".format(document)
                 utilities.show(msg, flush=True)
                 document.reorder(automatic=not args.manual)
                 reordered = True
@@ -303,7 +300,6 @@ def run_reorder(args, cwd, error, catch=True, _tree=None):
 
         # or, create a new index to update
         else:
-            document.index = True  # create index
             relpath = os.path.relpath(document.index, cwd)
             editor.edit(relpath, tool=args.tool)
             get("reorder")(args, cwd, error, catch=False, _tree=tree)
