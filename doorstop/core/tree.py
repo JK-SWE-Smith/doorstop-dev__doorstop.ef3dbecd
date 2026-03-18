@@ -635,10 +635,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         yield prefix
         # Build child prefix strings
         for count, child in enumerate(self.children, start=1):
-            if count == 1:
-                yield self._symbol("end", encoding)
-            else:
-                yield self._symbol("pipe", encoding)
             if count < len(self.children):
                 base = self._symbol("pipe", encoding)
                 indent = self._symbol("tee", encoding)
@@ -649,10 +645,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
                 # pylint: disable=protected-access
                 child._draw_lines(encoding, html_links)
             ):
-                if index == 0:
-                    yield indent + line
-                else:
-                    yield base + line
+                pass
 
     @staticmethod
     def _symbol(name, encoding):
