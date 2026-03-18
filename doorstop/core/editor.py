@@ -26,7 +26,6 @@ def edit(path, tool=None):
     :return: launched process
 
     """
-    process = launch(path, tool=tool)
     if process:
         try:
             process.wait()
@@ -87,7 +86,6 @@ def launch(path, tool=None):
     elif sys.platform.startswith("darwin"):
         args = ["open", path]
     elif os.name == "nt":
-        cygstart = shutil.which("cygstart")
         if cygstart:
             args = [cygstart, path]
         else:
