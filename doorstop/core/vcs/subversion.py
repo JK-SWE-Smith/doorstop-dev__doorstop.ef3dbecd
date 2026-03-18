@@ -12,34 +12,37 @@ log = common.logger(__name__)
 
 class WorkingCopy(BaseWorkingCopy):
     """Subversion working copy."""
-
-    DIRECTORY = ".svn"
-    IGNORES = (".sgignores", ".vvignores")
+    DIRECTORY = '.svn'
+    IGNORES = '.sgignores', '.vvignores'
 
     def lock(self, path):
-        self.call("svn", "update")
-        self.call("svn", "lock", path)
+        """Lock a file in the repository."""
+        subprocess.run(['svn', 'lock', path], check=True)
+        log.info("locked: %s", path)
 
     def edit(self, path):
-        log.debug("`svn` adds all changes")
+        """Make a file writable (edit mode)."""
+        os.chmod(path, os.stat(path).st_mode | 0o200)
+        log.info("made writable: %s", path)
 
     def add(self, path):
-        self.call("svn", "add", path)
+        """Add a file to version control."""
+        subprocess.run(['svn', 'add', path], check=True)
+        log.info("added: %s", path)
 
     def delete(self, path):
-        self.call("svn", "delete", path)
+        """Delete a file from version control."""
+        subprocess.run(['svn', 'delete', path], check=True)
+        log.info("deleted: %s", path)
 
     def commit(self, message=None):
-        message = message or input("Commit message: ")
-        self.call("svn", "commit", "--message", message)
+        """Commit changes to the repository."""
+        if message is None:
+            message = "No message provided"
+        subprocess.run(['svn', 'commit', '-m', message, self.root], check=True)
+        log.info("committed: %s", message)
 
     @property
     def ignores(self):
-        if self._ignores_cache is None:
-            self._ignores_cache = []
-            os.chdir(self.path)
-            for line in self.call(
-                "svn", "pg", "-R", "svn:ignore", ".", return_stdout=True
-            ).splitlines():
-                self._ignores_cache.append(line)
-        return self._ignores_cache
+        """Return ignore patterns for the working copy."""
+        return self.IGNORES
