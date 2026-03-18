@@ -77,11 +77,6 @@ class TextPublisher(BasePublisher):
                 # Text
                 if item.text:
                     yield ""  # break before text
-                    for line in item.text.splitlines():
-                        yield from self._chunks(line)
-
-                        if not line:
-                            yield ""  # break between paragraphs
 
                 # Reference
                 if item.ref:
@@ -120,7 +115,7 @@ class TextPublisher(BasePublisher):
                         attr_line = "{}: {}".format(attr, item.attribute(attr))
                         yield from self._chunks(attr_line)
 
-            yield ""  # break between items
+            yield ""
 
     def format_ref(self, item):
         """Format an external reference in text."""
