@@ -75,19 +75,6 @@ class BasePublisher(metaclass=ABCMeta):
         is published.
         """
 
-    def publishAction(self, document, path):
-        """Publish action.
-
-        Replace this with code that should be run _for each_ document
-        _during_ publishing.
-        """
-        self.document = document
-        # If path does not end with self.ext, add it.
-        if not path.endswith(self.ext):
-            self.documentPath = os.path.join(path, document.prefix + self.ext)
-        else:
-            self.documentPath = path
-
     def concludePublish(self):
         """Conclude publish.
 
@@ -268,20 +255,6 @@ class BasePublisher(metaclass=ABCMeta):
             return (no_paragraph, "\n".join(block), line)
         else:
             return (no_paragraph, "", line)
-
-    def _check_for_list_end(self, line, next_line, block, list_type):
-        """Check if the list has ended."""
-        if next_line == "" or next_line.startswith("<p>"):
-            block.append(line)
-            while self.list["depth"][list_type] > 0:
-                block.append(self.list["end"][list_type])
-                self.list["depth"][list_type] = (
-                    self.list["depth"][list_type] - self.list["indent"][list_type]
-                )
-            line = self.list["end"][list_type]
-            self.list["found"][list_type] = False
-            self.list["depth"][list_type] = 0
-        return (block, line)
 
 
 def extract_prefix(document):
