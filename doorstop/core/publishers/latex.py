@@ -520,8 +520,6 @@ class LaTeXPublisher(BasePublisher):
                 block.append("\\end{plantuml}")
                 block.append(
                     "\\process{"
-                    + plantuml_file
-                    + "}{0.8\\textwidth}{"
                     + plantuml_name
                     + "}"
                 )
