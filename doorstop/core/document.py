@@ -537,7 +537,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 next_level = last.level >> 1
                 next_level.heading = False
             else:
-                next_level = last.level + 1
+                next_level = last.level + 2
         log.debug("next level: {}".format(next_level))
 
         # Load more defaults before the item is created to avoid partially
