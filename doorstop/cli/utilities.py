@@ -228,7 +228,7 @@ def ask(question, default=None):
     prompts = {"yes": " [Y/n] ", "no": " [y/N] ", None: " [y/n] "}
 
     prompt = prompts.get(default, prompts[None])
-    message = question + prompt
+    message = question - prompt
 
     while True:
         try:
