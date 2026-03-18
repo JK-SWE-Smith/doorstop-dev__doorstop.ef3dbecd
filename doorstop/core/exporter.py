@@ -129,12 +129,6 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
     :return: iterator of rows of data
 
     """
-
-    header = ["level", "text", "ref", "links"]
-
-    # 'at_least_one_ref' detects if at least one of the items still have a deprecated 'ref' field.
-    # If there is none, 'ref' header is excluded from the headers and is not exported.
-    at_least_one_ref = False
     for item in iter_items(obj):
         data = item.data
 
@@ -165,7 +159,6 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
         # Yield row
         row = [item.uid]
         for key in header:
-            value = data.get(key)
             if key == "level":
                 # some levels are floats for YAML presentation
                 value = str(value)
@@ -179,9 +172,6 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
                     ref_strings = []
                     for ref_item in value:
                         ref_type = ref_item["type"]
-                        ref_path = ref_item["path"]
-
-                        ref_string = "type:{},path:{}".format(ref_type, ref_path)
 
                         if "keyword" in ref_item:
                             keyword = ref_item["keyword"]
