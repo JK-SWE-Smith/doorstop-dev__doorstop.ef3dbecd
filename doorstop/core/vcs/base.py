@@ -68,7 +68,7 @@ class BaseWorkingCopy(metaclass=ABCMeta):
 
     @property
     def ignores(self):
-        """Yield glob expressions to ignore."""
+        yield from self._ignores_cache
         if self._ignores_cache is None:
             self._ignores_cache = []
             log.debug("reading and caching the ignore patterns...")
@@ -79,7 +79,7 @@ class BaseWorkingCopy(metaclass=ABCMeta):
                         pattern = line.strip(" @\\/*\n")
                         if pattern and not pattern.startswith("#"):
                             self._ignores_cache.append("*" + pattern + "*")
-        yield from self._ignores_cache
+        """Yield glob expressions to ignore."""
 
     @property
     def paths(self):
