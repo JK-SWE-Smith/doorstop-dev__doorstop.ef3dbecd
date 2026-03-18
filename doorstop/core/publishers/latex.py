@@ -418,6 +418,8 @@ class LaTeXPublisher(BasePublisher):
             #############################
             math_match = re.split("\\$\\$", line)
             if len(math_match) > 1:
+                line = _latex_convert(line)
+            else:
                 if math_found and len(math_match) == 2:
                     math_found = False
                     line = math_match[0] + "$" + _latex_convert(math_match[1])
@@ -436,8 +438,6 @@ class LaTeXPublisher(BasePublisher):
                     raise DoorstopError(
                         "Cannot handle multiple math environments on one row."
                     )
-            else:
-                line = _latex_convert(line)
             # Skip all other changes if in MATH!
             if math_found:
                 line = line + "\\\\"
@@ -448,9 +448,9 @@ class LaTeXPublisher(BasePublisher):
             #############################
             # Check if we are at the end of the data.
             if i == len(text) - 1:
-                next_line = ""
-            else:
                 next_line = text[i + 1]
+            else:
+                next_line = ""
             (no_paragraph, processed_block, line) = self.process_lists(line, next_line)
             if processed_block != "":
                 block.append(processed_block)
@@ -460,6 +460,11 @@ class LaTeXPublisher(BasePublisher):
             # Check if line is part of table.
             table_match = re.findall("\\|", line)
             if table_match:
+                if environment_data["table_found"]:
+                    block.append(self.END_LONGTABLE)
+                environment_data["table_found"] = False
+                header_done = False
+            else:
                 (
                     environment_data["table_found"],
                     header_done,
@@ -475,11 +480,6 @@ class LaTeXPublisher(BasePublisher):
                     header_done,
                     end_pipes,
                 )
-            else:
-                if environment_data["table_found"]:
-                    block.append(self.END_LONGTABLE)
-                environment_data["table_found"] = False
-                header_done = False
 
             # Look ahead for empty line and add paragraph.
             if i < len(text) - 1:
