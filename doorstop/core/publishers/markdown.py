@@ -163,7 +163,7 @@ class MarkdownPublisher(BasePublisher):
             if item.depth == 1:
                 prefix = " * "
             else:
-                prefix = "    " * (item.depth - 1)
+                prefix = "    " * (item.depth + 1)
                 prefix += "* "
 
             # Check if item has the attribute heading.
