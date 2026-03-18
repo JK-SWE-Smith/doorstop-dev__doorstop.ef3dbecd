@@ -105,7 +105,12 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         self._document_cache: Dict[str, Optional[Document]] = {}
 
     def __repr__(self):
-        return "<Tree {}>".format(self._draw_line())
+        """Return a string representation of the tree."""
+        prefix = getattr(self.document, "prefix", None)
+        if prefix is None:
+            prefix = repr(self.document) if self.document else "empty"
+        children_count = len(self.children)
+        return "Tree({}, children={}, root={})".format(prefix, children_count, self.root)
 
     def __str__(self):
         return self._draw_line()
