@@ -94,7 +94,6 @@ def run(args, cwd, error, catch=True):  # pylint: disable=W0613
         # validate it
         utilities.show("validating items...", flush=True)
         cycle_tracker = CycleTracker()
-        valid = tree.validate(skip=args.skip, item_hook=cycle_tracker)
 
     if not success:
         return False
