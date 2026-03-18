@@ -486,24 +486,39 @@ def _import(subs, shared):
 
 def _export(subs, shared):
     """Configure the `doorstop export` subparser."""
-    info = "export a document as YAML or another format"
+    info = "export a document or item to a file"
     sub = subs.add_parser(
         "export", description=info.capitalize() + ".", help=info, **shared
     )
-    sub.add_argument("prefix", help="prefix of document to export or 'all'")
+    sub.add_argument("prefix", help="prefix of document to export")
     sub.add_argument(
-        "path", nargs="?", help="path to exported file or directory for 'all'"
+        "path", nargs="?", help="path to export file"
     )
     group = sub.add_mutually_exclusive_group()
     group.add_argument(
-        "-y", "--yaml", action="store_true", help="output YAML (default when no path)"
+        "-d",
+        "--document",
+        action="store_true",
+        help="export a document",
     )
     group.add_argument(
-        "-c", "--csv", action="store_true", help="output CSV (default for 'all')"
+        "-i",
+        "--item",
+        action="store_true",
+        help="export an item",
     )
-    group.add_argument("-t", "--tsv", action="store_true", help="output TSV")
-    group.add_argument("-x", "--xlsx", action="store_true", help="output XLSX")
-    sub.add_argument("-w", "--width", type=int, help="limit line width on text output")
+    sub.add_argument(
+        "-p",
+        "--parent",
+        metavar="PREFIX",
+        help="parent document prefix for exported document",
+    )
+    sub.add_argument(
+        "-a", "--attrs", metavar="DICT", help="dictionary of item attributes to export"
+    )
+    sub.add_argument(
+        "-m", "--map", metavar="DICT", help="dictionary of custom item attribute names"
+    )
 
 
 def _publish(subs, shared):
