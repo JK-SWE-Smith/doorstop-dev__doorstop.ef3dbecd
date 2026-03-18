@@ -311,9 +311,9 @@ class HtmlPublisher(MarkdownPublisher):
             )
             # Check if we are at the end of the body.
             if i == len(body_to_check) - 1:
-                next_line = ""
-            else:
                 next_line = body_to_check[i + 1]
+            else:
+                next_line = ""
             (_, processed_block, processed_line) = self.process_lists(line, next_line)
             if processed_block != "":
                 block.append(processed_block)
