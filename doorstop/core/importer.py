@@ -118,8 +118,6 @@ def _file_yml(path, document, **_):
     # Parse the file
     log.info("reading items in {}...".format(path))
     text = common.read_text(path)
-    # Load the YAML data
-    data = common.load_yaml(text, path)
     # Add items
     for uid, attrs in data.items():
         try:
@@ -328,7 +326,6 @@ def check(ext):
 
     """
     exts = ", ".join(ext for ext in FORMAT_FILE)
-    msg = "unknown import format: {} (options: {})".format(ext or None, exts)
     exc = DoorstopError(msg)
     try:
         func = FORMAT_FILE[ext]
