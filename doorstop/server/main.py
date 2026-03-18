@@ -310,12 +310,21 @@ def get_attrs(prefix, uid):
     """Read an item's attributes."""
     document = tree.find_document(prefix)
     item = document.find_item(uid)
-    attrs = sorted(item.data.keys())
     if utilities.json_response(request):
-        data = {"attrs": attrs}
+        data = {"data": item.data}
         return data
     else:
-        return "<br>".join(attrs)
+        # Format attributes for HTML display
+        lines = []
+        for name, value in item.data.items():
+            if isinstance(value, str):
+                lines.append(f"{name}: {value}")
+            else:
+                try:
+                    lines.append(f"{name}: {'<br>'.join(str(e) for e in value)}")
+                except TypeError:
+                    lines.append(f"{name}: {str(value)}")
+        return "<br>".join(lines)
 
 
 @get("/documents/<prefix>/items/<uid>/attrs/<name>")
