@@ -221,7 +221,6 @@ class LaTeXPublisher(BasePublisher):
     def format_references(self, item):
         """Format an external reference in LaTeX."""
         if settings.CHECK_REF:
-            references = item.find_references()
             text_refs = []
             for ref_item in references:
                 path, line = ref_item
