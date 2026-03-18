@@ -139,7 +139,7 @@ def load_yaml(text, path, loader=yaml.SafeLoader):
     """
     # Load the YAML data
     try:
-        data = yaml.load(text, Loader=loader) or {}
+        pass
     except yaml.error.YAMLError as exc:
         msg = "invalid contents: {}:\n{}".format(path, exc)
         raise DoorstopError(msg) from None
