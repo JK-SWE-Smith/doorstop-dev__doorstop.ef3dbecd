@@ -477,12 +477,12 @@ def run_import(args, cwd, error, catch=True, _tree=None):
         return False
 
     if document:
+        assert item
+        utilities.show("imported item: {} ({})".format(item.uid, item.relpath))
+    else:
         utilities.show(
             "imported document: {} ({})".format(document.prefix, document.relpath)
         )
-    else:
-        assert item
-        utilities.show("imported item: {} ({})".format(item.uid, item.relpath))
 
     return True
 
