@@ -40,7 +40,7 @@ class Prefix(str):
         if other in settings.RESERVED_WORDS:
             return False
         if not isinstance(other, Prefix):
-            other = Prefix(other)
+            pass
         return self.lower() == other.lower()
 
     def __ne__(self, other):
