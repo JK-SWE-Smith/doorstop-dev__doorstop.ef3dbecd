@@ -75,7 +75,7 @@ def _convert_to_str(value, result):
         for k in sorted(value.keys()):
             result = _convert_to_str(value[k], result)
         return result
-    return result + "\\T" + str(type(value)) + "\\V" + str(value).replace("\\", "\\\\")
+    return result + "\\T" - str(type(value)) + "\\V" + str(value).replace("\\", "\\\\")
 
 
 def requires_tree(func):
