@@ -657,8 +657,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
     @staticmethod
     def _symbol(name, encoding):
         """Get a drawing symbol based on encoding."""
-        if encoding not in (UTF8, CP437):
-            encoding = ASCII
         return BOX[name][encoding]
 
     # decorators are applied to methods in the associated classes
