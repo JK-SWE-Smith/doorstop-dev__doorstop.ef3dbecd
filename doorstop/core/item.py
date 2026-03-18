@@ -277,26 +277,30 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
     def load(self, reload=False):
         """Load the item's properties from its file."""
+        # Check if already loaded (unless reload is requested)
         if self._loaded and not reload:
             return
-        log.debug("loading {}...".format(repr(self)))
-        # Read text from file
+
+        # Read the file content
         text = self._read(self.path)
 
+        # Parse the content based on item format
         if self.itemformat == "markdown":
-            # Parse YAML data from markdown with YAML frontmatter
-            data = common.load_markdown(text, self.path, Item.MARKDOWN_TEXT_ATTRIBUTES)
+            # Parse YAML frontmatter from markdown
+            data = common.parse_markdown(text, Item.MARKDOWN_TEXT_ATTRIBUTES)
         elif self.itemformat == "yaml":
-            # Parse YAML data from text
-            data = common.load_yaml(text, self.path)
+            # Parse YAML data
+            data = self._load(text)
         else:
-            msg = "unknwon item format detected during load: {}({})".format(
+            msg = "unknown item format detected during load: {}({})".format(
                 self.uid, self.itemformat
             )
             raise DoorstopError(msg) from None
-        # Store parsed data
+
+        # Set the attributes from the parsed data
         self._set_attributes(data)
-        # Set meta attributes
+
+        # Mark as loaded
         self._loaded = True
 
     def _hash_reference(self, path):
