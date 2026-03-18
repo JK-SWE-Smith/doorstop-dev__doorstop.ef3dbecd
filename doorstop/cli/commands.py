@@ -589,8 +589,6 @@ def run_publish(args, cwd, error, catch=True):
     else:
         if whole_tree:
             error("only single documents can be displayed")
-        for line in publisher.publish_lines(document, ext, **kwargs):
-            utilities.show(line)
 
     return True
 
