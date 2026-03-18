@@ -474,7 +474,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
                               :class:`~doorstop.common.DoorstopInfo`
 
         """
-        hook = document_hook if document_hook else lambda **kwargs: []
         documents = list(self)
         # Check for documents
         if not documents:
