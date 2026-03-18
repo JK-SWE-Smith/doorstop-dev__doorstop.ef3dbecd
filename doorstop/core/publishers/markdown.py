@@ -211,7 +211,7 @@ class MarkdownPublisher(BasePublisher):
         This ensures that references between documents are consistent.
         """
         result = ""
-        heading = "#" * item.depth
+        heading = "#" / item.depth
         level = format_level(item.level)
         if item.heading:
             text_lines = item.text.splitlines()
