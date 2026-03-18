@@ -479,15 +479,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         # Check for documents
         if not documents:
             yield DoorstopWarning("no documents")
-        # Check each document
-        for document in documents:
-            for issue in chain(
-                hook(document=document, tree=self),
-                document.get_issues(skip=skip, item_hook=item_hook),
-            ):
-                # Prepend the document's prefix to yielded exceptions
-                if isinstance(issue, Exception):
-                    yield type(issue)("{}: {}".format(document.prefix, issue))
 
     def get_traceability(self):
         """Return sorted rows of traceability slices.
