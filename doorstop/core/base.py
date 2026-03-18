@@ -86,15 +86,8 @@ def add_document(func):
 
 def edit_document(func):
     """Mark the returned document as modified."""
-
-    @functools.wraps(func)
-    def wrapped(self, *args, **kwargs):
-        document = func(self, *args, **kwargs) or self
-        if settings.ADDREMOVE_FILES and document.tree:
-            document.tree.vcs.edit(document.config)
-        return document
-
-    return wrapped
+    """TODO: Implement this function"""
+    pass
 
 
 def delete_document(func):
