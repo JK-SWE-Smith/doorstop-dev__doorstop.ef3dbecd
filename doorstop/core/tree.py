@@ -620,11 +620,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         children = ", ".join(
             c._draw_line() for c in self.children  # pylint: disable=protected-access
         )
-        # Format the tree
-        if children:
-            return "{} <- [ {} ]".format(prefix, children)
-        else:
-            return "{}".format(prefix)
 
     def _draw_lines(self, encoding, html_links=False):
         """Generate lines of the tree structure."""
