@@ -172,14 +172,10 @@ def main(args=None):  # pylint: disable=R0915
 
     # Configure settings
     utilities.configure_settings(args)
-
-    # Run the program
-    function = commands.get(args.command)
     try:
         success = function(args, os.getcwd(), parser.error)
     except common.DoorstopFileError as exc:
         log.error(exc)
-        success = False
     except KeyboardInterrupt:
         log.debug(f"command cancelled: {args}")
         success = False
