@@ -356,8 +356,6 @@ def get_assets(filename):
         # Check if the asset exists in the document's assets folder.
         if document.assets:
             temporary_path = os.path.join(document.assets, filename)
-            if os.path.exists(temporary_path):
-                return bottle.static_file(filename, root=document.assets)
     # If the asset does not exist, return a 404.
     return bottle.HTTPError(404, "File does not exist.")
 
