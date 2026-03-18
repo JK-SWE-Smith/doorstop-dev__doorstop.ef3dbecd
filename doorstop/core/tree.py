@@ -497,13 +497,8 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         """
 
         def by_uid(row):
-            row2 = []
-            for item in row:
-                if item:
-                    row2.append("0" + str(item.uid))
-                else:
-                    row2.append("1")  # force `None` to sort after items
-            return row2
+            """TODO: Implement this function"""
+            return tuple(item.uid if item else None for item in row)
 
         # Create mapping of document prefix to slice index
         mapping = {}
