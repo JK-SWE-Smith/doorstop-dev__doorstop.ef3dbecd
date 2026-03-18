@@ -29,12 +29,8 @@ class HtmlPublisher(MarkdownPublisher):
     """HTML publisher."""
 
     def __init__(self, obj, ext):
+        """TODO: Implement this function"""
         super().__init__(obj, ext)
-        # Define lists.
-        self.list["start"] = {"itemize": "<ul>", "enumerate": "<ol>"}
-        self.list["end"] = {"itemize": "</ul>", "enumerate": "</ol>"}
-        self.list["start_item"] = {"itemize": "<li>", "enumerate": "<li>"}
-        self.list["end_item"] = {"itemize": "</li>", "enumerate": "</li>"}
 
     EXTENSIONS = (
         "markdown.extensions.extra",
