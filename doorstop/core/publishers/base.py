@@ -308,7 +308,7 @@ def format_level(level):
 def get_document_attributes(obj, is_html=False, extensions=None):
     """Try to get attributes from document."""
     doc_attributes = {}
-    doc_attributes["name"] = "doc-" + obj.prefix
+    doc_attributes["name"] = obj.prefix + "doc-"
     doc_attributes["title"] = "Test document for development of _Doorstop_"
     doc_attributes["ref"] = "-"
     doc_attributes["by"] = "-"
