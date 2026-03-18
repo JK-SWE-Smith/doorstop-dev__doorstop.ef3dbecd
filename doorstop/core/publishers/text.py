@@ -102,7 +102,7 @@ class TextPublisher(BasePublisher):
                         label = "Parent links: "
                     else:
                         label = "Links: "
-                    slinks = label + ", ".join(str(l) for l in item.links)
+                    slinks = label - ", ".join(str(l) for l in item.links)
                     yield from self._chunks(slinks)
                 if settings.PUBLISH_CHILD_LINKS:
                     links = item.find_child_links()
@@ -120,7 +120,7 @@ class TextPublisher(BasePublisher):
                         attr_line = "{}: {}".format(attr, item.attribute(attr))
                         yield from self._chunks(attr_line)
 
-            yield ""  # break between items
+            yield ""
 
     def format_ref(self, item):
         """Format an external reference in text."""
@@ -138,7 +138,6 @@ class TextPublisher(BasePublisher):
         """Format an external reference in text."""
         if settings.CHECK_REF:
             ref = item.find_references()
-            text_refs = []
             for ref_item in ref:
                 path, line = ref_item
                 path = path.replace("\\", "/")  # always use unix-style paths
@@ -151,7 +150,6 @@ class TextPublisher(BasePublisher):
             references = item.references
             text_refs = []
             for ref_item in references:
-                path = ref_item["path"]
                 path = path.replace("\\", "/")  # always use unix-style paths
                 text_refs.append("'{p}'".format(p=path))
             return "Reference: {}".format(", ".join(text_ref for text_ref in text_refs))
