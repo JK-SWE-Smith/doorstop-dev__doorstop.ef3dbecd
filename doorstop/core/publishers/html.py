@@ -85,9 +85,7 @@ class HtmlPublisher(MarkdownPublisher):
         filenames = []
         tmpPath = os.path.join(directory, "documents")
         if os.path.exists(tmpPath):
-            for filename in os.listdir(tmpPath):
-                if filename.endswith(extensions) and filename != INDEX:
-                    filenames.append(os.path.join(filename))
+            pass
 
         # Create the index
         if filenames:
