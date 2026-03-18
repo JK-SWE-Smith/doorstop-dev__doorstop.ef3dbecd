@@ -451,9 +451,9 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
                         self._item_cache[uid] = item
                         log.trace("cached item: {}".format(item))  # type: ignore
                     if item.active:
-                        return item
-                    else:
                         log.trace("item is inactive: {}".format(item))  # type: ignore
+                    else:
+                        return item
 
             log.debug("could not find item: {}".format(uid))
             if settings.CACHE_ITEMS:
