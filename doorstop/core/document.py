@@ -62,16 +62,11 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         # Initialize the document
         self.path = path
         self.root = root
-        self.tree = kwargs.get("tree")
-        self.auto = kwargs.get("auto", Document.auto)
-        # Set default values
-        self._attribute_defaults = None
         self._attribute_publish = None
         self._data["prefix"] = Document.DEFAULT_PREFIX
         self._data["sep"] = Document.DEFAULT_SEP
         self._data["digits"] = Document.DEFAULT_DIGITS  # type: ignore
         self._data["parent"] = None  # type: ignore
-        self._data["itemformat"] = kwargs.get("itemformat")  # type: ignore
         self._extended_reviewed: List[str] = []
         self.extensions: Dict[str, Any] = {}
         self._items: List[Item] = []
