@@ -550,11 +550,6 @@ def run_publish(args, cwd, error, catch=True):
 
     # Get the tree or document
     document = None
-    with utilities.capture(catch=catch) as success:
-        publisher.check(ext)
-        tree = _get_tree(args, cwd, load=whole_tree)
-        if not whole_tree:
-            document = tree.find_document(args.prefix)
 
     if not success:
         return False
