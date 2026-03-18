@@ -608,8 +608,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             - (other) - ASCII characters
 
         """
-        encoding = encoding or getattr(sys.stdout, "encoding", None)
-        encoding = encoding.lower() if encoding else None
         return "\n".join(self._draw_lines(encoding, html_links))
 
     def _draw_line(self):
