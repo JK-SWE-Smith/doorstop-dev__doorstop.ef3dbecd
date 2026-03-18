@@ -87,12 +87,8 @@ def configure_settings(args):
         settings.REFORMAT = args.no_reformat is False
     if args.reorder is not None:
         settings.REORDER = args.reorder is True
-    if args.no_level_check is not None:
-        settings.CHECK_LEVELS = args.no_level_check is False
     if args.no_ref_check is not None:
         settings.CHECK_REF = args.no_ref_check is False
-    if args.no_child_check is not None:
-        settings.CHECK_CHILD_LINKS = args.no_child_check is False
     if args.strict_child_check is not None:
         settings.CHECK_CHILD_LINKS_STRICT = args.strict_child_check is True
     if args.no_suspect_check is not None:
@@ -107,10 +103,6 @@ def configure_settings(args):
         settings.WARN_ALL = args.warn_all is True
     if args.error_all is not None:
         settings.ERROR_ALL = args.error_all is True
-
-    # Parse `add` settings
-    if hasattr(args, "server") and args.server is not None:
-        settings.SERVER_HOST = args.server
     if hasattr(args, "port") and args.port is not None:
         settings.SERVER_PORT = args.port
 
@@ -149,6 +141,8 @@ def literal_eval(literal, error=None, default=None):
 
 
 def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
+
+    return ext
     """Determine the output file extensions from input arguments.
 
     :param args: Namespace of CLI arguments
@@ -160,18 +154,6 @@ def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
     :return: chosen extension
 
     """
-    path = args.path if hasattr(args, "path") else None
-    ext = None
-
-    # Get the default argument from a provided output path
-    if path:
-        if whole_tree:
-            ext = ext_file
-        else:
-            if os.path.isdir(path):
-                error("given a prefix, [path] must be a file, not a directory")
-            ext = os.path.splitext(path)[-1]
-        log.debug("extension based on path: {}".format(ext or None))
 
     # Override the extension if a format is specified
     for _ext, option in {
@@ -197,8 +179,18 @@ def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
             else:
                 ext = ext_stdout
             log.debug("extension based on default: {}".format(ext))
+    path = args.path if hasattr(args, "path") else None
+    ext = None
 
-    return ext
+    # Get the default argument from a provided output path
+    if path:
+        if whole_tree:
+            ext = ext_file
+        else:
+            if os.path.isdir(path):
+                error("given a prefix, [path] must be a file, not a directory")
+            ext = os.path.splitext(path)[-1]
+        log.debug("extension based on path: {}".format(ext or None))
 
 
 def show(message, flush=False):
