@@ -180,22 +180,15 @@ def index():
 
 
 @get("/traceability")
+@get("/traceability")
 def get_traceability():
     """Read the traceability matrix."""
+    lines = html_publisher.lines_traceability(tree=tree)
     if utilities.json_response(request):
-        trace_list = tree.get_traceability()
-        # Convert the Items in the list to strings only.
-        traces = []
-        for row in trace_list:
-            trace_row = []
-            for col in row:
-                trace_row.append(str(col))
-            traces.append(trace_row)
-        data = {"traceability": traces}
+        data = {"traceability": lines}
         return data
     else:
-        lines = html_publisher.lines_matrix()
-        return template(
+        yield template(
             "doorstop",
             body="\n".join(lines),
             toc=None,
