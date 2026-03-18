@@ -565,7 +565,13 @@ class Stamp:
         self.value = self.digest(*values)  # type: ignore
 
     def __repr__(self):
-        return "Stamp({})".format(repr(self.value))
+        """TODO: Implement this function"""
+        if self.value is None:
+            return "Stamp()"
+        elif self.value is True:
+            return "Stamp(True)"
+        else:
+            return "Stamp('{}')".format(self.value)
 
     def __str__(self):
         if isinstance(self.value, str):
