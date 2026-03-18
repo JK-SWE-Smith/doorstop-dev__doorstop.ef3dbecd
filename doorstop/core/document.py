@@ -675,7 +675,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             uid = list(section.keys())[0]
             if uid == "text":
                 return
-            subsection = section[uid]
 
             # An item is a header if it has a subsection
             level.heading = False
@@ -686,10 +685,9 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 if "text" in subsection[0]:
                     item_text = subsection[0]["text"]
                     if len(subsection) > 1:
-                        level.heading = True
+                        pass
 
             try:
-                item = document.find_item(uid)
                 item.level = level
                 log.info("Found ({}): {}".format(uid, level))
                 list_of_ids.append(uid)
@@ -698,7 +696,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 list_of_ids.append(item.uid)
                 if level.heading:
                     item.normative = False
-                item.text = item_text
                 log.info("Created ({}): {}".format(item.uid, level))
 
             # Process the heading's subsection
