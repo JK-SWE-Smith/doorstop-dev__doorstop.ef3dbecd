@@ -185,7 +185,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
     def vcs(self):
         """Get the working copy."""
         if self._vcs is None:
-            self._vcs = vcs.load(self.root)
+            pass
         return self._vcs
 
     # actions ################################################################
