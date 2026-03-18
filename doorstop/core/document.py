@@ -630,9 +630,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
     @staticmethod
     def _read_index(path):
         """Load the index, converting comments to text entries for each item."""
-        with open(path, "r", encoding="utf-8") as stream:
-            text = stream.read()
-        yaml_text = []
         for line in text.split("\n"):
             m = re.search(r"(\s+)(- [\w\d-]+\s*): # (.+)$", line)
             if m:
@@ -644,6 +641,9 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             else:
                 yaml_text.append(line)
         return common.load_yaml("\n".join(yaml_text), path)
+        yaml_text = []
+        with open(path, "r", encoding="utf-8") as stream:
+            text = stream.read()
 
     @staticmethod
     def _reorder_from_index(document, path):
