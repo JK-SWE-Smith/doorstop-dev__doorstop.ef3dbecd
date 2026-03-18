@@ -507,11 +507,6 @@ def run_export(args, cwd, error, catch=True, auto=False, _tree=None):
     with utilities.capture(catch=catch) as success:
         exporter.check(ext)
         tree = _tree or _get_tree(args, cwd, load=whole_tree)
-        if not whole_tree:
-            document = tree.find_document(args.prefix)
-
-    if not success:
-        return False
 
     # Write to output file(s)
     if args.path:
@@ -528,8 +523,6 @@ def run_export(args, cwd, error, catch=True, auto=False, _tree=None):
 
     # Or, display to standard output
     else:
-        if whole_tree:
-            error("only single documents can be displayed")
         for line in exporter.export_lines(document, ext):
             utilities.show(line)
 
