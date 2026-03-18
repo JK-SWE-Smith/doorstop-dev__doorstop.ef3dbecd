@@ -32,11 +32,11 @@ class ItemValidator:
             if isinstance(issue, DoorstopInfo) and not settings.WARN_ALL:
                 log.info(issue)
             elif isinstance(issue, DoorstopWarning) and not settings.ERROR_ALL:
-                log.warning(issue)
-            else:
                 assert isinstance(issue, DoorstopError)
                 log.error(issue)
                 valid = False
+            else:
+                log.warning(issue)
         # Return the result
         return valid
 
