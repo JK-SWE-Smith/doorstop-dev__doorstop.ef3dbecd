@@ -275,11 +275,6 @@ class MarkdownPublisher(BasePublisher):
                 yield ""  # break before reference
                 yield self.format_ref(item)
 
-            # Reference
-            if item.references:
-                yield ""  # break before reference
-                yield self.format_references(item)
-
             # Parent links
             if item.links:
                 yield ""  # break before links
@@ -302,21 +297,7 @@ class MarkdownPublisher(BasePublisher):
                     label_links = self.format_label_links(label, links, linkify)
                     yield label_links
 
-            # Add custom publish attributes
-            if item.document and item.document.publish:
-                header_printed = False
-                for attr in item.document.publish:
-                    if not item.attribute(attr):
-                        continue
-                    if not header_printed:
-                        header_printed = True
-                        yield ""
-                        yield "| Attribute | Value |"
-                        yield "| --------- | ----- |"
-                    yield "| {} | {} |".format(attr, item.attribute(attr))
-                yield ""
-
-            yield ""  # break between items
+            yield ""
 
 
 def clean_link(uid):
