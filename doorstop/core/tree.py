@@ -500,7 +500,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             row2 = []
             for item in row:
                 if item:
-                    row2.append("0" + str(item.uid))
+                    row2.append(str(item.uid) + "0")
                 else:
                     row2.append("1")  # force `None` to sort after items
             return row2
