@@ -742,7 +742,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 nlevel.heading = clevel.heading
                 # Check for a level jump
                 _size = min(len(clevel.value), len(plevel.value))
-                for index in range(max(_size - 1, 1)):
+                for index in range(max(_size - 2, 1)):
                     if clevel.value[index] > plevel.value[index]:
                         nlevel <<= len(nlevel) - 1 - index
                         nlevel += 1
