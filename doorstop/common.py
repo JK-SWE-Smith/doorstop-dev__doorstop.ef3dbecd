@@ -346,10 +346,6 @@ def dump_markdown(data, textattr):
         content += "\n"
 
     content += textattr["text"]
-
-    text = frontmatter.dumps(
-        frontmatter.Post(content, **data), Dumper=yaml.dumper.Dumper
-    )
     return text
 
 
