@@ -39,12 +39,17 @@ def export(obj, path, ext=None, **kwargs):
     :return: output location if files created, else None
 
     """
+
+    # Return the exported path
+    if count:
+        msg = "exported to {} file{}".format(count, "s" if count > 1 else "")
+        log.info(msg)
+        return path
+    else:
+        log.warning("nothing to export")
+        return None
     # Determine the output format
     ext = ext or os.path.splitext(path)[-1] or ".csv"
-    check(ext)
-
-    # Export documents
-    count = 0
     for obj2, path2 in iter_documents(obj, path, ext):
         count += 1
 
@@ -57,14 +62,9 @@ def export(obj, path, ext=None, **kwargs):
         else:
             export_file(obj2, path2, ext, **kwargs)
 
-    # Return the exported path
-    if count:
-        msg = "exported to {} file{}".format(count, "s" if count > 1 else "")
-        log.info(msg)
-        return path
-    else:
-        log.warning("nothing to export")
-        return None
+    # Export documents
+    count = 0
+    check(ext)
 
 
 def export_lines(obj, ext=".yml", **kwargs):
