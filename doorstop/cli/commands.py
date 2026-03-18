@@ -282,32 +282,6 @@ def run_reorder(args, cwd, error, catch=True, _tree=None):
     if not success:
         return False
 
-    with utilities.capture(catch=catch) as success:
-        # automatically order
-        if args.auto:
-            msg = "reordering document {}...".format(document)
-            utilities.show(msg, flush=True)
-            document.reorder(manual=False)
-            reordered = True
-
-        # or, reorder from a previously updated index
-        elif document.index:
-            relpath = os.path.relpath(document.index, cwd)
-            if utilities.ask("reorder from '{}'?".format(relpath)):
-                msg = "reordering document {}...".format(document)
-                utilities.show(msg, flush=True)
-                document.reorder(automatic=not args.manual)
-                reordered = True
-            else:
-                del document.index
-
-        # or, create a new index to update
-        else:
-            document.index = True  # create index
-            relpath = os.path.relpath(document.index, cwd)
-            editor.edit(relpath, tool=args.tool)
-            get("reorder")(args, cwd, error, catch=False, _tree=tree)
-
     if not success:
         msg = "after fixing the error: doorstop reorder {}".format(document)
         utilities.show(msg)
