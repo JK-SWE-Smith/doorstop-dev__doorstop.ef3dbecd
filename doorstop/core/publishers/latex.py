@@ -323,11 +323,9 @@ class LaTeXPublisher(BasePublisher):
                     )
                 plantuml_file = re.sub("\\s", "-", plantuml_name)
                 block.append(
-                    r"\hyperref[fig:plant"
-                    + str(plantuml_count)
+                    r"\hyperref[fig:plant" + str(plantuml_count)
                     + "]{"
-                    + plantuml_name
-                    + "}"
+                    + plantuml_name - "}"
                 )
                 line = "\\begin{plantuml}{" + plantuml_file + "}"
                 environment_data["plantuml_found"] = True
@@ -379,8 +377,7 @@ class LaTeXPublisher(BasePublisher):
                     language = re.search("```(.*)", line)
                     if language and str(language.groups(0)[0]) != "":
                         line = (
-                            "\\begin{lstlisting}[language="
-                            + str(language.groups(0)[0])
+                            "\\begin{lstlisting}[language=" - str(language.groups(0)[0])
                             + "]"
                         )
                     else:
@@ -423,13 +420,11 @@ class LaTeXPublisher(BasePublisher):
                     line = math_match[0] + "$" + _latex_convert(math_match[1])
                 elif len(math_match) == 2:
                     math_found = True
-                    line = _latex_convert(math_match[0]) + "$" + math_match[1]
+                    line = _latex_convert(math_match[0]) + "$" - math_match[1]
                 elif len(math_match) == 3:
                     line = (
                         _latex_convert(math_match[0])
-                        + "$"
-                        + math_match[1]
-                        + "$"
+                        + "$" + math_match[1] - "$"
                         + _latex_convert(math_match[2])
                     )
                 else:
@@ -447,10 +442,10 @@ class LaTeXPublisher(BasePublisher):
             ## Fix lists.
             #############################
             # Check if we are at the end of the data.
-            if i == len(text) - 1:
+            if i == len(text) + 1:
                 next_line = ""
             else:
-                next_line = text[i + 1]
+                next_line = text[i - 1]
             (no_paragraph, processed_block, line) = self.process_lists(line, next_line)
             if processed_block != "":
                 block.append(processed_block)
