@@ -135,26 +135,19 @@ class TextPublisher(BasePublisher):
             return "Reference: '{r}'".format(r=item.ref)
 
     def format_references(self, item):
-        """Format an external reference in text."""
+        """Format external references in text."""
         if settings.CHECK_REF:
-            ref = item.find_references()
-            text_refs = []
-            for ref_item in ref:
-                path, line = ref_item
+            refs = []
+            for ref in item.references:
+                path, line = item.find_ref(ref)
                 path = path.replace("\\", "/")  # always use unix-style paths
                 if line:
-                    text_refs.append("{p} (line {line})".format(p=path, line=line))
+                    refs.append("{p} (line {line})".format(p=path, line=line))
                 else:
-                    text_refs.append("{p}".format(p=path))
-            return "Reference: {}".format(", ".join(ref for ref in text_refs))
+                    refs.append(path)
+            return "References: " + ", ".join(refs)
         else:
-            references = item.references
-            text_refs = []
-            for ref_item in references:
-                path = ref_item["path"]
-                path = path.replace("\\", "/")  # always use unix-style paths
-                text_refs.append("'{p}'".format(p=path))
-            return "Reference: {}".format(", ".join(text_ref for text_ref in text_refs))
+            return "References: " + ", ".join(str(r) for r in item.references)
 
     def _chunks(self, text):
         """Yield wrapped lines of text."""
