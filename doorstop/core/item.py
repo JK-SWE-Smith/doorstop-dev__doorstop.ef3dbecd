@@ -718,8 +718,14 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         except KeyError:
             log.warning("link to {0} does not exist".format(uid))
 
-    def is_reviewed(self):
-        return self._data["reviewed"]
+    @property  # type: ignore
+    @auto_load
+    def reviewed(self):
+        """Indicate if the item has been reviewed."""
+        stamp = self.stamp(links=True)
+        if self._data["reviewed"] == Stamp(True):
+            self._data["reviewed"] = stamp
+        return self._data["reviewed"] == stamp
 
     @requires_tree
     def find_ref(self):
