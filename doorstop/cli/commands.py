@@ -415,7 +415,6 @@ def run_review(args, cwd, error, catch=True):
 
     """
     with utilities.capture(catch=catch) as success:
-        tree = _get_tree(args, cwd)
 
         for item in _iter_items(args, tree, error):
             utilities.show("marking item {} as reviewed...".format(item.uid))
