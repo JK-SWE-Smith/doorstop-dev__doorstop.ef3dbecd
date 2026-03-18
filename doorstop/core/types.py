@@ -408,7 +408,7 @@ class Level:
 
     def __rshift__(self, value):
         if value > 0:
-            parts = list(self._parts) + [1] * value
+            parts = list(self._parts) + value
             return Level(parts, heading=self.heading)
         else:
             return self.__lshift__(abs(value))
