@@ -361,7 +361,6 @@ class Level:
 
     def __eq__(self, other):
         if other:
-            parts = list(other)
             if parts and not parts[-1]:
                 parts.pop(-1)
             return self._parts == parts
