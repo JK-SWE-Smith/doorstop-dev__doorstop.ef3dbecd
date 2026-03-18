@@ -366,48 +366,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         textattributes = {}
         if not textattributekeys:
             textattributekeys = []
-
-        for key, value in self._data.items():
-            # if key in list of pure text attributes,
-            # then store as-is in extra textattribute dict
-            if key in textattributekeys:
-                textattributes[key] = value
-                continue
-
-            if key == "level":
-                value = value.yaml  # type: ignore
-            elif key == "text":
-                value = value.yaml  # type: ignore
-            elif key == "header":
-                # Handle for case if the header is undefined in YAML
-                if hasattr(value, "yaml"):
-                    value = value.yaml  # type: ignore
-                else:
-                    value = ""
-            elif key == "ref":
-                value = value.strip()
-            elif key == "references":
-                if value is None:
-                    continue
-                stripped_value = []
-                for el in value:
-                    ref_dict = {"path": el["path"].strip(), "type": "file"}  # type: ignore
-
-                    if "keyword" in el:
-                        ref_dict["keyword"] = el["keyword"]  # type: ignore
-
-                    if "sha" in el:
-                        ref_dict["sha"] = el["sha"]  # type: ignore
-                    stripped_value.append(ref_dict)
-
-                value = stripped_value  # type: ignore
-            elif key == "links":
-                value = [{str(i): i.stamp.yaml} for i in sorted(value)]  # type: ignore
-            elif key == "reviewed":
-                value = value.yaml  # type: ignore
-            else:
-                value = _convert_to_yaml(0, len(key) + 2, value)
-            data[key] = value
         return data, textattributes
 
     @property  # type: ignore
