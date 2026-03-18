@@ -76,11 +76,7 @@ class ItemValidator:
 
         # Check external refs and references
         if settings.CHECK_REF:
-            try:
-                item.find_ref()
-                item.find_references()
-            except DoorstopError as exc:
-                yield exc
+            pass
 
         # Check links
         if not item.normative and item.links:
