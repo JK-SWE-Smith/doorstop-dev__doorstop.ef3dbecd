@@ -344,24 +344,10 @@ def check(ext, get_lines_gen=False, get_file_func=False):
     fmt = "unknown {{}} format: {} (options: {{}})".format(ext or None)
 
     if get_lines_gen:
-        try:
-            gen = FORMAT_LINES[ext]
-        except KeyError:
-            exc = DoorstopError(fmt.format("lines export", lines_exts))
-            raise exc from None
-        else:
-            log.debug("found lines generator for: {}".format(ext))
-            return gen
+        pass
 
     if get_file_func:
-        try:
-            func = FORMAT_FILE[ext]
-        except KeyError:
-            exc = DoorstopError(fmt.format("file export", file_exts))
-            raise exc from None
-        else:
-            log.debug("found file creator for: {}".format(ext))
-            return func
+        pass
 
     if ext not in FORMAT:
         exc = DoorstopError(fmt.format("export", exts))
