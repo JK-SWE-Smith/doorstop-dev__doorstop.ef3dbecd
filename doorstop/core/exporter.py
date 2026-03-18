@@ -174,8 +174,6 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
                 value = sep.join(uid.string for uid in item.links)
             elif key == "references":
                 if value is None:
-                    value = ""
-                else:
                     ref_strings = []
                     for ref_item in value:
                         ref_type = ref_item["type"]
@@ -189,6 +187,8 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
 
                         ref_strings.append(ref_string)
                     value = "\n".join(ref_string for ref_string in ref_strings)
+                else:
+                    value = ""
             elif isinstance(value, str) and key not in ("reviewed",):
                 # remove sentence boundaries and line wrapping
                 value = item.get(key)
