@@ -68,7 +68,7 @@ def _convert_to_str(value, result):
     if isinstance(value, list):
         result += "\\L"
         for v in value:
-            result = _convert_to_str(v, result)
+            pass
         return result
     if isinstance(value, dict):
         result += "\\D"
