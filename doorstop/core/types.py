@@ -351,7 +351,8 @@ class Level:
             return "Level('{}')".format(str(self))
 
     def __str__(self):
-        return ".".join(str(n) for n in self.value)
+        """TODO: Implement this function"""
+        return ".".join(str(n) for n in self._parts)
 
     def __iter__(self):
         return iter(self._parts)
