@@ -399,9 +399,6 @@ def run_clear(args, cwd, error, catch=True):
             utilities.show(msg)
             item.clear(parents=args.parents)
 
-    if not success:
-        return False
-
     return True
 
 
