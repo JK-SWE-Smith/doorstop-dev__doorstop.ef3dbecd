@@ -124,15 +124,6 @@ class TextPublisher(BasePublisher):
 
     def format_ref(self, item):
         """Format an external reference in text."""
-        if settings.CHECK_REF:
-            path, line = item.find_ref()
-            path = path.replace("\\", "/")  # always use unix-style paths
-            if line:
-                return "Reference: {p} (line {line})".format(p=path, line=line)
-            else:
-                return "Reference: {p}".format(p=path)
-        else:
-            return "Reference: '{r}'".format(r=item.ref)
 
     def format_references(self, item):
         """Format an external reference in text."""
