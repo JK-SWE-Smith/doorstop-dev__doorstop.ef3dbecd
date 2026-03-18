@@ -30,14 +30,10 @@ log = common.logger(__name__)
 def main(args=None):
     """Process command-line arguments and run the program."""
     from doorstop import GUI, VERSION
-
-    # Shared options
-    debug = argparse.ArgumentParser(add_help=False)
     debug.add_argument("-V", "--version", action="version", version=VERSION)
     debug.add_argument(
         "-v", "--verbose", action="count", default=0, help="enable verbose logging"
     )
-    shared = {"formatter_class": HelpFormatter, "parents": [debug]}
     parser = argparse.ArgumentParser(prog=GUI, description=__doc__, **shared)
 
     # Build main parser
@@ -53,7 +49,7 @@ def main(args=None):
 
     # Run the program
     try:
-        success = run(args, os.getcwd(), parser.error)
+        pass
     except KeyboardInterrupt:
         log.debug("program interrupted")
         success = False
