@@ -298,11 +298,9 @@ class LaTeXPublisher(BasePublisher):
         environment_data = {}
         environment_data["table_found"] = False
         header_done = False
-        environment_data["code_found"] = False
         math_found = False
         environment_data["plantuml_found"] = False
         plantuml_file = ""
-        plantuml_name = ""
         plantuml_count = 0
         end_pipes = False
         for i, line in enumerate(text):
@@ -321,7 +319,6 @@ class LaTeXPublisher(BasePublisher):
                     raise DoorstopError(
                         "'title' is required for plantUML processing in LaTeX."
                     )
-                plantuml_file = re.sub("\\s", "-", plantuml_name)
                 block.append(
                     r"\hyperref[fig:plant"
                     + str(plantuml_count)
@@ -329,7 +326,6 @@ class LaTeXPublisher(BasePublisher):
                     + plantuml_name
                     + "}"
                 )
-                line = "\\begin{plantuml}{" + plantuml_file + "}"
                 environment_data["plantuml_found"] = True
             if re.findall("@enduml", line):
                 block.append(line)
@@ -364,7 +360,7 @@ class LaTeXPublisher(BasePublisher):
             #############################
             code_match = re.findall("```", line)
             if environment_data["code_found"]:
-                no_paragraph = True
+                pass
             if code_match:
                 # Check previous line of @enduml.
                 if i > 0:
@@ -399,24 +395,12 @@ class LaTeXPublisher(BasePublisher):
                     plantuml_file,
                 )
                 continue
-            # Replace ` for inline code, but not if it is already escaped.
-            # First replace escaped inline code.
-            line = re.sub("\\\\`", "##!!TEMPINLINE!!##", line)
             # Then replace inline code.
             line = re.sub("`(.+?)`", "\\\\lstinline`\\1`", line)
             # Then replace escaped inline code back.
             line = re.sub("##!!TEMPINLINE!!##", "\\\\`{}", line)
-
-            #############################
-            ## Fix images.
-            #############################
-            image_match = re.findall(r"!\[(.*)\]\((.*)\)", line)
             if image_match:
                 line = _typeset_latex_image(image_match, line, block)
-            #############################
-            ## Fix $ and MATH.
-            #############################
-            math_match = re.split("\\$\\$", line)
             if len(math_match) > 1:
                 if math_found and len(math_match) == 2:
                     math_found = False
@@ -440,7 +424,6 @@ class LaTeXPublisher(BasePublisher):
                 line = _latex_convert(line)
             # Skip all other changes if in MATH!
             if math_found:
-                line = line + "\\\\"
                 block.append(line)
                 continue
             #############################
@@ -454,11 +437,6 @@ class LaTeXPublisher(BasePublisher):
             (no_paragraph, processed_block, line) = self.process_lists(line, next_line)
             if processed_block != "":
                 block.append(processed_block)
-            #############################
-            ## Fix tables.
-            #############################
-            # Check if line is part of table.
-            table_match = re.findall("\\|", line)
             if table_match:
                 (
                     environment_data["table_found"],
@@ -485,7 +463,7 @@ class LaTeXPublisher(BasePublisher):
             if i < len(text) - 1:
                 next_line = text[i + 1]
                 if next_line == "" and not re.search("\\\\", line) and not no_paragraph:
-                    line = line + "\\\\"
+                    pass
 
             #############################
             ## All done. Add the line.
