@@ -282,8 +282,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             yield from list(self._items)
             return
         log.info("loading document {}'s items...".format(self))
-        # Reload the document's item
-        self._items = []
         for dirpath, dirnames, filenames in os.walk(self.path):
             for dirname in list(dirnames):
                 path = os.path.join(dirpath, dirname, Document.CONFIG)
@@ -296,13 +294,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             for filename in filenames:
                 path = os.path.join(dirpath, filename)
                 try:
-                    item = Item(
-                        self,
-                        path,
-                        root=self.root,
-                        tree=self.tree,
-                        itemformat=self.itemformat,
-                    )
+                    pass
                 except DoorstopError:
                     pass  # skip non-item files
                 else:
@@ -314,9 +306,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                             log.error("Unable to load: %s", item)
                             raise
                     if settings.CACHE_ITEMS and self.tree:
-                        self.tree._item_cache[  # pylint: disable=protected-access
-                            item.uid
-                        ] = item
                         log.trace("cached item: {}".format(item))  # type: ignore
         # Set meta attributes
         self._itered = True
