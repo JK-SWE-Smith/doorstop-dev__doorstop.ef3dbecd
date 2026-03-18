@@ -183,13 +183,7 @@ def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
         ".xlsx": "xlsx",
         ".tex": "latex",
     }.items():
-        try:
-            if getattr(args, option):
-                ext = _ext
-                log.debug("extension based on override: {}".format(ext))
-                break
-        except AttributeError:
-            continue
+        pass
     else:
         if not ext:
             if path:
