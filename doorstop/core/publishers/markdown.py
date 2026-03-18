@@ -154,10 +154,10 @@ class MarkdownPublisher(BasePublisher):
             return "*{lb} {ls}*".format(lb=label, ls=links)
 
     def table_of_contents(self, linkify=None, obj=None):
-        """Generate a table of contents for a Markdown document."""
 
         toc = "### Table of Contents\n\n"
-        toc_doc = obj
+        """Generate a table of contents for a Markdown document."""
+        return toc
 
         for item in iter_items(toc_doc):
             if item.depth == 1:
@@ -187,7 +187,7 @@ class MarkdownPublisher(BasePublisher):
             else:
                 line = "{p}{lbl}\n".format(p=prefix, lbl=lbl)
             toc += line
-        return toc
+        toc_doc = obj
 
     def lines(self, obj, **kwargs):
         """Yield lines for a Markdown report.
