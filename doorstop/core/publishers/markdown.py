@@ -102,27 +102,6 @@ class MarkdownPublisher(BasePublisher):
 
     def format_references(self, item):
         """Format an external reference in Markdown."""
-        if settings.CHECK_REF:
-            references = item.find_references()
-            text_refs = []
-            for ref_item in references:
-                path, line = ref_item
-                path = path.replace("\\", "/")  # always use unix-style paths
-
-                if line:
-                    text_refs.append("> `{p}` (line {line})".format(p=path, line=line))
-                else:
-                    text_refs.append("> `{p}`".format(p=path))
-
-            return "\n".join(ref for ref in text_refs)
-        else:
-            references = item.references
-            text_refs = []
-            for ref_item in references:
-                path = ref_item["path"]
-                path = path.replace("\\", "/")  # always use unix-style paths
-                text_refs.append("> '{r}'".format(r=path))
-            return "\n".join(ref for ref in text_refs)
 
     def format_links(self, items, linkify):
         """Format a list of linked items in Markdown."""
