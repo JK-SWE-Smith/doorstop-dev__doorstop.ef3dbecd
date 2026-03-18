@@ -55,10 +55,6 @@ class BasePublisher(metaclass=ABCMeta):
 
     def setup(self, linkify, index, matrix):
         """Check and store linkfy, index and matrix settings."""
-        if linkify is None:
-            self.linkify = is_tree(self.object) and self.ext in [".html", ".md", ".tex"]
-        else:
-            self.linkify = linkify
         if index is None:
             self.index = is_tree(self.object) and self.ext == ".html"
         else:
