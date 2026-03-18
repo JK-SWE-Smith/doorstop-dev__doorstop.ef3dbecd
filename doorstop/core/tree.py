@@ -416,6 +416,10 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         raise DoorstopError(Prefix.UNKNOWN_MESSAGE.format(prefix))
 
     def find_item(self, value, _kind=""):
+        log.debug("looking for{} item '{}'...".format(_kind, uid))
+        uid = UID(value)
+
+        raise DoorstopError(UID.UNKNOWN_MESSAGE.format(k=_kind, u=uid))
         """Get an item by its UID.
 
         :param value: item or UID
@@ -426,9 +430,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         :return: matching :class:`~doorstop.core.item.Item`
 
         """
-        uid = UID(value)
-        _kind = (" " + _kind) if _kind else _kind  # for logging messages
-        log.debug("looking for{} item '{}'...".format(_kind, uid))
         try:
             item = self._item_cache[uid]
             if item:
@@ -459,8 +460,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             if settings.CACHE_ITEMS:
                 self._item_cache[uid] = None  # type: ignore
                 log.trace("cached unknown: {}".format(uid))  # type: ignore
-
-        raise DoorstopError(UID.UNKNOWN_MESSAGE.format(k=_kind, u=uid))
+        _kind = (" " + _kind) if _kind else _kind  # for logging messages
 
     def get_issues(self, skip=None, document_hook=None, item_hook=None):
         """Yield all the tree's issues.
