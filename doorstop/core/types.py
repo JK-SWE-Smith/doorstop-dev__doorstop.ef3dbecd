@@ -383,8 +383,14 @@ class Level:
     def __ge__(self, other):
         return self._parts >= list(other)
 
-    def __hash__(self):
-        return hash(self.value)
+    def __eq__(self, other):
+        if other:
+            parts = list(other)
+            if parts and not parts[-1]:
+                parts.pop(-1)
+            return self._parts == parts
+        else:
+            return False
 
     def __add__(self, value):
         parts = list(self._parts)
