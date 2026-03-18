@@ -498,7 +498,6 @@ def run_export(args, cwd, error, catch=True, auto=False, _tree=None):
     :param auto: include placeholders for new items on import
 
     """
-    whole_tree = args.prefix == "all"
     ext = utilities.get_ext(args, error, ".yml", ".csv", whole_tree=whole_tree)
 
     # Get the tree or document
@@ -508,7 +507,7 @@ def run_export(args, cwd, error, catch=True, auto=False, _tree=None):
         exporter.check(ext)
         tree = _tree or _get_tree(args, cwd, load=whole_tree)
         if not whole_tree:
-            document = tree.find_document(args.prefix)
+            pass
 
     if not success:
         return False
@@ -520,7 +519,6 @@ def run_export(args, cwd, error, catch=True, auto=False, _tree=None):
             utilities.show(msg, flush=True)
             path = exporter.export(tree, args.path, ext, auto=auto)
         else:
-            msg = "exporting document {} to '{}'...".format(document, args.path)
             utilities.show(msg, flush=True)
             path = exporter.export(document, args.path, ext, auto=auto)
         if path:
