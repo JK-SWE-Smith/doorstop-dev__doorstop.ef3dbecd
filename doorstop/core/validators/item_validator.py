@@ -113,43 +113,19 @@ class ItemValidator:
             item.save()
 
     @staticmethod
+    @staticmethod
     def _get_issues_document(item, document, skip):
         """Yield all the item's issues against its document."""
-        log.debug("getting issues against document...")
-
-        if document in skip:
+        if document.prefix in skip:
             log.debug("skipping issues against document %s...", document)
             return
 
-        # Verify an item's UID matches its document's prefix
-        if item.uid.prefix != document.prefix:
-            msg = "prefix differs from document ({})".format(document.prefix)
-            yield DoorstopInfo(msg)
-
-        # Verify that normative, non-derived items in a child document have at
-        # least one link.  It is recommended that these items have an upward
-        # link to an item in the parent document, however, this is not
-        # enforced.  An info message is generated if this is not the case.
-        if all((document.parent, item.normative, not item.derived)) and not item.links:
-            msg = "no links to parent document: {}".format(document.parent)
-            yield DoorstopWarning(msg)
-
-        # Verify an item's links are to the correct parent
-        for uid in item.links:
+        # Check the item's level against the document's levels
+        if settings.CHECK_LEVELS:
             try:
-                prefix = uid.prefix
-            except DoorstopError:
-                msg = "invalid UID in links: {}".format(uid)
-                yield DoorstopError(msg)
-            else:
-                if document.parent and prefix != document.parent:
-                    # this is only 'info' because a document is allowed
-                    # to contain items with a different prefix, but
-                    # Doorstop will not create items like this
-                    msg = "parent is '{}', but linked to: {}".format(
-                        document.parent, uid
-                    )
-                    yield DoorstopInfo(msg)
+                document.find_level(item.level)
+            except DoorstopError as exc:
+                yield exc
 
     def _get_issues_tree(self, item, tree):
         """Yield all the item's issues against its tree."""
