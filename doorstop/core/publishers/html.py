@@ -252,10 +252,6 @@ class HtmlPublisher(MarkdownPublisher):
     def format_item_link(self, item, linkify=True, is_doc=True):
         """Format an item link in HTML."""
         if linkify and is_item(item):
-            if is_doc:
-                tmpRef = ""
-            else:
-                tmpRef = "documents/"
             if item.header:
                 link = '<a href="{r}{p}.html#{u}">{u} {h}</a>'.format(
                     u=item.uid, h=item.header, p=item.document.prefix, r=tmpRef
@@ -266,7 +262,7 @@ class HtmlPublisher(MarkdownPublisher):
                 )
             return link
         else:
-            return str(item.uid)  # if not `Item`, assume this is an `UnknownItem`
+            return str(item.uid)
 
     def lines(self, obj, **kwargs):
         """Yield lines for an HTML report.
