@@ -174,13 +174,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             children = self._get_prefix_of_children(document2)
             document2.children = children
 
-    # attributes #############################################################
-
-    @property
-    def documents(self):
-        """Get an list of documents in the tree."""
-        return list(self)
-
     @property
     def vcs(self):
         """Get the working copy."""
@@ -284,25 +277,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
                 return item
 
         raise DoorstopError(UID.UNKNOWN_MESSAGE.format(k="", u=uid))
-
-    def check_for_cycle(self, item, cid, path):
-        """Check if a cyclic dependency would be created.
-
-        :param item: an item on the dependency path
-        :param cid: the child item's UID
-        :param path: the path of UIDs from the child item to the item
-
-        :raises: :class:`~doorstop.common.DoorstopError` if the link
-            would create a cyclic dependency
-        """
-        for did in item.links:
-            path2 = path + [did]
-            if did in path:
-                s = " -> ".join(list(map(str, path2)))
-                msg = "link would create a cyclic dependency: {}".format(s)
-                raise DoorstopError(msg)
-            dep = self.find_item(did, _kind="dependency")
-            self.check_for_cycle(dep, cid, path2)
 
     # decorators are applied to methods in the associated classes
     def link_items(self, cid, pid):
@@ -660,11 +634,3 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         if encoding not in (UTF8, CP437):
             encoding = ASCII
         return BOX[name][encoding]
-
-    # decorators are applied to methods in the associated classes
-    def delete(self):
-        """Delete the tree and its documents and items."""
-        for document in self:
-            document.delete()
-        self.document = None
-        self.children = []
