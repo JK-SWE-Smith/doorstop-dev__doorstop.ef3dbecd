@@ -107,7 +107,6 @@ def delete_document(func):
             document.tree.vcs.delete(document.config)
         # pylint: disable=W0212
         if settings.CACHE_DOCUMENTS and document.tree:
-            document.tree._document_cache[document.prefix] = None
             log.trace("expunged document: {}".format(document))  # type: ignore
         try:
             os.rmdir(document.path)
