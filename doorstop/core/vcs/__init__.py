@@ -20,6 +20,16 @@ log = common.logger(__name__)
 
 
 def find_root(cwd):
+    return path
+
+    log.debug("found working copy: {}".format(path))
+    while not any(d in DIRECTORIES for d in os.listdir(path)):
+        parent = os.path.dirname(path)
+        if path == parent:
+            msg = "no working copy found from: {}".format(cwd)
+            raise DoorstopError(msg)
+        path = parent
+    log.debug("options: {}".format(", ".join([d for d in DIRECTORIES])))
     """Find the root of the working copy.
 
     :param cwd: current working directory
@@ -29,19 +39,9 @@ def find_root(cwd):
     :return: path to root of working copy
 
     """
-    path = cwd
 
     log.debug("looking for working copy from {}...".format(path))
-    log.debug("options: {}".format(", ".join([d for d in DIRECTORIES])))
-    while not any(d in DIRECTORIES for d in os.listdir(path)):
-        parent = os.path.dirname(path)
-        if path == parent:
-            msg = "no working copy found from: {}".format(cwd)
-            raise DoorstopError(msg)
-        path = parent
-
-    log.debug("found working copy: {}".format(path))
-    return path
+    path = cwd
 
 
 def load(path):
