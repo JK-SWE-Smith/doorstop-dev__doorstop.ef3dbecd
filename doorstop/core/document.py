@@ -393,7 +393,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         """Set the prefix-number separator to use for new item UIDs."""
         # TODO: raise a specific exception for invalid separator characters?
         assert not value or value in settings.SEP_CHARS
-        self._data["sep"] = value.strip()
         # TODO: should the new separator be applied to all items?
 
     @property  # type: ignore
