@@ -94,35 +94,51 @@ class UID:
         param stamp: stamp of :class:`~doorstop.core.item.Item` (if known)
 
         """
-        if values and isinstance(values[0], UID):
-            self.stamp: Stamp = stamp or values[0].stamp
+        self._prefix = None
+        self._number = None
+        self._name = None
+        self._exc = None
+        self._value = ""
+        self.stamp = stamp
+
+        if not values:
             return
-        self.stamp = stamp or Stamp()
-        # Join values
-        if len(values) == 0:  # pylint: disable=len-as-condition
-            self.value = ""
-        elif len(values) == 1:
-            value = values[0]
-            if isinstance(value, str) and ":" in value:
-                # split UID:stamp into a dictionary
-                pair = value.rsplit(":", 1)
-                value = {pair[0]: pair[1]}
-            if isinstance(value, dict):
-                first = list(value.items())[0]
-                self.value = str(first[0])
-                self.stamp = self.stamp or Stamp(first[1])
-            else:
-                self.value = str(value) if values[0] else ""
+
+        # Option 2: dictionary {UID: stamp}
+        if len(values) == 1 and isinstance(values[0], dict):
+            d = values[0]
+            if d:
+                key = list(d.keys())[0]
+                self.stamp = d[key]
+                values = (key,)
+
+        # Option 1: single string "UID:stamp" or just "UID"
+        if len(values) == 1 and isinstance(values[0], str):
+            s = values[0]
+            if ":" in s:
+                uid_str, self.stamp = s.split(":", 1)
+                values = (uid_str,)
+            # Parse the UID string
+            prefix, number, name, exc = UID.split_uid(values[0])
+            self._prefix = prefix
+            self._number = number
+            self._name = name
+            self._exc = exc
+            self._value = values[0]
+        # Option 3: prefix, separator, number, digit count
         elif len(values) == 4:
-            # pylint: disable=no-value-for-parameter
-            self.value = UID.join_uid_4(*values)
+            prefix, sep, number, digits = values
+            self._prefix = Prefix(prefix)
+            self._number = number
+            self._name = ""
+            self._value = UID.join_uid_4(prefix, sep, number, digits)
+        # Option 4: prefix, separator, name
         elif len(values) == 3:
-            # pylint: disable=no-value-for-parameter
-            self.value = UID.join_uid_3(*values)
-        else:
-            raise TypeError("__init__() takes 1, 3, or 4 positional arguments")
-        # Split values
-        self._prefix, self._number, self._name, self._exc = UID.split_uid(self.value)
+            prefix, sep, name = values
+            self._prefix = Prefix(prefix)
+            self._number = -1
+            self._name = name
+            self._value = UID.join_uid_3(prefix, sep, name)
 
     def __repr__(self):
         if self.stamp:
