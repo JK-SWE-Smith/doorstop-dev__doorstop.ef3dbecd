@@ -204,43 +204,18 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             try:
                 if key == "prefix":
                     self._data[key] = Prefix(value)
-                elif key == "sep":
-                    self._data[key] = value.strip()
-                elif key == "parent":
-                    self._data[key] = value.strip()
-                elif key == "digits":
-                    self._data[key] = int(value)  # type: ignore
-                elif key == "itemformat":
-                    self._data[key] = value.strip()
-                else:
-                    msg = "unexpected document setting '{}' in: {}".format(
-                        key, self.config
-                    )
-                    raise DoorstopError(msg)
             except (AttributeError, TypeError, ValueError):
                 msg = "invalid value for '{}' in: {}".format(key, self.config)
                 raise DoorstopError(msg)
         # Store parsed attributes
         attributes = data.get("attributes", {})
         for key, value in attributes.items():
-            if key == "defaults":
-                self._attribute_defaults = value
-            elif key == "reviewed":
-                self._extended_reviewed = sorted(set(v for v in value))
-            elif key == "publish":
-                self._attribute_publish = value
-            else:
-                msg = "unexpected attributes configuration '{}' in: {}".format(
-                    key, self.config
-                )
-                raise DoorstopError(msg)
+            pass
 
         self.extensions = data.get("extensions", {})
 
         # Set meta attributes
         self._loaded = True
-        if reload:
-            list(self._iter(reload=reload))
 
     @edit_document
     def save(self):
