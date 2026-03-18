@@ -54,7 +54,6 @@ class ItemValidator:
         """
         assert document_hook is None
         assert item_hook is None
-        skip = [] if skip is None else skip
 
         log.info("checking item %s...", item)
 
