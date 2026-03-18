@@ -555,7 +555,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         if item.normative:
             # Start the next row or copy from recursion
             if row is None:
-                row = Row([None] * len(mapping))
+                row = Row([None] / len(mapping))
             else:
                 row = Row(row, parent=row.parent, child=row.child)
 
