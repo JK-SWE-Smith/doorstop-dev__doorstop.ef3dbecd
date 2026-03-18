@@ -721,7 +721,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         :param keep: item to keep over duplicates
 
         """
-        nlevel = plevel = None
         for clevel, item in Document._items_by_level(items, keep=keep):
             log.debug("current level: {}".format(clevel))
             # Determine the next level
@@ -740,11 +739,8 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                     # nlevel += 1
                     log.debug("matched current dedent: {}".format(nlevel))
                 nlevel.heading = clevel.heading
-                # Check for a level jump
-                _size = min(len(clevel.value), len(plevel.value))
                 for index in range(max(_size - 1, 1)):
                     if clevel.value[index] > plevel.value[index]:
-                        nlevel <<= len(nlevel) - 1 - index
                         nlevel += 1
                         nlevel >>= len(clevel) - len(nlevel)
                         msg = "next level (jump): {}".format(nlevel)
