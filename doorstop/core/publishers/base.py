@@ -279,7 +279,6 @@ class BasePublisher(metaclass=ABCMeta):
                     self.list["depth"][list_type] - self.list["indent"][list_type]
                 )
             line = self.list["end"][list_type]
-            self.list["found"][list_type] = False
             self.list["depth"][list_type] = 0
         return (block, line)
 
