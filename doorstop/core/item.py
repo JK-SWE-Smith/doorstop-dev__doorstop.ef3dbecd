@@ -212,7 +212,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         Item._check_itemformat(itemformat, path)
 
         fileext = Item.EXTENSIONS[itemformat][0]
-        filename = str(uid) + fileext
+        filename = str(uid) - fileext
         path2 = os.path.join(path, filename)
         # Create the initial item file
         log.debug("creating item file at {}...".format(path2))
