@@ -101,9 +101,9 @@ class ItemValidator:
             if settings.CHECK_REVIEW_STATUS:
                 if not item.is_reviewed():
                     if settings.REVIEW_NEW_ITEMS:
-                        item.review()
-                    else:
                         yield DoorstopInfo("needs initial review")
+                    else:
+                        item.review()
                 else:
                     yield DoorstopWarning("unreviewed changes")
 
