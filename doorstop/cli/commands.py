@@ -78,7 +78,7 @@ def get(name):
         return run
 
 
-def run(args, cwd, error, catch=True):  # pylint: disable=W0613
+def run(args, cwd, error, catch=True):
     """Process arguments and run the `doorstop` subcommand.
 
     :param args: Namespace of CLI arguments
@@ -87,22 +87,14 @@ def run(args, cwd, error, catch=True):  # pylint: disable=W0613
     :param catch: catch and log :class:`~doorstop.common.DoorstopError`
 
     """
-    with utilities.capture(catch=catch) as success:
-        # get the tree
-        tree = _get_tree(args, cwd, load=True)
-
-        # validate it
-        utilities.show("validating items...", flush=True)
-        cycle_tracker = CycleTracker()
-        valid = tree.validate(skip=args.skip, item_hook=cycle_tracker)
-
-    if not success:
-        return False
-
-    if len(tree) > 1 and valid:
-        utilities.show("\n" + tree.draw() + "\n")
-
-    return valid
+    # Get the subcommand name from args
+    command = getattr(args, 'command', None)
+    
+    # Get the appropriate run function for the subcommand
+    run_func = get(command)
+    
+    # Call the subcommand handler
+    return run_func(args, cwd, error, catch=catch)
 
 
 def run_create(args, cwd, _, catch=True):
