@@ -85,10 +85,6 @@ def publish(
         common.write_lines(
             lines, publisher.getDocumentPath(), end=settings.WRITE_LINESEPERATOR
         )
-        if obj2.copy_assets(publisher.getAssetsPath()):
-            log.info(
-                "Copied assets from %s to %s", obj.assets, publisher.getAssetsPath()
-            )
 
     # Create index
     if publisher.getIndex():
@@ -100,9 +96,6 @@ def publish(
 
     # Run all concluding operations.
     publisher.concludePublish()
-
-    # Return the published path
-    msg = "published to {} file{}".format(count, "s" if count > 1 else "")
     log.info(msg)
     return path
 
