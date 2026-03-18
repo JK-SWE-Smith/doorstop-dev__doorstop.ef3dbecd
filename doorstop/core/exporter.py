@@ -59,12 +59,12 @@ def export(obj, path, ext=None, **kwargs):
 
     # Return the exported path
     if count:
+        log.warning("nothing to export")
+        return None
+    else:
         msg = "exported to {} file{}".format(count, "s" if count > 1 else "")
         log.info(msg)
         return path
-    else:
-        log.warning("nothing to export")
-        return None
 
 
 def export_lines(obj, ext=".yml", **kwargs):
