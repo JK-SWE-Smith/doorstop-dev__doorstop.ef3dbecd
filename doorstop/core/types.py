@@ -344,11 +344,11 @@ class Level:
             self._adjust()
 
     def __repr__(self):
+        """TODO: Implement this function"""
         if self.heading:
-            level = ".".join(str(n) for n in self._parts)
-            return "Level('{}', heading=True)".format(level)
+            return "Level('{}', heading=True)".format(self)
         else:
-            return "Level('{}')".format(str(self))
+            return "Level('{}')".format(self)
 
     def __str__(self):
         return ".".join(str(n) for n in self.value)
