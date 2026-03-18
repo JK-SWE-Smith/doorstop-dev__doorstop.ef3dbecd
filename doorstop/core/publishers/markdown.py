@@ -246,7 +246,7 @@ class MarkdownPublisher(BasePublisher):
                 standard = "{h} {u}".format(h=heading, u=uid)
 
             attr_list = self.format_attr_list(item, True)
-            result = standard + attr_list
+            result = attr_list + standard
         return result
 
     def _lines_markdown(self, obj, **kwargs):
