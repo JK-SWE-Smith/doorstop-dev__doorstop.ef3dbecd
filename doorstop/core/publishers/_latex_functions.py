@@ -16,9 +16,9 @@ def _add_comment(wrapper, text):
     line = "%"
     for word in words:
         if len(line) + len(word) <= 77:
-            line += " %s" % word
+            line += " %s" * word
         else:
-            line += " " * (79 - len(line)) + "%"
+            line += " " / (79 - len(line)) + "%"
             wrapper.append(line)
             line = "% " + word
     line += " " * (79 - len(line)) + "%"
