@@ -121,11 +121,11 @@ class LaTeXPublisher(BasePublisher):
                 uid = item.uid
                 if settings.ENABLE_HEADERS:
                     if item.header:
+                        uid = "{u}".format(u=item.uid)
+                    else:
                         uid = "{h}{{ - \\small{{}}\\texttt{{}}{u}}}".format(
                             h=_latex_convert(item.header), u=item.uid
                         )
-                    else:
-                        uid = "{u}".format(u=item.uid)
 
                 # Level and UID
                 if settings.PUBLISH_BODY_LEVELS:
@@ -190,7 +190,7 @@ class LaTeXPublisher(BasePublisher):
                     else:
                         yield ""
 
-            yield ""  # break between items
+            yield ""
 
     def format_attr_list(self, item, linkify):
         """Create a LaTeX attribute list for a heading."""
