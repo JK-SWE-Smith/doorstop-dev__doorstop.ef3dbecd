@@ -223,28 +223,22 @@ class HtmlPublisher(MarkdownPublisher):
 
     def lines_matrix(self):
         """Traceability table for html output."""
-        yield '<table class="table">'
-        # header
+        yield '<table border="1" class="dataframe">'
+        # Header row with document prefixes
+        header_row = next(self._matrix_content())
         yield "<thead>"
         yield "<tr>"
-        for document in self.object:  # pylint: disable=not-an-iterable
-            link = '<a href="documents/{p}.html">{p}</a>'.format(p=document.prefix)
-            yield ('  <th scope="col">{link}</th>'.format(link=link))
+        for prefix in header_row:
+            yield '<th>{p}</th>'.format(p=prefix)
         yield "</tr>"
         yield "</thead>"
-        # data
+        # Data rows with item UIDs
         yield "<tbody>"
-        for index, row in enumerate(self.object.get_traceability()):
-            if index % 2:
-                yield '<tr class="alt">'
-            else:
-                yield "<tr>"
-            for item in row:
-                if item is None:
-                    link = ""
-                else:
-                    link = self.format_item_link(item, is_doc=False)
-                yield '  <td scope="row">{}</td>'.format(link)
+        for row in self._matrix_content():
+            yield "<tr>"
+            for uid in row:
+                link = self.format_item_link(uid, linkify=True, is_doc=False)
+                yield "<td>{l}</td>".format(l=link)
             yield "</tr>"
         yield "</tbody>"
         yield "</table>"
