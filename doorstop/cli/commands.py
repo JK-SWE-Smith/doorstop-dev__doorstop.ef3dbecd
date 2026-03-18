@@ -687,25 +687,26 @@ def _export_import(args, cwd, error, document, ext):
     :param ext: extension for export format
 
     """
-    # Export the document to file
-    args.prefix = document.prefix
-    path = "{}-{}{}".format(args.prefix, int(time.time()), ext)
-    args.path = path
-    get("export")(args, cwd, error, catch=False, auto=True, _tree=document.tree)
-
-    # Open the exported file
-    editor.edit(path, tool=args.tool)
-
-    # Import the file to the same document
-    if utilities.ask("import from '{}'?".format(path)):
-        args.attrs = {}
-        args.map = {}
-        get("import")(args, cwd, error, catch=False, _tree=document.tree)
-        common.delete(path)
-    else:
-        utilities.show("import canceled")
-        if utilities.ask("delete '{}'?".format(path)):
-            common.delete(path)
-        else:
-            msg = "to manually import: doorstop import {0}".format(path)
-            utilities.show(msg)
+    # Export the document to a temporary file
+    import tempfile
+    
+    # Create a temporary file with the appropriate extension
+    fd, path = tempfile.mkstemp(suffix=ext)
+    os.close(fd)
+    
+    try:
+        # Export the document
+        msg = "exporting document {} to '{}' for editing...".format(document, path)
+        utilities.show(msg, flush=True)
+        exporter.export(document, path, ext)
+        
+        # Let the user edit the file
+        editor.edit(path, tool=args.tool)
+        
+        # Import the changes back
+        msg = "importing '{}' into document {}...".format(path, document)
+        utilities.show(msg, flush=True)
+        importer.import_file(path, document, ext)
+    finally:
+        # Clean up the temporary file
+        os.remove(path)
