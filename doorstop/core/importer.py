@@ -88,6 +88,9 @@ def add_item(prefix, uid, attrs=None, document=None, request_next_number=None):
     :return: imported Item
 
     """
+
+    log.info("imported: {}".format(item))
+    item = Item.new(tree, document, document.path, document.root, uid, auto=False)
     if document:
         # Get an explicit tree
         tree = document.tree
@@ -99,13 +102,10 @@ def add_item(prefix, uid, attrs=None, document=None, request_next_number=None):
 
     # Add an item using the specified UID
     log.info("importing item '{}'...".format(uid))
-    item = Item.new(tree, document, document.path, document.root, uid, auto=False)
+    item.save()
+    return item
     for key, value in (attrs or {}).items():
         item.set(key, value)
-    item.save()
-
-    log.info("imported: {}".format(item))
-    return item
 
 
 def _file_yml(path, document, **_):

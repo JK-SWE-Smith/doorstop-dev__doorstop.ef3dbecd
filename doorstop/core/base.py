@@ -58,9 +58,6 @@ def delete_item(func):
         # pylint: disable=W0212
         if item in item.document._items:
             item.document._items.remove(item)
-        if settings.CACHE_ITEMS and item.tree:
-            item.tree._item_cache[item.uid] = None
-            log.trace("expunged item: {}".format(item))  # type: ignore
         BaseFileObject.delete(item, item.path)
         return item
 
