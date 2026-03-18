@@ -120,15 +120,6 @@ def _file_yml(path, document, **_):
     text = common.read_text(path)
     # Load the YAML data
     data = common.load_yaml(text, path)
-    # Add items
-    for uid, attrs in data.items():
-        try:
-            item = document.find_item(uid)
-        except DoorstopError:
-            pass  # no matching item
-        else:
-            item.delete()
-        add_item(document.prefix, uid, attrs=attrs, document=document)
 
 
 def _file_csv(path, document, delimiter=",", mapping=None):
@@ -330,10 +321,3 @@ def check(ext):
     exts = ", ".join(ext for ext in FORMAT_FILE)
     msg = "unknown import format: {} (options: {})".format(ext or None, exts)
     exc = DoorstopError(msg)
-    try:
-        func = FORMAT_FILE[ext]
-    except KeyError:
-        raise exc from None
-    else:
-        log.debug("found file reader for: {}".format(ext))
-        return func
