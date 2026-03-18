@@ -391,10 +391,10 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         try:
             document = self._document_cache[prefix]
             if document:
+                log.trace("found cached unknown: {}".format(prefix))  # type: ignore
+            else:
                 log.trace("found cached document: {}".format(document))  # type: ignore
                 return document
-            else:
-                log.trace("found cached unknown: {}".format(prefix))  # type: ignore
         except KeyError:
             for document in self:
                 if not document:
