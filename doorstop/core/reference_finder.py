@@ -72,29 +72,5 @@ class ReferenceFinder:
         log.debug("searching for ref '{}'...".format(ref_path))
         ref_full_path = os.path.normpath(os.path.join(root, ref_path))
 
-        for path, _filename, relpath in tree.vcs.paths:
-            # Skip the item's file while searching
-            if path == item_path:
-                continue
-            if path == ref_full_path:
-                if keyword is None:
-                    return relpath, None
-
-                # Search for the reference in the file
-                try:
-                    lines = linecache.getlines(path)
-                except SyntaxError:
-                    log.trace("unable to read lines from: {}".format(path))  # type: ignore
-                    continue
-
-                log.debug("searching for ref '{}'...".format(keyword))
-                pattern = r"(\b|\W){}(\b|\W)".format(re.escape(keyword))
-                log.trace("regex: {}".format(pattern))  # type: ignore
-                regex = re.compile(pattern)
-                for lineno, line in enumerate(lines, start=1):
-                    if regex.search(line):
-                        log.debug("found ref: {}".format(relpath))
-                        return relpath, lineno
-
         msg = "external reference not found: {}".format(ref_path)
         raise DoorstopError(msg)
