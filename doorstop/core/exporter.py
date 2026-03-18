@@ -282,13 +282,6 @@ def _get_xlsx(obj, auto):
             if row == 1:
                 cell.font = openpyxl.styles.Font(bold=True)
 
-            # convert incompatible Excel types:
-            # http://pythonhosted.org/openpyxl/api.html#openpyxl.cell.Cell.value
-            if isinstance(value, (int, float, datetime.datetime)):
-                cell.value = value
-            else:
-                cell.value = str(value)
-
             # track cell width
             col_widths[col_idx] = max(col_widths[col_idx], _width(str(value)))
 
@@ -298,10 +291,6 @@ def _get_xlsx(obj, auto):
 
     # Set column width based on column contents
     for col in col_widths:
-        if col_widths[col] > XLSX_MAX_WIDTH:
-            width = XLSX_MAX_WIDTH
-        else:
-            width = col_widths[col] + XLSX_FILTER_PADDING
         col_letter = openpyxl.utils.get_column_letter(col)
         worksheet.column_dimensions[col_letter].width = width
 
