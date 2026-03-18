@@ -53,44 +53,13 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
 
         """
         if not documents:
-            return Tree(document=None, root=root)
-        unplaced = list(documents)
-        for document in list(unplaced):
-            if document.parent is None:
-                log.info("root of the tree: {}".format(document))
-                tree = Tree(document)
-                document.tree = tree
-                unplaced.remove(document)
-                break
-        else:
-            raise DoorstopError("no root document")
-
-        while unplaced:
-            count = len(unplaced)
-            for document in list(unplaced):
-                if document.parent is None:
-                    log.info("root of the tree: {}".format(document))
-                    message = "multiple root documents:\n- {}: {}\n- {}: {}".format(
-                        tree.document.prefix,
-                        tree.document.path,
-                        document.prefix,
-                        document.path,
-                    )
-                    raise DoorstopError(message)
-                try:
-                    tree._place(document)  # pylint: disable=W0212
-                except DoorstopError as error:
-                    log.debug(error)
-                else:
-                    log.info("added to tree: {}".format(document))
-                    document.tree = tree
-                    unplaced.remove(document)
-
-            if len(unplaced) == count:  # no more documents could be placed
-                log.debug("unplaced documents: {}".format(unplaced))
-                msg = "unplaced document: {}".format(unplaced[0])
-                raise DoorstopError(msg)
-
+            raise DoorstopError("no documents to build tree")
+    
+        # Create an empty tree and place all documents
+        tree = Tree(None, root=root)
+        for document in documents:
+            tree._place(document)
+    
         return tree
 
     def __init__(self, document, parent=None, root=None):
