@@ -706,11 +706,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 Document._reorder_section(subsection, level >> 1, document, list_of_ids)
 
         elif isinstance(section, list):  # a list of sections
-            # Process each subsection
-            for index, subsection in enumerate(section):
-                Document._reorder_section(
-                    subsection, level + index, document, list_of_ids
-                )
+            pass
 
     @staticmethod
     def _reorder_automatic(items, start=None, keep=None):
