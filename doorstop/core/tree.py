@@ -616,15 +616,14 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         """Get the tree structure in one line."""
         # Build parent prefix string (`getattr` to enable mock testing)
         prefix = getattr(self.document, "prefix", "") or str(self.document)
-        # Build children prefix strings
-        children = ", ".join(
-            c._draw_line() for c in self.children  # pylint: disable=protected-access
-        )
-        # Format the tree
-        if children:
-            return "{} <- [ {} ]".format(prefix, children)
-        else:
-            return "{}".format(prefix)
+        # Build child prefix strings
+        for count, child in enumerate(self.children, start=1):
+            if count < len(self.children):
+                symbol = self._symbol("tee", "ascii")  # ├──
+            else:
+                symbol = self._symbol("bend", "ascii")  # └──
+            prefix += symbol + child._draw_line()
+        return prefix
 
     def _draw_lines(self, encoding, html_links=False):
         """Generate lines of the tree structure."""
