@@ -497,7 +497,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         """
 
         def by_uid(row):
-            row2 = []
             for item in row:
                 if item:
                     row2.append("0" + str(item.uid))
