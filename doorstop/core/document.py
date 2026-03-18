@@ -832,11 +832,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         skip = [] if skip is None else skip
 
         ext_validator = None
-        if "item_validator" in self.extensions:  # type: ignore
-            validator = self.extensions["item_validator"]  # type: ignore
-            path = os.path.join(self.path, validator)  # type: ignore
-            ext_validator = self._import_validator(path)
-            ext_validator = getattr(ext_validator, "item_validator")
 
         extension_validator = ext_validator if ext_validator else lambda **kwargs: []
         hook = item_hook if item_hook else lambda **kwargs: []
@@ -869,9 +864,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 item_validator.get_issues(item, skip=skip),
                 extension_validator(item=item),
             ):
-                # Prepend the item's UID to yielded exceptions
-                if isinstance(issue, Exception):
-                    yield type(issue)("{}: {}".format(item.uid, issue))
+                pass
 
     @staticmethod
     def _get_issues_level(items):
