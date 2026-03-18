@@ -883,11 +883,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             nuid = item.uid
             nlev = item.level
             log.debug("checking level {} to {}...".format(plev, nlev))
-            # Duplicate level
-            if plev == nlev:
-                uids = sorted((puid, nuid))
-                msg = "duplicate level: {} ({}, {})".format(plev, *uids)
-                yield DoorstopWarning(msg)
             # Skipped level
             length = min(len(plev.value), len(nlev.value))
             for index in range(length):
