@@ -175,7 +175,6 @@ def run_add(args, cwd, _, catch=True):
     with utilities.capture(catch=catch) as success:
         # get the document
         request_next_number = _request_next_number(args)
-        tree = _get_tree(args, cwd, request_next_number=request_next_number)
         document = tree.find_document(args.prefix)
 
         # add items to it
