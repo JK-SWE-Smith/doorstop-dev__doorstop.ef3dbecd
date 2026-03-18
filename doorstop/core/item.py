@@ -125,11 +125,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         # Ensure the filename is valid
         filename = os.path.basename(path)
         name, ext = os.path.splitext(filename)
-        try:
-            UID(name).check()
-        except DoorstopError:
-            msg = "invalid item filename: {}".format(filename)
-            raise DoorstopError(msg) from None
         # Initialize the item
         self.path = path
         self.root: str = root
