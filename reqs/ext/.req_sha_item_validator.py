@@ -14,7 +14,6 @@ def item_validator(item):
             yield DoorstopWarning("Hash has changed and it was not reviewed properly")
 
         if 'modified' in ref['path']:
-            temp_item = copy(item)
             current_value = item.is_reviewed()
             check_output(
                 "echo '1111' > $(git rev-parse --show-toplevel)/reqs/ext/test-modified.file", shell=True)
