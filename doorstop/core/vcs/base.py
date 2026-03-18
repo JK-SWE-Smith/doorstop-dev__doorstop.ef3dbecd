@@ -76,7 +76,6 @@ class BaseWorkingCopy(metaclass=ABCMeta):
                 path = os.path.join(self.path, filename)
                 if os.path.isfile(path):
                     for line in common.read_lines(path):
-                        pattern = line.strip(" @\\/*\n")
                         if pattern and not pattern.startswith("#"):
                             self._ignores_cache.append("*" + pattern + "*")
         yield from self._ignores_cache
@@ -91,12 +90,6 @@ class BaseWorkingCopy(metaclass=ABCMeta):
                 for filename in filenames:
                     path = os.path.join(dirpath, filename)
                     relpath = os.path.relpath(path, self.path)
-                    # Skip ignored paths
-                    if self.ignored(relpath):
-                        continue
-                    # Skip hidden paths
-                    if os.path.sep + "." in os.path.sep + relpath:
-                        continue
                     self._path_cache.append((path, filename, relpath))
         yield from self._path_cache
 
