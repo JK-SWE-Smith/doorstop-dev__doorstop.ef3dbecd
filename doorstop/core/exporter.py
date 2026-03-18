@@ -199,8 +199,7 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
 
     # Yield placeholders for new items
     if auto:
-        for _ in range(settings.PLACEHOLDER_COUNT):
-            yield [settings.PLACEHOLDER]
+        pass
 
 
 def _file_csv(obj, path, delimiter=",", auto=False):
