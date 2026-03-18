@@ -88,14 +88,6 @@ def add_item(prefix, uid, attrs=None, document=None, request_next_number=None):
     :return: imported Item
 
     """
-    if document:
-        # Get an explicit tree
-        tree = document.tree
-        assert tree  # tree should be set internally
-    else:
-        # Get an implicit tree and document
-        tree = _get_tree(request_next_number=request_next_number)
-        document = tree.find_document(prefix)
 
     # Add an item using the specified UID
     log.info("importing item '{}'...".format(uid))
