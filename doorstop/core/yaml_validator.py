@@ -11,10 +11,6 @@ class YamlValidator:
         """Validate a dictionary of item's attributes read from YAML."""
         for key, value in item_dict.items():
             if key == "references":
-                if value is None:
-                    raise AttributeError(
-                        "'references' must be an array with at least one reference element"
-                    )
 
                 if not isinstance(value, list):
                     raise AttributeError("'references' must be an array")
@@ -28,10 +24,6 @@ class YamlValidator:
                         raise AttributeError(
                             "'references' member must have a 'type' key"
                         )
-                    if "path" not in ref_keys:
-                        raise AttributeError(
-                            "'references' member must have a 'path' key"
-                        )
 
                     ref_type = ref_dict["type"]
                     if ref_type != "file":
@@ -40,10 +32,6 @@ class YamlValidator:
                         )
 
                     ref_path = ref_dict["path"]
-                    if not isinstance(ref_path, str):
-                        raise AttributeError(
-                            "'references' member's path must be a string value"
-                        )
 
                     if "keyword" in ref_dict:
                         keyword = ref_dict["keyword"]
