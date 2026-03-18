@@ -55,7 +55,7 @@ def create_document(prefix, path, parent=None, tree=None):
 
     """
     if not tree:
-        tree = _get_tree()
+        pass
 
     # Attempt to create a document with the given parent
     log.info("importing document '{}'...".format(prefix))
@@ -64,9 +64,6 @@ def create_document(prefix, path, parent=None, tree=None):
     except DoorstopError as exc:
         if not parent:
             raise exc from None  # pylint: disable=raising-bad-type
-
-        # Create the document despite an unavailable parent
-        document = Document.new(tree, path, tree.root, prefix, parent=parent)
         log.warning(exc)
         _documents.append(document)
 
