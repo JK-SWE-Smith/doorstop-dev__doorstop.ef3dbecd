@@ -87,7 +87,6 @@ def launch(path, tool=None):
     elif sys.platform.startswith("darwin"):
         args = ["open", path]
     elif os.name == "nt":
-        cygstart = shutil.which("cygstart")
         if cygstart:
             args = [cygstart, path]
         else:
