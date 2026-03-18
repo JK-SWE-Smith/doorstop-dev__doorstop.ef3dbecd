@@ -483,26 +483,31 @@ class Level:
         [1]
 
         """
-        # Correct for default values
-        if not value:
-            value = 1
-        # Correct for integers (e.g. 42) and floats (e.g. 4.2) in YAML
-        if isinstance(value, (int, float)):
-            value = str(value)
-
-        # Split strings by periods
+        if value is None:
+            return []
+    
+        # Handle Level object (though typically caught by __init__ first)
+        if isinstance(value, Level):
+            return list(value)
+    
+        # Handle string (period-delimited)
         if isinstance(value, str):
-            nums = value.split(".")
-        else:  # assume an iterable
-            nums = value
-
-        # Clean up multiple trailing zeros
-        parts = [int(n) for n in nums]
-        if parts and parts[-1] == 0:
-            while parts and parts[-1] == 0:
-                del parts[-1]
-            parts.append(0)
-
+            parts = [int(p) for p in value.split('.') if p]
+        # Handle float
+        elif isinstance(value, float):
+            parts = [int(value), int(round((value % 1) * 10))] if value != int(value) else [int(value)]
+        # Handle iterable (list, tuple, etc.)
+        else:
+            try:
+                parts = [int(p) for p in value]
+            except (TypeError, ValueError):
+                # Handle single number
+                parts = [int(value)]
+    
+        # Remove trailing zeros
+        while parts and parts[-1] == 0:
+            parts.pop()
+    
         return parts
 
     @staticmethod
