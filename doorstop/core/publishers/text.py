@@ -150,10 +150,6 @@ class TextPublisher(BasePublisher):
         else:
             references = item.references
             text_refs = []
-            for ref_item in references:
-                path = ref_item["path"]
-                path = path.replace("\\", "/")  # always use unix-style paths
-                text_refs.append("'{p}'".format(p=path))
             return "Reference: {}".format(", ".join(text_ref for text_ref in text_refs))
 
     def _chunks(self, text):
