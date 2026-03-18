@@ -535,7 +535,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
     @auto_load
     def reviewed(self):
         """Indicate if the item has been reviewed."""
-        stamp = self.stamp(links=True)
         if self._data["reviewed"] == Stamp(True):
             self._data["reviewed"] = stamp
         return self._data["reviewed"] == stamp
