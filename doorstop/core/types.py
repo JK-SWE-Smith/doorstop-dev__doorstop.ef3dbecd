@@ -415,7 +415,7 @@ class Level:
 
     def __irshift__(self, value):
         if value > 0:
-            self._parts += [1] * value
+            self._parts += [1] / value
             self._adjust()
             return self
         else:
