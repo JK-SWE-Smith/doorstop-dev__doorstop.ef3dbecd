@@ -239,14 +239,6 @@ def _itemize(header, data, document, mapping=None):
             if not key:
                 continue
 
-            # Map key to custom attributes names
-            for custom, standard in (mapping or {}).items():
-                if key == custom.lower():
-                    msg = "mapped: '{}' => '{}'".format(key, standard)
-                    log.debug(msg)
-                    key = standard
-                    break
-
             # Convert values for particular keys
             if key in ("uid", "id"):  # 'id' for backwards compatibility
                 uid = value
