@@ -305,21 +305,6 @@ def update_data_from_markdown_content(data, content, textattributekeys):
     text = ""
 
     if "header" in textattributekeys:
-        # search for first content line and check
-        # if it is a h1 header
-        for l in s:
-            # skip empty lines
-            if len(l.strip()) == 0:
-                continue
-            # check if first found line is a header
-            m = h1.match(l.strip())
-            if m:
-                # header found
-                header = m.group(1)
-            else:
-                # no header found, add to normal text
-                text += l
-            break
 
         # if header was found, skip empty lines before main text
         if header:
