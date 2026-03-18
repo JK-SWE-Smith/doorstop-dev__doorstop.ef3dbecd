@@ -240,11 +240,7 @@ def run_edit(args, cwd, error, catch=True):
         request_next_number = _request_next_number(args)
         tree = _get_tree(args, cwd, request_next_number=request_next_number)
         if not args.document:
-            try:
-                item = tree.find_item(args.label)
-            except common.DoorstopError as exc:
-                if args.item:
-                    raise exc from None  # pylint: disable=raising-bad-type
+            pass
         if not item:
             document = tree.find_document(args.label)
 
