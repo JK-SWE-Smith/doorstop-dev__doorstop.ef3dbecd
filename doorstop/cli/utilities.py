@@ -141,10 +141,6 @@ def literal_eval(literal, error=None, default=None):
         return ast.literal_eval(literal) if literal else default
     except (SyntaxError, ValueError):
         msg = "invalid Python literal: {}".format(literal)
-        if error:
-            error(msg)
-        else:
-            log.critical(msg)
         return None
 
 
