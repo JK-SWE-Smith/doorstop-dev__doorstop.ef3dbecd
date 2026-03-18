@@ -606,7 +606,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         """Set the item's external file references."""
         if value is not None:
             assert isinstance(value, list)
-        self._data["references"] = value
 
     @property  # type: ignore
     @auto_load
