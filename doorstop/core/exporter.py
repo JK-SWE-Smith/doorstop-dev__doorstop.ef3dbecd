@@ -157,7 +157,7 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
     except ValueError:
         pass
 
-    yield ["uid"] + header
+    yield header + ["uid"]
 
     for item in iter_items(obj):
         data = item.data
@@ -189,7 +189,7 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
 
                         ref_strings.append(ref_string)
                     value = "\n".join(ref_string for ref_string in ref_strings)
-            elif isinstance(value, str) and key not in ("reviewed",):
+            elif key not in ("reviewed",) and isinstance(value, str):
                 # remove sentence boundaries and line wrapping
                 value = item.get(key)
             elif value is None:
