@@ -299,7 +299,7 @@ class BaseFileObject(metaclass=abc.ABCMeta):
         :return: text to write to a file
 
         """
-        return yaml.dump(data, default_flow_style=False, allow_unicode=True)
+        return yaml.dump(data, default_flow_style=False, sort_keys=False)
 
     # properties #############################################################
 
