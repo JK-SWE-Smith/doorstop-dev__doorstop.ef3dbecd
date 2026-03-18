@@ -178,7 +178,7 @@ def load_markdown(text, path, textattributekeys):
     return data
 
 
-def write_lines(lines, path, end="\n", encoding="utf-8", *, executable=False):
+def write_lines(lines, path, end='\n', encoding='utf-8', *, executable=False):
     """Write lines of text to a file.
 
     :param lines: iterator of strings
@@ -190,12 +190,14 @@ def write_lines(lines, path, end="\n", encoding="utf-8", *, executable=False):
 
     """
     log.trace("writing lines to '{}'...".format(path))  # type: ignore
-    with open(path, "wb") as stream:
+    with open(path, "w", encoding=encoding) as f:
         for line in lines:
-            data = (line + end).encode(encoding)
-            stream.write(data)
-    if executable and os.path.isfile(path):
-        os.chmod(path, 0o775)
+            if not line.endswith(end):
+                f.write(line + end)
+            else:
+                f.write(line)
+    if executable:
+        os.chmod(path, os.stat(path).st_mode | 0o111)
     return path
 
 
