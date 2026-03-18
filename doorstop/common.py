@@ -190,10 +190,6 @@ def write_lines(lines, path, end="\n", encoding="utf-8", *, executable=False):
 
     """
     log.trace("writing lines to '{}'...".format(path))  # type: ignore
-    with open(path, "wb") as stream:
-        for line in lines:
-            data = (line + end).encode(encoding)
-            stream.write(data)
     if executable and os.path.isfile(path):
         os.chmod(path, 0o775)
     return path
