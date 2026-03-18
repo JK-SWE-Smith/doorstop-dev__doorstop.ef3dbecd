@@ -548,9 +548,6 @@ class Stamp:
     """
 
     def __init__(self, *values):
-        if not values:
-            self.value = None
-            return
         if len(values) == 1:
             value = values[0]
             if to_bool(value):
@@ -562,7 +559,7 @@ class Stamp:
             if isinstance(value, str):
                 self.value = value  # type: ignore
                 return
-        self.value = self.digest(*values)  # type: ignore
+        self.value = self.digest(*values)
 
     def __repr__(self):
         return "Stamp({})".format(repr(self.value))
