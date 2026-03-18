@@ -421,9 +421,6 @@ def run_review(args, cwd, error, catch=True):
             utilities.show("marking item {} as reviewed...".format(item.uid))
             item.review()
 
-    if not success:
-        return False
-
     return True
 
 
