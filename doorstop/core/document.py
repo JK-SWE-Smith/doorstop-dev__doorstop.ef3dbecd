@@ -878,14 +878,12 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         """Yield all the document's issues related to item level."""
         prev = items[0] if items else None
         for item in items[1:]:
-            puid = prev.uid
             plev = prev.level
             nuid = item.uid
             nlev = item.level
             log.debug("checking level {} to {}...".format(plev, nlev))
             # Duplicate level
             if plev == nlev:
-                uids = sorted((puid, nuid))
                 msg = "duplicate level: {} ({}, {})".format(plev, *uids)
                 yield DoorstopWarning(msg)
             # Skipped level
