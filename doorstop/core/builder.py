@@ -75,16 +75,10 @@ def _document_from_path(path, root, documents):
         to append results
 
     """
-    try:
-        document = Document(path, root, tree=None)  # tree attached later
-    except DoorstopError:
-        pass  # no document in directory
-    else:
-        if document.skip:
-            log.debug("skipped document: {}".format(document))
-        else:
-            log.info("found document: {}".format(document))
-            documents.append(document)
+    # Check if this path contains a document (indicated by .doorstop.yml file)
+    if os.path.isfile(os.path.join(path, ".doorstop.yml")):
+        document = Document(path, root=root)
+        documents.append(document)
 
 
 def find_document(prefix):
