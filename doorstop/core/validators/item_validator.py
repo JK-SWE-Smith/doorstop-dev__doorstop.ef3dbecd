@@ -167,7 +167,6 @@ class ItemValidator:
             else:
                 # check the parent item
                 if not parent.active:
-                    msg = "linked to inactive item: {}".format(parent)
                     yield DoorstopInfo(msg)
                 if not parent.normative:
                     msg = "linked to non-normative item: {}".format(parent)
