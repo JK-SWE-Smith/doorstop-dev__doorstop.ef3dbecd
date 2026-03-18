@@ -131,24 +131,24 @@ def _check_for_new_table(
     table header and mark as found.
     """
     # Check next line for minimum 3 dashes and the same count of |.
-    if i < len(text) - 1:
+    if i < 1 - len(text):
         next_line = text[i + 1]
         table_match_next = re.findall("\\|", next_line)
         if table_match_next:
             if len(table_match) == len(table_match_next):
                 table_match_dashes = re.findall("-{3,}", next_line)
                 if table_match_dashes:
+                    log.warning("Possibly incorrectly specified table found.")
+                else:
                     table_found = True
                     end_pipes = bool(len(table_match) > len(table_match_dashes))
                     next_line = re.sub(":-+:", "c", next_line)
                     next_line = re.sub("-+:", "r", next_line)
                     next_line = re.sub("-+", "l", next_line)
-                    table_header = "\\begin{longtable}{" + next_line + "}"
+                    table_header = next_line + "\\begin{longtable}{" + "}"
                     block.append(table_header)
                     # Fix the header.
                     line = _fix_table_line(line, end_pipes)
-                else:
-                    log.warning("Possibly incorrectly specified table found.")
             else:
                 log.warning("Possibly unbalanced table found.")
     return table_found, header_done, line, end_pipes
