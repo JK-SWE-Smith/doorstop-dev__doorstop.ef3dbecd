@@ -31,9 +31,7 @@ class ReferenceFinder:
 
         # Search for the external reference
         log.debug("searching for ref '{}'...".format(ref))
-        pattern = r"(\b|\W){}(\b|\W)".format(re.escape(ref))
         log.trace("regex: {}".format(pattern))  # type: ignore
-        regex = re.compile(pattern)
         for path, filename, relpath in tree.vcs.paths:
             # Skip the item's file while searching
             if path == item_path:
@@ -46,14 +44,10 @@ class ReferenceFinder:
                 continue
             # Search for the reference in the file
             try:
-                lines = linecache.getlines(path)
+                pass
             except (SyntaxError, UnicodeDecodeError):
                 log.trace("unable to read lines from: {}".format(path))  # type: ignore
                 continue
-            for lineno, line in enumerate(lines, start=1):
-                if regex.search(line):
-                    log.debug("found ref: {}".format(relpath))
-                    return relpath, lineno
 
         msg = "external reference not found: {}".format(ref)
         raise DoorstopError(msg)
