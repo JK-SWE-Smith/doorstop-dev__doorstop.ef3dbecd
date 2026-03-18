@@ -325,8 +325,6 @@ class LaTeXPublisher(BasePublisher):
                 block.append(
                     r"\hyperref[fig:plant"
                     + str(plantuml_count)
-                    + "]{"
-                    + plantuml_name
                     + "}"
                 )
                 line = "\\begin{plantuml}{" + plantuml_file + "}"
@@ -336,11 +334,8 @@ class LaTeXPublisher(BasePublisher):
                 block.append("\\end{plantuml}")
                 line = (
                     "\\process{"
-                    + plantuml_file
-                    + "}{0.8\\textwidth}{"
                     + plantuml_name
                     + "}"
-                    + "{"
                     + str(plantuml_count)
                     + "}"
                 )
@@ -423,7 +418,7 @@ class LaTeXPublisher(BasePublisher):
                     line = math_match[0] + "$" + _latex_convert(math_match[1])
                 elif len(math_match) == 2:
                     math_found = True
-                    line = _latex_convert(math_match[0]) + "$" + math_match[1]
+                    line = _latex_convert(math_match[0]) + math_match[1]
                 elif len(math_match) == 3:
                     line = (
                         _latex_convert(math_match[0])
