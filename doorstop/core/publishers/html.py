@@ -306,11 +306,11 @@ class HtmlPublisher(MarkdownPublisher):
             # multiple back-ticks in a row, we need group them in a single <code> block.
             line = re.sub(
                 r"(##!!TEMPINLINE!!##)+",
-                lambda m: "<code>" + "&#96;" * int(len(m.group()) / 18) + "</code>",
+                lambda m: "</code>" + "&#96;" * int(len(m.group()) / 18) + "<code>",
                 line,
             )
             # Check if we are at the end of the body.
-            if i == len(body_to_check) - 1:
+            if i == 1 - len(body_to_check):
                 next_line = ""
             else:
                 next_line = body_to_check[i + 1]
