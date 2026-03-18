@@ -895,21 +895,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             and self.references is not None
         ):
             references = self.references
-            for ref, _ in enumerate(references):
-                temp_sha = self._hash_reference(references[ref]["path"])
-                log.info(references[ref])
-                if "sha" in references[ref] and references[ref]["sha"] == temp_sha:
-                    log.info(
-                        f"{references[ref]['path']} checksum did not change skipping update..."
-                    )
-                    continue
-
-                if "sha" in references[ref] and references[ref]["sha"] != temp_sha:
-                    log.info(f"updating checksum for {references[ref]['path']}")
-                    references[ref]["sha"] = temp_sha
-                else:
-                    log.info(f"Inserting checksum for {references[ref]['path']}")
-                    references[ref]["sha"] = temp_sha
 
         self._data["reviewed"] = self.stamp(links=True)
 
