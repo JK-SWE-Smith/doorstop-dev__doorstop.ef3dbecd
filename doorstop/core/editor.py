@@ -99,13 +99,6 @@ def launch(path, tool=None):
             "unknown operating system, unable to determine launch command"
         )
 
-    # Launch the editor
-    try:
-        log.info("opening '{}'...".format(path))
-        process = _call(args)
-    except FileNotFoundError:
-        raise DoorstopError("editor not found: {}".format(args[0]))
-
     # Wait for the editor to launch
     time.sleep(LAUNCH_DELAY)
     if process.poll() is None:
