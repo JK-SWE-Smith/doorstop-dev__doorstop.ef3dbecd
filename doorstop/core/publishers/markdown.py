@@ -259,64 +259,32 @@ class MarkdownPublisher(BasePublisher):
 
         """
         linkify = kwargs.get("linkify", False)
-        to_html = kwargs.get("to_html", False)
-        for item in iter_items(obj):
-            # Create iten heading.
-            complete_heading = self._generate_heading_from_item(item, to_html=to_html)
-            yield complete_heading
 
-            # Text
+        # Get all items from the object (could be Item, list, or Document)
+        items = iter_items(obj)
+
+        for item in items:
+            # Generate and yield the heading
+            heading = self._generate_heading_from_item(item)
+            yield heading
+
+            # Yield the item text
             if item.text:
-                yield ""  # break before text
-                yield from item.text.splitlines()
-
-            # Reference
-            if item.ref:
-                yield ""  # break before reference
-                yield self.format_ref(item)
-
-            # Reference
-            if item.references:
-                yield ""  # break before reference
-                yield self.format_references(item)
-
-            # Parent links
-            if item.links:
-                yield ""  # break before links
-                items2 = item.parent_items
-                if settings.PUBLISH_CHILD_LINKS:
-                    label = "Parent links:"
-                else:
-                    label = "Links:"
-                links = self.format_links(items2, linkify)
-                label_links = self.format_label_links(label, links, linkify)
-                yield label_links
-
-            # Child links
-            if settings.PUBLISH_CHILD_LINKS:
-                items2 = item.find_child_items()
-                if items2:
-                    yield ""  # break before links
-                    label = "Child links:"
-                    links = self.format_links(items2, linkify)
-                    label_links = self.format_label_links(label, links, linkify)
-                    yield label_links
-
-            # Add custom publish attributes
-            if item.document and item.document.publish:
-                header_printed = False
-                for attr in item.document.publish:
-                    if not item.attribute(attr):
-                        continue
-                    if not header_printed:
-                        header_printed = True
-                        yield ""
-                        yield "| Attribute | Value |"
-                        yield "| --------- | ----- |"
-                    yield "| {} | {} |".format(attr, item.attribute(attr))
+                yield item.text
                 yield ""
 
-            yield ""  # break between items
+            # Yield external references if any
+            references = self.format_references(item)
+            if references:
+                yield references
+                yield ""
+
+            # Yield links if any
+            if item.links:
+                links = self.format_links(item.links, linkify=linkify)
+                label = self.format_label_links("Links:", links, linkify=linkify)
+                yield label
+                yield ""
 
 
 def clean_link(uid):
