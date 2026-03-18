@@ -82,10 +82,6 @@ class ItemValidator:
             except DoorstopError as exc:
                 yield exc
 
-        # Check links
-        if not item.normative and item.links:
-            yield DoorstopWarning("non-normative, but has links")
-
         # Check links against the document
         yield from self._get_issues_document(item, item.document, skip)
 
@@ -95,17 +91,6 @@ class ItemValidator:
 
             # Check links against both document and tree
             yield from self._get_issues_both(item, item.document, item.tree, skip)
-
-        # Check review status
-        if not item.reviewed:
-            if settings.CHECK_REVIEW_STATUS:
-                if not item.is_reviewed():
-                    if settings.REVIEW_NEW_ITEMS:
-                        item.review()
-                    else:
-                        yield DoorstopInfo("needs initial review")
-                else:
-                    yield DoorstopWarning("unreviewed changes")
 
         # Reformat the file
         if settings.REFORMAT:
