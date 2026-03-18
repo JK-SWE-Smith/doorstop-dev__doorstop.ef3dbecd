@@ -429,9 +429,8 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         return self._data["itemformat"]
 
     @property
-    def items(self):
-        """Get an ordered list of active items in the document."""
-        return sorted(i for i in self._iter() if i.active)
+    def __len__(self):
+        return len(list(i for i in self._iter() if i.active))
 
     @property
     def depth(self):
