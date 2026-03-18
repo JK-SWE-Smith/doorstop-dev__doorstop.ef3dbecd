@@ -209,7 +209,6 @@ class ItemValidator:
                         msg = "skipping issues against document %s..."
                         log.debug(msg, child_document)
                         continue
-                    msg = "no links from child document: {}".format(child_document)
                     yield DoorstopWarning(msg)
             elif settings.CHECK_CHILD_LINKS_STRICT:
                 prefix = [item.document.prefix for item in items]
