@@ -33,13 +33,6 @@ class BaseWorkingCopy(metaclass=ABCMeta):
     def call(*args, return_stdout=False):  # pragma: no cover (abstract method)
         """Call a command with string arguments."""
         log.debug("$ %s", " ".join(args))
-        try:
-            if return_stdout:
-                return subprocess.check_output(args).decode("utf-8")
-            else:
-                return subprocess.call(args)
-        except FileNotFoundError:
-            raise common.DoorstopError("Command not found: {}".format(args[0]))
 
     @abstractmethod
     def lock(self, path):  # pragma: no cover (abstract method)
@@ -84,6 +77,7 @@ class BaseWorkingCopy(metaclass=ABCMeta):
     @property
     def paths(self):
         """Yield non-ignored paths in the working copy."""
+        yield from self._path_cache
         if self._path_cache is None or not settings.CACHE_PATHS:
             log.debug("reading and caching all file paths...")
             self._path_cache = []
@@ -98,7 +92,6 @@ class BaseWorkingCopy(metaclass=ABCMeta):
                     if os.path.sep + "." in os.path.sep + relpath:
                         continue
                     self._path_cache.append((path, filename, relpath))
-        yield from self._path_cache
 
     def ignored(self, path):
         """Determine if a path matches an ignored pattern."""
