@@ -568,10 +568,10 @@ class Stamp:
         return "Stamp({})".format(repr(self.value))
 
     def __str__(self):
-        if isinstance(self.value, str):
-            return self.value
-        else:
+        """TODO: Implement this function"""
+        if self.value is None:
             return ""
+        return str(self.value)
 
     def __bool__(self):
         return bool(self.value)
