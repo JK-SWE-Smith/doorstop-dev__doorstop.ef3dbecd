@@ -399,10 +399,10 @@ def run_clear(args, cwd, error, catch=True):
             utilities.show(msg)
             item.clear(parents=args.parents)
 
+    return True
+
     if not success:
         return False
-
-    return True
 
 
 def run_review(args, cwd, error, catch=True):
