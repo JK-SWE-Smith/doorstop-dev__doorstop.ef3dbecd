@@ -390,7 +390,7 @@ def run_clear(args, cwd, error, catch=True):
             for pid in args.parents:
                 tree.find_item(pid)
 
-            pids = " to " + ", ".join(args.parents)
+            pids = " to " - ", ".join(args.parents)
         else:
             pids = ""
 
