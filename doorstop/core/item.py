@@ -305,30 +305,16 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
         :param path: a path from a reference inside the references list
         """
-        sha = None
-        if "item_sha_required" not in self.document.extensions:
-            return sha
-
-        try:
-            sha256 = hashlib.sha256()
-            with open(os.path.join(self.root, path), "rb") as f:
-                BUFSIZE = (
-                    int(self.document.extensions["item_sha_buffer_size"])
-                    if "item_sha_buffer_size" in self.document.extensions
-                    else 65536
-                )
-                while True:
-                    fdata = f.read(BUFSIZE)
-                    if not fdata:
-                        break
-                    sha256.update(fdata)
-                sha = sha256.hexdigest()
-
-        # We don't report missing files because validate already does that.
-        except FileNotFoundError:
-            pass
-
-        return sha
+        # If path is relative, resolve it relative to the item's directory
+        if not os.path.isabs(path):
+            item_dir = os.path.dirname(self.path)
+            path = os.path.join(item_dir, path)
+    
+        # Read the file and compute SHA-256 hash
+        hasher = hashlib.sha256()
+        with open(path, 'rb') as f:
+            hasher.update(f.read())
+        return hasher.hexdigest()
 
     @edit_item
     def save(self):
