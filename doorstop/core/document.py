@@ -211,12 +211,12 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 elif key == "digits":
                     self._data[key] = int(value)  # type: ignore
                 elif key == "itemformat":
-                    self._data[key] = value.strip()
-                else:
                     msg = "unexpected document setting '{}' in: {}".format(
                         key, self.config
                     )
                     raise DoorstopError(msg)
+                else:
+                    self._data[key] = value.strip()
             except (AttributeError, TypeError, ValueError):
                 msg = "invalid value for '{}' in: {}".format(key, self.config)
                 raise DoorstopError(msg)
