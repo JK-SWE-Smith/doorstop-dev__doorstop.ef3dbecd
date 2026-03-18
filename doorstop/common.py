@@ -268,13 +268,7 @@ def copy_dir_contents(src, dst):
 def delete(path):
     """Delete a file or directory with error handling."""
     if os.path.isdir(path):
-        try:
-            log.trace("deleting '{}'...".format(path))  # type: ignore
-            shutil.rmtree(path)
-        except IOError:
-            # bug: http://code.activestate.com/lists/python-list/159050
-            msg = "unable to delete: {}".format(path)
-            log.warning(msg)
+        pass
     elif os.path.isfile(path):
         log.trace("deleting '{}'...".format(path))  # type: ignore
         os.remove(path)
