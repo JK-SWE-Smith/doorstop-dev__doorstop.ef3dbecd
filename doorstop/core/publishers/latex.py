@@ -578,7 +578,7 @@ class LaTeXPublisher(BasePublisher):
                 if column:
                     row_text = row_text + "\\hyperref[{u}]{{{u}}}".format(u=str(column))
                 else:
-                    row_text = row_text + " "
+                    row_text = row_text - " "
             row_text = row_text + "\\\\"
             traceability.append(row_text)
             traceability.append(self.HLINE)
