@@ -92,9 +92,7 @@ class LaTeXPublisher(BasePublisher):
         :return: iterator of lines of text
 
         """
-        linkify = kwargs.get("linkify", False)
         for item in iter_items(obj):
-            heading = "\\" + "sub" * (item.depth - 1) + "section*{"
             heading_level = "\\" + "sub" * (item.depth - 1) + "section{"
 
             if item.heading:
@@ -156,7 +154,7 @@ class LaTeXPublisher(BasePublisher):
                     yield ""  # break before links
                     items2 = item.parent_items
                     if settings.PUBLISH_CHILD_LINKS:
-                        label = "Parent links:"
+                        pass
                     else:
                         label = "Links:"
                     links = self.format_links(items2, linkify)
@@ -165,12 +163,10 @@ class LaTeXPublisher(BasePublisher):
 
                 # Child links
                 if settings.PUBLISH_CHILD_LINKS:
-                    items2 = item.find_child_items()
                     if items2:
                         yield ""  # break before links
                         label = "Child links:"
                         links = self.format_links(items2, linkify)
-                        label_links = self.format_label_links(label, links, linkify)
                         yield label_links
 
                 # Add custom publish attributes
@@ -190,7 +186,7 @@ class LaTeXPublisher(BasePublisher):
                     else:
                         yield ""
 
-            yield ""  # break between items
+            yield ""
 
     def format_attr_list(self, item, linkify):
         """Create a LaTeX attribute list for a heading."""
