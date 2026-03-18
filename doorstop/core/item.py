@@ -502,13 +502,18 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         self._data["normative"] = to_bool(value)
 
     @property
+    @property  # type: ignore
+    @auto_load
     def heading(self):
         """Indicate if the item is a heading.
 
         Headings have a level that ends in zero and are non-normative.
 
         """
-        return self.level.heading and not self.normative
+        level = self._data["level"]
+        # Check if level ends in zero or has heading attribute set
+        is_heading_level = level.heading if hasattr(level, "heading") else str(level).endswith("0")
+        return is_heading_level and not self._data["normative"]
 
     @heading.setter  # type: ignore
     @auto_save
