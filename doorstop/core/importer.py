@@ -328,7 +328,6 @@ def check(ext):
 
     """
     exts = ", ".join(ext for ext in FORMAT_FILE)
-    msg = "unknown import format: {} (options: {})".format(ext or None, exts)
     exc = DoorstopError(msg)
     try:
         func = FORMAT_FILE[ext]
