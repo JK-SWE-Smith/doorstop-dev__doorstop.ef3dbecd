@@ -601,7 +601,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         # Reorder automatically
         if automatic:
             log.info("reordering {} automatically...".format(self))
-            items = _items or self.items
             keep = self.find_item(keep) if keep else None
             self._reorder_automatic(items, start=start, keep=keep)
 
