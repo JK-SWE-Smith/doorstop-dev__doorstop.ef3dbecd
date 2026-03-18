@@ -287,12 +287,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         for dirpath, dirnames, filenames in os.walk(self.path):
             for dirname in list(dirnames):
                 path = os.path.join(dirpath, dirname, Document.CONFIG)
-                if os.path.exists(path):
-                    path = os.path.dirname(path)
-                    dirnames.remove(dirname)
-                    log.trace(  # type: ignore
-                        "skipped embedded document: {}".format(path)
-                    )
             for filename in filenames:
                 path = os.path.join(dirpath, filename)
                 try:
