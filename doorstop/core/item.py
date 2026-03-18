@@ -668,6 +668,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
     def set_attributes(self, attributes):
         """Set the item's attributes and save them."""
         self._set_attributes(attributes)
+        self.save()
 
     def edit(self, tool=None, edit_all=True):
         """Open the item for editing.
@@ -895,21 +896,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             and self.references is not None
         ):
             references = self.references
-            for ref, _ in enumerate(references):
-                temp_sha = self._hash_reference(references[ref]["path"])
-                log.info(references[ref])
-                if "sha" in references[ref] and references[ref]["sha"] == temp_sha:
-                    log.info(
-                        f"{references[ref]['path']} checksum did not change skipping update..."
-                    )
-                    continue
-
-                if "sha" in references[ref] and references[ref]["sha"] != temp_sha:
-                    log.info(f"updating checksum for {references[ref]['path']}")
-                    references[ref]["sha"] = temp_sha
-                else:
-                    log.info(f"Inserting checksum for {references[ref]['path']}")
-                    references[ref]["sha"] = temp_sha
 
         self._data["reviewed"] = self.stamp(links=True)
 
