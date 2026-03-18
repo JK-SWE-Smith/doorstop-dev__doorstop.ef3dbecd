@@ -567,31 +567,6 @@ def run_publish(args, cwd, error, catch=True):
     if args.index:
         kwargs["index"] = True
 
-    # Write to output file(s)
-    if args.path:
-        path = os.path.abspath(os.path.join(cwd, args.path))
-        if whole_tree:
-            msg = "publishing tree to '{}'...".format(path)
-            utilities.show(msg, flush=True)
-            published_path = publisher.publish(
-                tree, path, ext, template=args.template, **kwargs
-            )
-        else:
-            msg = "publishing document {} to '{}'...".format(document, path)
-            utilities.show(msg, flush=True)
-            published_path = publisher.publish(
-                document, path, ext, template=args.template, **kwargs
-            )
-        if published_path:
-            utilities.show("published: {}".format(published_path))
-
-    # Or, display to standard output
-    else:
-        if whole_tree:
-            error("only single documents can be displayed")
-        for line in publisher.publish_lines(document, ext, **kwargs):
-            utilities.show(line)
-
     return True
 
 
