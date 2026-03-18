@@ -193,27 +193,3 @@ def check_latex_template_data(template_data, filename=None):
                 filename
             )
         )
-
-    # Iterate over all required packages.
-    for package, options in REQUIRED_LATEX_PACKAGES.items():
-        if package not in template_data["usepackage"]:
-            log.error(
-                "%s is a required package. Please add it to the template configuration file.",
-                package,
-            )
-            raise DoorstopError(
-                "%s is a required package. Please add it to the template configuration file."
-                % package,
-            )
-        if options:
-            for option in options:
-                if option not in template_data["usepackage"][package]:
-                    log.error(
-                        "%s is a required option for the %s package. Please add it to the template configuration file.",
-                        option,
-                        package,
-                    )
-                    raise DoorstopError(
-                        "%s is a required option for the %s package. Please add it to the template configuration file."
-                        % (option, package)
-                    )
