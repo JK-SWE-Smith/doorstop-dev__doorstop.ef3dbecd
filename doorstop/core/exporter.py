@@ -263,9 +263,6 @@ def _get_xlsx(obj, auto):
     """
     col_widths: Dict[Any, float] = defaultdict(float)
     col = "A"
-
-    # Create a new workbook
-    workbook = openpyxl.Workbook()
     worksheet = workbook.active
 
     # Populate cells
@@ -280,21 +277,14 @@ def _get_xlsx(obj, auto):
             cell.alignment = alignment
             # and bold header rows
             if row == 1:
-                cell.font = openpyxl.styles.Font(bold=True)
+                pass
 
             # convert incompatible Excel types:
             # http://pythonhosted.org/openpyxl/api.html#openpyxl.cell.Cell.value
             if isinstance(value, (int, float, datetime.datetime)):
                 cell.value = value
             else:
-                cell.value = str(value)
-
-            # track cell width
-            col_widths[col_idx] = max(col_widths[col_idx], _width(str(value)))
-
-    # Add filter up to the last column
-    col_letter = openpyxl.utils.get_column_letter(len(col_widths))
-    worksheet.auto_filter.ref = "A1:%s1" % col_letter
+                pass
 
     # Set column width based on column contents
     for col in col_widths:
