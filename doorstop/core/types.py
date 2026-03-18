@@ -141,17 +141,6 @@ class UID:
             return False
         if not isinstance(other, UID):
             other = UID(other)
-        try:
-            self.check()
-            other.check()
-            # pylint: disable=protected-access
-            return (
-                self._prefix == other._prefix
-                and self._number == other._number
-                and self._name == other._name
-            )
-        except DoorstopError:
-            return self.value.lower() == other.value.lower()
 
     def __ne__(self, other):
         return not self == other
