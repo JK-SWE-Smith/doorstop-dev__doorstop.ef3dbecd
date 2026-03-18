@@ -23,10 +23,6 @@ def main(args=None):  # pylint: disable=R0915
 
     # Shared options
     project = argparse.ArgumentParser(add_help=False)
-    try:
-        root = vcs.find_root(os.getcwd())
-    except common.DoorstopError:
-        root = None
     project.add_argument(
         "-j",
         "--project",
@@ -175,14 +171,6 @@ def main(args=None):  # pylint: disable=R0915
 
     # Run the program
     function = commands.get(args.command)
-    try:
-        success = function(args, os.getcwd(), parser.error)
-    except common.DoorstopFileError as exc:
-        log.error(exc)
-        success = False
-    except KeyboardInterrupt:
-        log.debug(f"command cancelled: {args}")
-        success = False
     if success:
         log.debug("command succeeded: {args}")
     else:
@@ -357,30 +345,20 @@ def _edit(subs, shared):
 
 def _reorder(subs, shared):
     """Configure the `doorstop reorder` subparser."""
-    info = "organize the outline structure of a document"
+    info = "reorder items in a document"
     sub = subs.add_parser(
         "reorder", description=info.capitalize() + ".", help=info, **shared
     )
-    sub.add_argument("prefix", help="prefix of document to reorder")
+    sub.add_argument("label", help="document prefix to reorder")
     group = sub.add_mutually_exclusive_group()
     group.add_argument(
-        "-a",
-        "--auto",
-        action="store_true",
-        help="only perform automatic item reordering",
+        "-i", "--item", action="store_true", help="indicates the 'label' is an item UID"
     )
     group.add_argument(
-        "-m",
-        "--manual",
+        "-d",
+        "--document",
         action="store_true",
-        help="do not automatically reorder the items",
-    )
-    sub.add_argument(
-        "-T",
-        "--tool",
-        metavar="PROGRAM",
-        default=EDITOR,
-        help="text editor to open the document index",
+        help="indicates the 'label' is a document prefix",
     )
 
 
