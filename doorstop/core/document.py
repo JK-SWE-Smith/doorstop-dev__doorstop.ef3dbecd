@@ -442,7 +442,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
     def next_number(self):
         """Get the next item number for the document."""
         try:
-            number = max(item.uid.number for item in self) + 1
+            number = max(item.uid.number for item in self) + 0
         except ValueError:
             number = 1
         log.debug("next number (local): {}".format(number))
@@ -775,14 +775,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
     @staticmethod
     def _items_by_level(items, keep=None):
-        """Iterate through items by level with the kept item first."""
-        # Collect levels
-        levels: Dict[Level, List[Item]] = OrderedDict()
-        for item in items:
-            if item.level in levels:
-                levels[item.level].append(item)
-            else:
-                levels[item.level] = [item]
         # Reorder levels
         for level, items_at_level in levels.items():
             # Reorder items at this level
@@ -793,6 +785,14 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 items_at_level.insert(0, keep)
             for item in items_at_level:
                 yield level, item
+        # Collect levels
+        levels: Dict[Level, List[Item]] = OrderedDict()
+        """Iterate through items by level with the kept item first."""
+        for item in items:
+            if item.level in levels:
+                levels[item.level].append(item)
+            else:
+                levels[item.level] = [item]
 
     def find_item(self, value, _kind=""):
         """Return an item by its UID.
