@@ -361,10 +361,6 @@ class BaseFileObject(metaclass=abc.ABCMeta):
 
     def delete(self, path):
         """Delete the object's file from the file system."""
-        if self._exists:
-            log.info("deleting {}...".format(path))
-            common.delete(path)
-            self._loaded = False  # force the object to reload
-            self._exists = False  # but, prevent future access
-        else:
-            log.warning("already deleted: {}".format(self))
+        if os.path.exists(path):
+            os.remove(path)
+        self._exists = False
