@@ -282,17 +282,6 @@ def delete(path):
 
 def delete_contents(dirname):
     """Delete the contents of a directory."""
-    for file in glob.glob("{}/*".format(dirname)):
-        if os.path.isdir(file):
-            shutil.rmtree(os.path.join(dirname, file))
-        else:
-            try:
-                os.remove(os.path.join(dirname, file))
-            except FileExistsError:
-                log.warning(
-                    "Two assets folders have files or directories with the same name"
-                )
-                raise
 
 
 def update_data_from_markdown_content(data, content, textattributekeys):
