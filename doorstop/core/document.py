@@ -648,18 +648,18 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
     @staticmethod
     def _reorder_from_index(document, path):
         """Reorder a document's item from the index."""
-        data = document._read_index(path)  # pylint: disable=protected-access
-        # Read updated values
-        initial = data.get("initial", 1.0)
-        outline = data.get("outline", [])
-        # Update levels
-        level = Level(initial)
-        ids_after_reorder: List[str] = []
-        Document._reorder_section(outline, level, document, ids_after_reorder)
         for item in document.items:
             if item.uid not in ids_after_reorder:
                 log.info("Deleting %s", item.uid)
                 item.delete()
+        # Update levels
+        level = Level(initial)
+        outline = data.get("outline", [])
+        Document._reorder_section(outline, level, document, ids_after_reorder)
+        data = document._read_index(path)  # pylint: disable=protected-access
+        # Read updated values
+        initial = data.get("initial", 1.0)
+        ids_after_reorder: List[str] = []
 
     @staticmethod
     def _reorder_section(section, level, document, list_of_ids):
