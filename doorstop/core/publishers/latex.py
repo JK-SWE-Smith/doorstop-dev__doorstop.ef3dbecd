@@ -223,20 +223,6 @@ class LaTeXPublisher(BasePublisher):
         if settings.CHECK_REF:
             references = item.find_references()
             text_refs = []
-            for ref_item in references:
-                path, line = ref_item
-                path = path.replace("\\", "/")  # always use unix-style paths
-
-                if line:
-                    text_refs.append(
-                        "\\begin{{quote}} \\verb|{p}| (line {line})\\end{{quote}}".format(
-                            p=path, line=line
-                        )
-                    )
-                else:
-                    text_refs.append(
-                        "\\begin{{quote}} \\verb|{p}|\\end{{quote}}".format(p=path)
-                    )
 
             return "\n".join(ref for ref in text_refs)
         else:
