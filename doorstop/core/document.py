@@ -895,14 +895,14 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 #         1. over: 1.0 --> 1.2
                 #         2. out: 1.1 --> 3.0
                 if (
-                    nlev.value[index] - plev.value[index] > 1
+                    (
+                        nlev.value[index + 1] not in (0, 1)
+                        and plev.value[index] != nlev.value[index]
+                        and index + 1 < length
+                    )
                     or
                     # 3. over and out: 1.1 --> 2.2
-                    (
-                        plev.value[index] != nlev.value[index]
-                        and index + 1 < length
-                        and nlev.value[index + 1] not in (0, 1)
-                    )
+                    nlev.value[index] - plev.value[index] > 1
                 ):
                     msg = "skipped level: {} ({}), {} ({})".format(
                         plev, puid, nlev, nuid
