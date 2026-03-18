@@ -235,61 +235,41 @@ def _delete(subs, shared):
 
 def _add(subs, shared):
     """Configure the `doorstop add` subparser."""
-    info = "create an item file in a document directory"
+    info = "add a new item to a document"
     sub = subs.add_parser(
         "add", description=info.capitalize() + ".", help=info, **shared
     )
-    sub.add_argument("prefix", help="document prefix for the new item")
-    sub.add_argument("-l", "--level", help="desired item level (e.g. 1.2.3)")
+    sub.add_argument("prefix", help="prefix of document to add an item to")
     sub.add_argument(
-        "-n",
-        "--name",
-        "--number",
-        metavar="NANU",
-        help=(
-            "use the specified name or number NANU instead of an automatically "
-            "generated number for the UID (together with the document prefix "
-            "and separator); the NANU must be a number or a string which does "
-            "not contain separator characters"
-        ),
+        "-t",
+        "--text",
+        metavar="TEXT",
+        help="text of the new item",
+    )
+    sub.add_argument(
+        "-s",
+        "--sum",
+        metavar="SUMMARY",
+        help="summary of the new item",
+    )
+    sub.add_argument(
+        "-r",
+        "--ref",
+        metavar="REFERENCE",
+        help="external reference for the new item",
     )
     sub.add_argument(
         "-c",
-        "--count",
-        default=1,
-        type=utilities.positive_int,
-        help="number of items to create",
+        "--child",
+        metavar="UID",
+        action="append",
+        help="child item UID to link to the new item",
     )
     sub.add_argument(
-        "--edit",
+        "-i",
+        "--item",
         action="store_true",
-        help=(
-            "Open default editor to edit the added item. "
-            "Default editor can be set using the environment "
-            "variable EDITOR."
-        ),
-    )
-    sub.add_argument(
-        "-T",
-        "--tool",
-        metavar="PROGRAM",
-        default=EDITOR,
-        help=(
-            "text editor to open the document item (only"
-            "required if $EDITOR is not found in"
-            "environment). Useless option without --edit"
-        ),
-    )
-    sub.add_argument(
-        "-d",
-        "--defaults",
-        metavar="FILE",
-        help=("file in YAML format with default values for attributes of the new item"),
-    )
-    sub.add_argument(
-        "--noreorder",
-        action="store_false",
-        help=("disable automatic reordering of file"),
+        help="add item to document (not just a heading)",
     )
 
 
@@ -406,7 +386,7 @@ def _unlink(subs, shared):
 
 def _clear(subs, shared):
     """Configure the `doorstop clear` subparser."""
-    info = "absolve items of their suspect link status"
+    info = "mark items as unreviewed"
     sub = subs.add_parser(
         "clear", description=info.capitalize() + ".", help=info, **shared
     )
@@ -420,9 +400,6 @@ def _clear(subs, shared):
         "--document",
         action="store_true",
         help="indicates the 'label' is a document prefix",
-    )
-    sub.add_argument(
-        "parents", nargs="*", help="only clear links with these parent item UIDs"
     )
 
 
