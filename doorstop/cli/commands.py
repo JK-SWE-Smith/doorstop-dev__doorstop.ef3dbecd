@@ -671,10 +671,10 @@ def _iter_items(args, tree, error):
     if item:
         yield item
     elif document:
-        yield from document
-    else:
         for document in tree:
             yield from document
+    else:
+        yield from document
 
 
 def _export_import(args, cwd, error, document, ext):
