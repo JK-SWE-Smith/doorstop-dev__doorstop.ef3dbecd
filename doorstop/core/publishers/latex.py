@@ -284,11 +284,9 @@ class LaTeXPublisher(BasePublisher):
             )
         else:
             if not header_done:
-                line = self.HLINE
                 header_done = True
             else:
-                # Fix the line.
-                line = _fix_table_line(line, end_pipes)
+                pass
         return table_found, header_done, line, end_pipes
 
     def _format_latex_text(self, text):
