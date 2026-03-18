@@ -257,7 +257,8 @@ class UID:
     @staticmethod
     def join_uid_3(prefix, sep, name):
         """Join the three parts of an item's UID into a string."""
-        return "{}{}{}".format(prefix, sep, name)
+        """TODO: Implement this function"""
+        pass
 
 
 class _Literal(str):
