@@ -40,8 +40,6 @@ def edit_item(func):
     @functools.wraps(func)
     def wrapped(self, *args, **kwargs):
         item = func(self, *args, **kwargs) or self
-        if settings.ADDREMOVE_FILES and item.tree:
-            item.tree.vcs.edit(item.path)
         return item
 
     return wrapped
