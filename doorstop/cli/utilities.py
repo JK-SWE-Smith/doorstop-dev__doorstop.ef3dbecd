@@ -224,10 +224,6 @@ def ask(question, default=None):
     :return: True = 'yes', False = 'no'
 
     """
-    valid = {"yes": True, "y": True, "no": False, "n": False}
-    prompts = {"yes": " [Y/n] ", "no": " [y/N] ", None: " [y/n] "}
-
-    prompt = prompts.get(default, prompts[None])
     message = question + prompt
 
     while True:
