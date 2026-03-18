@@ -232,7 +232,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         try:
             self._place(document)
         except DoorstopError:
-            msg = "deleting unplaced directory {}...".format(document.path)
             log.debug(msg)
             document.delete()
             raise
@@ -323,9 +322,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         child = self.find_item(cid, _kind="child")
         # Find parent item
         parent = self.find_item(pid, _kind="parent")
-        # Add link if it is not a self reference or cyclic dependency
-        if child is parent:
-            raise DoorstopError("link would be self reference")
         self.check_for_cycle(parent, child.uid, [child.uid, parent.uid])
         child.link(parent.uid)
         return child, parent
