@@ -78,7 +78,6 @@ class MarkdownPublisher(BasePublisher):
             yield ""
             yield "### Published Documents:"
             for filename in filenames:
-                name = os.path.splitext(filename)[0]
                 yield " * [{n}]({f})".format(f=filename, n=name)
 
     def create_matrix(self, directory):
