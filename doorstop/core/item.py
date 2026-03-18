@@ -668,6 +668,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
     def set_attributes(self, attributes):
         """Set the item's attributes and save them."""
         self._set_attributes(attributes)
+        self.save()
 
     def edit(self, tool=None, edit_all=True):
         """Open the item for editing.
