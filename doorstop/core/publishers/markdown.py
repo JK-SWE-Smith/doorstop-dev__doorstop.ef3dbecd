@@ -206,48 +206,29 @@ class MarkdownPublisher(BasePublisher):
         yield from self._lines_markdown(obj, **kwargs)
 
     def _generate_heading_from_item(self, item, to_html=False):
-        """Generate a heading from an item in a consistent way for Markdown.
+            """Generate a heading from an item in a consistent way for Markdown.
 
-        This ensures that references between documents are consistent.
-        """
-        result = ""
-        heading = "#" * item.depth
-        level = format_level(item.level)
-        if item.heading:
-            text_lines = item.text.splitlines()
-            if item.header:
-                text_lines.insert(0, item.header)
-            # Level and Text
+            This ensures that references between documents are consistent.
+            """
+            # Determine the base heading text
+            if item.heading:
+                lines = item.text.splitlines()
+                heading = lines[0] if lines else ""
+            elif item.header:
+                heading = item.header
+            else:
+                heading = str(item.uid)
+
+            # Optionally prepend the level
             if settings.PUBLISH_HEADING_LEVELS:
-                standard = "{h} {lev} {t}".format(
-                    h=heading, lev=level, t=text_lines[0] if text_lines else ""
-                )
-            else:
-                standard = "{h} {t}".format(
-                    h=heading, t=text_lines[0] if text_lines else ""
-                )
-            attr_list = self.format_attr_list(item, True)
-            result = standard + attr_list
-        else:
-            uid = item.uid
-            if settings.ENABLE_HEADERS:
-                if item.header:
-                    if to_html:
-                        uid = "{h} <small>{u}</small>".format(h=item.header, u=item.uid)
-                    else:
-                        uid = "{h} _{u}_".format(h=item.header, u=item.uid)
-                else:
-                    uid = "{u}".format(u=item.uid)
+                level = format_level(item.level)
+                heading = "{lev} {h}".format(lev=level, h=heading)
 
-            # Level and UID
-            if settings.PUBLISH_BODY_LEVELS:
-                standard = "{h} {lev} {u}".format(h=heading, lev=level, u=uid)
-            else:
-                standard = "{h} {u}".format(h=heading, u=uid)
+            # Add HTML anchor attribute if requested
+            if to_html:
+                heading = heading + " {{#{u}}}".format(u=item.uid)
 
-            attr_list = self.format_attr_list(item, True)
-            result = standard + attr_list
-        return result
+            return heading
 
     def _lines_markdown(self, obj, **kwargs):
         """Yield lines for a Markdown report.
