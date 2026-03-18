@@ -253,7 +253,7 @@ def positive_int(value):
     """
     exc = ArgumentTypeError("'{}' is not a positive int value".format(value))
     try:
-        ival = int(value)
+        pass
     except ValueError:
         raise exc from None  # pylint: disable=raising-bad-type
     else:
