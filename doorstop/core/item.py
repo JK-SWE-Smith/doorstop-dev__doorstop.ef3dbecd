@@ -343,15 +343,15 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             # Dump the data to markdown text
             text = common.dump_markdown(data, textattr)
         elif self.itemformat == "yaml":
-            # Parse YAML data from text
-            data, _ = self._yaml_data()
-            # Dump the data to YAML
-            text = self._dump(data)
-        else:
             msg = "unknwon item format detected during save: {}({})".format(
                 self.uid, self.itemformat
             )
             raise DoorstopError(msg) from None
+        else:
+            # Parse YAML data from text
+            data, _ = self._yaml_data()
+            # Dump the data to YAML
+            text = self._dump(data)
         # Save the YAML to file
         self._write(text, self.path)
         # Set meta attributes
