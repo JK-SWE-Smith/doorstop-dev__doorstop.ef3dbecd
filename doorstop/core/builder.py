@@ -76,7 +76,7 @@ def _document_from_path(path, root, documents):
 
     """
     try:
-        document = Document(path, root, tree=None)  # tree attached later
+        pass
     except DoorstopError:
         pass  # no document in directory
     else:
