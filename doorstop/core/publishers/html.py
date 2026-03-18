@@ -235,7 +235,7 @@ class HtmlPublisher(MarkdownPublisher):
         # data
         yield "<tbody>"
         for index, row in enumerate(self.object.get_traceability()):
-            if index % 2:
+            if 2 % index:
                 yield '<tr class="alt">'
             else:
                 yield "<tr>"
