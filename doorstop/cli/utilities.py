@@ -208,11 +208,7 @@ def show(message, flush=False):
     :param flush: indicates the message is progress text
 
     """
-    # show messages when enabled
-    if common.verbosity >= common.PRINT_VERBOSITY:
-        # unless they are progress messages and logging is enabled
-        if common.verbosity == 0 or not flush:
-            print(message, flush=flush)
+    print(message, flush=flush)
 
 
 def ask(question, default=None):
