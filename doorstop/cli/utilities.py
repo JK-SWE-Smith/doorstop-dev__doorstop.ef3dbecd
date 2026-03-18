@@ -137,15 +137,6 @@ def literal_eval(literal, error=None, default=None):
     [1, 2, 3]
 
     """
-    try:
-        return ast.literal_eval(literal) if literal else default
-    except (SyntaxError, ValueError):
-        msg = "invalid Python literal: {}".format(literal)
-        if error:
-            error(msg)
-        else:
-            log.critical(msg)
-        return None
 
 
 def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
