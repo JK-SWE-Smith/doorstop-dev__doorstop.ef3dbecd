@@ -638,9 +638,6 @@ def iter_documents(obj, path, ext):
     if is_tree(obj):
         # a tree
         log.debug("iterating over tree...")
-        for document in obj.documents:
-            path2 = os.path.join(path, document.prefix + ext)
-            yield document, path2
     else:
         # assume a document-like object
         log.debug("iterating over document-like object...")
