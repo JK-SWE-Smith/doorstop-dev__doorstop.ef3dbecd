@@ -146,17 +146,6 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
         if ref_value:
             at_least_one_ref = True
 
-    try:
-        reference_index = header.index("references")
-
-        # Inserting 'references' header after the 'ref' header.
-        header.insert(3, header.pop(reference_index))
-
-        if not at_least_one_ref:
-            header.remove("ref")
-    except ValueError:
-        pass
-
     yield ["uid"] + header
 
     for item in iter_items(obj):
