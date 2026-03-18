@@ -637,7 +637,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             try:
                 item = self.tree.find_item(uid)  # type: ignore
             except DoorstopError:
-                item = UnknownItem(uid)
                 log.warning(item.exception)
             yield uid, item
 
