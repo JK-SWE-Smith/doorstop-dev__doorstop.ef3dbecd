@@ -90,15 +90,6 @@ class MarkdownPublisher(BasePublisher):
 
     def format_ref(self, item):
         """Format an external reference in Markdown."""
-        if settings.CHECK_REF:
-            path, line = item.find_ref()
-            path = path.replace("\\", "/")  # always use unix-style paths
-            if line:
-                return "> `{p}` (line {line})".format(p=path, line=line)
-            else:
-                return "> `{p}`".format(p=path)
-        else:
-            return "> '{r}'".format(r=item.ref)
 
     def format_references(self, item):
         """Format an external reference in Markdown."""
