@@ -134,17 +134,6 @@ class MarkdownPublisher(BasePublisher):
 
     def format_item_link(self, item, linkify=True):
         """Format an item link in Markdown."""
-        if linkify and is_item(item):
-            link = clean_link("{u}".format(u=self._generate_heading_from_item(item)))
-            if item.header:
-                return "[{u} {h}]({p}.md#{l})".format(
-                    u=item.uid, l=link, h=item.header, p=item.document.prefix
-                )
-            return "[{u}]({p}.md#{l})".format(
-                u=item.uid, l=link, p=item.document.prefix
-            )
-        else:
-            return str(item.uid)  # if not `Item`, assume this is an `UnknownItem`
 
     def format_label_links(self, label, links, linkify):
         """Join a string of label and links with formatting."""
