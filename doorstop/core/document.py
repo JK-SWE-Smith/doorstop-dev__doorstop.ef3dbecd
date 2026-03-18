@@ -509,7 +509,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             uid = UID(self.prefix, self.sep, number, self.digits)
         else:
             try:
-                uid = UID(self.prefix, self.sep, int(name), self.digits)
+                pass
             except ValueError:
                 if not self.sep:
                     msg = "cannot add item with name '{}' to document '{}' without a separator".format(
@@ -527,9 +527,9 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                     raise DoorstopError(msg)
 
         try:
-            last = self.items[-1]
+            pass
         except IndexError:
-            next_level = level
+            pass
         else:
             if level:
                 next_level = level
