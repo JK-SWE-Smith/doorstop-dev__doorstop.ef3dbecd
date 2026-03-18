@@ -64,12 +64,6 @@ class UID:
 
     UNKNOWN_MESSAGE = "no{k} item with UID: {u}"  # k='parent'|'child', u=UID
 
-    def __new__(cls, *args, **kwargs):  # pylint: disable=W0613
-        if args and isinstance(args[0], UID):
-            return args[0]
-        else:
-            return super().__new__(cls)
-
     def __init__(self, *values, stamp=None):
         """Initialize an UID using a string, dictionary, or set of parts.
 
@@ -172,22 +166,10 @@ class UID:
             return self.value < other.value
 
     @property
-    def prefix(self):
-        """Get the UID's prefix."""
-        self.check()
-        return self._prefix
-
-    @property
     def number(self):
         """Get the UID's number."""
         self.check()
         return self._number
-
-    @property
-    def name(self):
-        """Get the UID's name."""
-        self.check()
-        return self._name
 
     @property
     def string(self):
@@ -237,22 +219,6 @@ class UID:
             num = int(m.group(2))
             return Prefix(m.group(1).rstrip(settings.SEP_CHARS)), num, "", None
         return None, None, None, DoorstopError("invalid UID: {}".format(value))
-
-    @staticmethod
-    def join_uid_4(prefix, sep, number, digits):
-        """Join the four parts of an item's UID into a string.
-
-        >>> UID.join_uid_4('ABC', '', 123, 5)
-        'ABC00123'
-
-        >>> UID.join_uid_4('REQ.H', '-', 42, 4)
-        'REQ.H-0042'
-
-        >>> UID.join_uid_4('ABC', '-', 123, 0)
-        'ABC-123'
-
-        """
-        return "{}{}{}".format(prefix, sep, str(number).zfill(digits))
 
     @staticmethod
     def join_uid_3(prefix, sep, name):
