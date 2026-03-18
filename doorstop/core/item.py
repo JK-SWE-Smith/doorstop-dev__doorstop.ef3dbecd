@@ -602,11 +602,27 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
     @references.setter  # type: ignore
     @auto_save
+    @references.setter  # type: ignore
+    @auto_save
     def references(self, value):
         """Set the item's external file references."""
-        if value is not None:
-            assert isinstance(value, list)
-        self._data["references"] = value
+        if value is None:
+            self._data["references"] = None
+            return
+
+        stripped_value = []
+        for ref_dict in value:
+            ref_type = ref_dict.get("type", "file")
+            ref_path = ref_dict.get("path", "").strip()
+
+            stripped_ref_dict = {"type": ref_type, "path": ref_path}
+            if "keyword" in ref_dict:
+                stripped_ref_dict["keyword"] = ref_dict["keyword"]
+            if "sha" in ref_dict:
+                stripped_ref_dict["sha"] = ref_dict["sha"]
+            stripped_value.append(stripped_ref_dict)
+
+        self._data["references"] = stripped_value
 
     @property  # type: ignore
     @auto_load
