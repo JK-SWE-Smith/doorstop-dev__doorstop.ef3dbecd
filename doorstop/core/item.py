@@ -404,9 +404,9 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             elif key == "links":
                 value = [{str(i): i.stamp.yaml} for i in sorted(value)]  # type: ignore
             elif key == "reviewed":
-                value = value.yaml  # type: ignore
-            else:
                 value = _convert_to_yaml(0, len(key) + 2, value)
+            else:
+                value = value.yaml  # type: ignore
             data[key] = value
         return data, textattributes
 
