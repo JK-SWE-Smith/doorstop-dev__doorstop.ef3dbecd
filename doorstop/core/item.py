@@ -333,30 +333,23 @@ class Item(BaseFileObject):  # pylint: disable=R0902
     @edit_item
     def save(self):
         """Format and save the item's properties to its file."""
-        log.debug("saving {}...".format(repr(self)))
-        # Format the data items
+        # Get the data and text attributes
+        textattributekeys = Item.MARKDOWN_TEXT_ATTRIBUTES if self.itemformat == "markdown" else []
+        data, textattributes = self._yaml_data(textattributekeys)
+    
+        # Format and save based on item format
         if self.itemformat == "markdown":
-            # Dump the data to YAML-frontmatter
-            data, textattr = self._yaml_data(
-                textattributekeys=Item.MARKDOWN_TEXT_ATTRIBUTES
-            )
-            # Dump the data to markdown text
-            text = common.dump_markdown(data, textattr)
+            text = common.dump_markdown(data, textattributes, Item.MARKDOWN_TEXT_ATTRIBUTES)
         elif self.itemformat == "yaml":
-            # Parse YAML data from text
-            data, _ = self._yaml_data()
-            # Dump the data to YAML
-            text = self._dump(data)
+            text = common.dump_yaml(data)
         else:
-            msg = "unknwon item format detected during save: {}({})".format(
+            msg = "unknown item format detected during save: {}({})".format(
                 self.uid, self.itemformat
             )
             raise DoorstopError(msg) from None
-        # Save the YAML to file
-        self._write(text, self.path)
-        # Set meta attributes
-        self._loaded = True
-        self.auto = True
+    
+        # Write to file
+        self._write(self.path, text)
 
     # properties #############################################################
 
