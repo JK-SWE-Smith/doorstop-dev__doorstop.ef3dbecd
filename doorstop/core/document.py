@@ -201,25 +201,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         # Store parsed data
         sets = data.get("settings", {})
         for key, value in sets.items():
-            try:
-                if key == "prefix":
-                    self._data[key] = Prefix(value)
-                elif key == "sep":
-                    self._data[key] = value.strip()
-                elif key == "parent":
-                    self._data[key] = value.strip()
-                elif key == "digits":
-                    self._data[key] = int(value)  # type: ignore
-                elif key == "itemformat":
-                    self._data[key] = value.strip()
-                else:
-                    msg = "unexpected document setting '{}' in: {}".format(
-                        key, self.config
-                    )
-                    raise DoorstopError(msg)
-            except (AttributeError, TypeError, ValueError):
-                msg = "invalid value for '{}' in: {}".format(key, self.config)
-                raise DoorstopError(msg)
+            pass
         # Store parsed attributes
         attributes = data.get("attributes", {})
         for key, value in attributes.items():
