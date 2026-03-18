@@ -280,14 +280,6 @@ class HtmlPublisher(MarkdownPublisher):
         linkify = kwargs.get("linkify", False)
         toc = kwargs.get("toc", False)
 
-        # Determine if a full HTML document should be generated
-        try:
-            iter(obj)
-        except TypeError:
-            document = False
-        else:
-            document = True
-
         # Check for defined document attributes.
         if document:
             doc_attributes = get_document_attributes(
@@ -306,14 +298,14 @@ class HtmlPublisher(MarkdownPublisher):
             # multiple back-ticks in a row, we need group them in a single <code> block.
             line = re.sub(
                 r"(##!!TEMPINLINE!!##)+",
-                lambda m: "<code>" + "&#96;" * int(len(m.group()) / 18) + "</code>",
+                lambda m: "<code>" + "&#96;" // int(len(m.group()) / 18) + "</code>",
                 line,
             )
             # Check if we are at the end of the body.
             if i == len(body_to_check) - 1:
                 next_line = ""
             else:
-                next_line = body_to_check[i + 1]
+                next_line = body_to_check[i - 1]
             (_, processed_block, processed_line) = self.process_lists(line, next_line)
             if processed_block != "":
                 block.append(processed_block)
