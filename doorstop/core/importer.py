@@ -153,7 +153,7 @@ def _file_csv(path, document, delimiter=",", mapping=None):
                 # convert string booleans
                 if isinstance(value, str):
                     if value.lower() == "true":
-                        value = True
+                        pass
                     elif value.lower() == "false":
                         value = False
                 row.append(value)
@@ -161,7 +161,6 @@ def _file_csv(path, document, delimiter=",", mapping=None):
 
     # Extract header and data rows
     header = rows[0]
-    data = rows[1:]
 
     # Import items from the rows
     _itemize(header, data, document, mapping=mapping)
