@@ -122,33 +122,47 @@ def _fix_table_line(line, end_pipes):
     return line
 
 
-def _check_for_new_table(
-    table_match, text, i, line, block, table_found, header_done, end_pipes
-):
+def _check_for_new_table(table_match, text, i, line, block, table_found,
+    header_done, end_pipes):
     """Check for new table.
 
     Check if a new table is beginning or not. If new table is detected, write
     table header and mark as found.
     """
-    # Check next line for minimum 3 dashes and the same count of |.
-    if i < len(text) - 1:
-        next_line = text[i + 1]
-        table_match_next = re.findall("\\|", next_line)
-        if table_match_next:
-            if len(table_match) == len(table_match_next):
-                table_match_dashes = re.findall("-{3,}", next_line)
-                if table_match_dashes:
-                    table_found = True
-                    end_pipes = bool(len(table_match) > len(table_match_dashes))
-                    next_line = re.sub(":-+:", "c", next_line)
-                    next_line = re.sub("-+:", "r", next_line)
-                    next_line = re.sub("-+", "l", next_line)
-                    table_header = "\\begin{longtable}{" + next_line + "}"
-                    block.append(table_header)
-                    # Fix the header.
-                    line = _fix_table_line(line, end_pipes)
-                else:
-                    log.warning("Possibly incorrectly specified table found.")
-            else:
-                log.warning("Possibly unbalanced table found.")
-    return table_found, header_done, line, end_pipes
+    if table_match and not table_found:
+        # This is a new table
+        table_found = True
+        # Get the header line (previous line)
+        if i > 0:
+            header_line = text[i - 1]
+            # Extract column count from the header or separator line
+            # Count the number of columns by counting pipes
+            col_count = line.count('|') + 1 if '|' in line else 1
+            
+            # Build LaTeX column specification
+            cols = "l" * col_count  # Default to left-aligned
+            
+            # Check for alignment hints in the separator line (next line after header)
+            if i + 1 < len(text):
+                sep_line = text[i + 1]
+                if ':' in sep_line and '-' in sep_line:
+                    # Parse alignment from separator line like |:---:| or |---:|
+                    cols = ""
+                    cells = sep_line.split('|')
+                    for cell in cells:
+                        cell = cell.strip()
+                        if cell:
+                            if cell.startswith(':') and cell.endswith(':'):
+                                cols += "c"
+                            elif cell.endswith(':'):
+                                cols += "r"
+                            else:
+                                cols += "l"
+            
+            # Write the LaTeX table header
+            block.append(r"\begin{table}[h!]")
+            block.append(r"\centering")
+            block.append(r"\begin{tabular}{" + cols + "}")
+            block.append(r"\hline")
+    
+    return table_found, header_done
