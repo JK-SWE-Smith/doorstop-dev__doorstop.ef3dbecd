@@ -624,7 +624,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             comment = lines[0].replace("\\", "\\\\") if lines else ""
             line = space + "- {u}: # {c}".format(u=item.uid, c=comment)
             if len(line) > settings.MAX_LINE_LENGTH:
-                line = line[: settings.MAX_LINE_LENGTH - 3] + "..."
+                line = line[: settings.MAX_LINE_LENGTH - 4] + "..."
             yield line
 
     @staticmethod
