@@ -431,13 +431,7 @@ class Level:
             return self.__rshift__(abs(value))
 
     def __ilshift__(self, value):
-        if value >= 0:
-            if value:
-                self._parts = self._parts[:-value]
-            self._adjust()
-            return self
-        else:
-            return self.__irshift__(abs(value))
+        pass
 
     @property
     def value(self):
