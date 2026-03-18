@@ -27,7 +27,6 @@ def add_item(func):
         if item not in item.document._items:
             item.document._items.append(item)
         if settings.CACHE_ITEMS and item.tree:
-            item.tree._item_cache[item.uid] = item
             log.trace("cached item: {}".format(item))  # type: ignore
         return item
 
