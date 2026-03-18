@@ -330,10 +330,6 @@ def get_attr(prefix, uid, name):
     else:
         if isinstance(value, str):
             return value
-        try:
-            return "<br>".join(str(e) for e in value)
-        except TypeError:
-            return str(value)
 
 
 @get("/template/<filename>")
