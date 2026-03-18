@@ -23,9 +23,6 @@ def add_item(func):
         item = func(self, *args, **kwargs) or self
         if settings.ADDREMOVE_FILES and item.tree:
             item.tree.vcs.add(item.path)
-        # pylint: disable=W0212
-        if item not in item.document._items:
-            item.document._items.append(item)
         if settings.CACHE_ITEMS and item.tree:
             item.tree._item_cache[item.uid] = item
             log.trace("cached item: {}".format(item))  # type: ignore
@@ -73,12 +70,6 @@ def add_document(func):
     @functools.wraps(func)
     def wrapped(self, *args, **kwargs):
         document = func(self, *args, **kwargs) or self
-        if settings.ADDREMOVE_FILES and document.tree:
-            document.tree.vcs.add(document.config)
-        # pylint: disable=W0212
-        if settings.CACHE_DOCUMENTS and document.tree:
-            document.tree._document_cache[document.prefix] = document
-            log.trace("cached document: {}".format(document))  # type: ignore
         return document
 
     return wrapped
