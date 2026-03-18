@@ -414,15 +414,35 @@ def run_review(args, cwd, error, catch=True):
     :param catch: catch and log :class:`~doorstop.common.DoorstopError`
 
     """
-    with utilities.capture(catch=catch) as success:
-        tree = _get_tree(args, cwd)
+    whole_tree = args.prefix == "all"
+    ext = utilities.get_ext(args, error, ".txt", ".html", whole_tree)
 
-        for item in _iter_items(args, tree, error):
-            utilities.show("marking item {} as reviewed...".format(item.uid))
-            item.review()
+    # Get the tree or document
+    document = None
+    with utilities.capture(catch=catch) as success:
+        tree = _get_tree(args, cwd, load=whole_tree)
+        if not whole_tree:
+            document = tree.find_document(args.prefix)
 
     if not success:
         return False
+
+    # Review items
+    if whole_tree:
+        # Review all documents
+        for doc in tree:
+            msg = "reviewing document {}...".format(doc)
+            utilities.show(msg, flush=True)
+            for item in doc:
+                if item.review:
+                    utilities.show("  item {}: {}".format(item.uid, item.review))
+    else:
+        # Review single document
+        msg = "reviewing document {}...".format(document)
+        utilities.show(msg, flush=True)
+        for item in document:
+            if item.review:
+                utilities.show("  item {}: {}".format(item.uid, item.review))
 
     return True
 
