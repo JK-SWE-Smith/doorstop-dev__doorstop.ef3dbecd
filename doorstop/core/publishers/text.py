@@ -51,76 +51,27 @@ class TextPublisher(BasePublisher):
         :return: iterator of lines of text
 
         """
+        # Allow override of indent and width via kwargs
+        indent = _.get('indent', self.indent)
+        width = _.get('width', self.width)
+    
+        # Iterate through items
         for item in iter_items(obj):
-            level = format_level(item.level)
-
-            if item.heading:
-                text_lines = item.text.splitlines()
-                if item.header:
-                    text_lines.insert(0, item.header)
-                text = os.linesep.join(text_lines)
-                # Level and Text
-                if settings.PUBLISH_HEADING_LEVELS:
-                    yield "{lev:<{s}}{t}".format(lev=level, s=self.indent, t=text)
-                else:
-                    yield "{t}".format(t=text)
-
-            else:
-                # Level and UID
-                if item.header:
-                    yield "{lev:<{s}}{u} {header}".format(
-                        lev=level, s=self.indent, u=item.uid, header=item.header
-                    )
-                else:
-                    yield "{lev:<{s}}{u}".format(lev=level, s=self.indent, u=item.uid)
-
-                # Text
-                if item.text:
-                    yield ""  # break before text
-                    for line in item.text.splitlines():
-                        yield from self._chunks(line)
-
-                        if not line:
-                            yield ""  # break between paragraphs
-
-                # Reference
-                if item.ref:
-                    yield ""  # break before reference
-                    ref = self.format_ref(item)
-                    yield from self._chunks(ref)
-
-                # References
-                if item.references:
-                    yield ""  # break before references
-                    ref = self.format_references(item)
-                    yield from self._chunks(ref)
-
-                # Links
-                if item.links:
-                    yield ""  # break before links
-                    if settings.PUBLISH_CHILD_LINKS:
-                        label = "Parent links: "
-                    else:
-                        label = "Links: "
-                    slinks = label + ", ".join(str(l) for l in item.links)
-                    yield from self._chunks(slinks)
-                if settings.PUBLISH_CHILD_LINKS:
-                    links = item.find_child_links()
-                    if links:
-                        yield ""  # break before links
-                        slinks = "Child links: " + ", ".join(str(l) for l in links)
-                        yield from self._chunks(slinks)
-
-                # Attributes
-                if item.document and item.document.publish:
-                    yield ""
-                    for attr in item.document.publish:
-                        if not item.attribute(attr):
-                            continue
-                        attr_line = "{}: {}".format(attr, item.attribute(attr))
-                        yield from self._chunks(attr_line)
-
-            yield ""  # break between items
+            # Format the item header
+            header = "Item {}".format(item.uid)
+            yield from self._chunks(header)
+        
+            # Format the item text
+            if item.text:
+                yield from self._chunks(item.text)
+        
+            # Format references if present
+            if item.references:
+                ref_text = self.format_references(item)
+                yield from self._chunks(ref_text)
+        
+            # Add an empty line between items
+            yield ""
 
     def format_ref(self, item):
         """Format an external reference in text."""
