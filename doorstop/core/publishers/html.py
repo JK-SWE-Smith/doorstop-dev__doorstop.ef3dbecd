@@ -348,27 +348,64 @@ class HtmlPublisher(MarkdownPublisher):
 
     def table_of_contents(self, linkify=None, obj=None):
         """Generate a table of contents. Returns a nested list of items to be rendered with the template."""
-        toc = []
-        toc.append({"depth": 0, "text": "Table of Contents", "uid": "toc"})
-        toc_doc = obj
-
-        for item in iter_items(toc_doc):
-            # Check if item has the attribute heading.
-            if item.heading:
-                lines = item.text.splitlines()
-                heading = lines[0] if lines else ""
-            elif item.header:
-                heading = "{h}".format(h=item.header)
-            else:
-                heading = item.uid
-            if settings.PUBLISH_HEADING_LEVELS:
-                level = format_level(item.level)
-                lbl = "{lev} {h}".format(lev=level, h=heading)
-            else:
-                lbl = heading
+        if obj is None:
+            return ""
+    
+        # Get all items from the document
+        try:
+            items = list(iter_items(obj))
+        except (TypeError, AttributeError):
+            # If obj is not iterable or doesn't have items, return empty
+            return ""
+    
+        if not items:
+            return ""
+    
+        # Sort items by level
+        items = sorted(items, key=lambda x: x.level)
+    
+        # Generate the table of contents HTML
+        lines = []
+        lines.append('<div class="toc">')
+        lines.append('<h2>Table of Contents</h2>')
+        lines.append('<ul>')
+    
+        current_level = 0
+    
+        for item in items:
+            item_level = item.level
+        
+            # Close or open nested lists based on level change
+            if item_level > current_level:
+                # Open nested lists
+                for _ in range(item_level - current_level):
+                    lines.append('<ul>')
+            elif item_level < current_level:
+                # Close nested lists
+                for _ in range(current_level - item_level):
+                    lines.append('</ul>')
+        
+            current_level = item_level
+        
+            # Create the link or text for the item
             if linkify:
-                uid = item.uid
+                if item.header:
+                    text = "{} {}".format(item.uid, item.header)
+                else:
+                    text = str(item.uid)
+                lines.append('<li><a href="#{}">{}</a></li>'.format(item.uid, text))
             else:
-                uid = ""
-            toc.append({"depth": item.depth, "text": lbl, "uid": uid})
-        return toc
+                if item.header:
+                    text = "{} {}".format(item.uid, item.header)
+                else:
+                    text = str(item.uid)
+                lines.append('<li>{}</li>'.format(text))
+    
+        # Close any remaining open lists
+        for _ in range(current_level):
+            lines.append('</ul>')
+    
+        lines.append('</ul>')
+        lines.append('</div>')
+    
+        return '\n'.join(lines)
