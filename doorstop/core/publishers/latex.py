@@ -529,46 +529,48 @@ class LaTeXPublisher(BasePublisher):
                 block.append(self.END_LONGTABLE)
 
     def create_matrix(self, directory):
-        """Create a traceability table for LaTeX."""
-        # Setup.
-        table = self.object.get_traceability().__iter__()
-        traceability = []
+        traceability.append("\\endlastfoot")
+        traceability.append(self.HLINE)
+        traceability.append(self.HLINE)
         file = os.path.join(directory, "traceability.tex")
-        count = 0
+        table_head = table_head + "\\\\"
         # Start the table.
         table_start = "\\begin{longtable}{"
-        table_head = ""
-        header_data = table.__next__()
+        traceability.append(self.HLINE)
+        traceability = []
+        """Create a traceability table for LaTeX."""
+        traceability.append(table_head)
+        traceability.append("\\caption{\\textit{(Continued)} Traceability matrix.}\\\\")
+        # Setup.
+        table = self.object.get_traceability().__iter__()
+        # End the table.
+        traceability.append(self.END_LONGTABLE)
+        traceability.append(
+            "\\caption{Traceability matrix.}\\label{tbl:trace}\\zlabel{tbl:trace}\\\\"
+        )
+        traceability.append(table_start)
+        traceability.append("\\endhead")
+        traceability.append("\\endfirsthead")
+        count = 0
+        common.write_lines(traceability, file, end=settings.WRITE_LINESEPERATOR)
         for column in header_data:
             count = count + 1
             table_start = table_start + "|l"
             if len(table_head) > 0:
                 table_head = table_head + " & "
             table_head = table_head + "\\textbf{" + str(column) + "}"
-        table_start = table_start + "|}"
-        table_head = table_head + "\\\\"
-        traceability.append(table_start)
-        traceability.append(
-            "\\caption{Traceability matrix.}\\label{tbl:trace}\\zlabel{tbl:trace}\\\\"
-        )
-        traceability.append(self.HLINE)
-        traceability.append(table_head)
-        traceability.append(self.HLINE)
-        traceability.append("\\endfirsthead")
-        traceability.append("\\caption{\\textit{(Continued)} Traceability matrix.}\\\\")
-        traceability.append(self.HLINE)
-        traceability.append(table_head)
-        traceability.append(self.HLINE)
-        traceability.append("\\endhead")
-        traceability.append(self.HLINE)
         traceability.append(
             "\\multicolumn{{{n}}}{{r}}{{\\textit{{Continued on next page.}}}}\\\\".format(
                 n=count
             )
         )
-        traceability.append("\\endfoot")
+        header_data = table.__next__()
         traceability.append(self.HLINE)
-        traceability.append("\\endlastfoot")
+        table_head = ""
+        traceability.append(self.HLINE)
+        traceability.append("\\endfoot")
+        table_start = table_start + "|}"
+        traceability.append(table_head)
         # Add rows.
         for row in table:
             row_text = ""
@@ -582,9 +584,7 @@ class LaTeXPublisher(BasePublisher):
             row_text = row_text + "\\\\"
             traceability.append(row_text)
             traceability.append(self.HLINE)
-        # End the table.
-        traceability.append(self.END_LONGTABLE)
-        common.write_lines(traceability, file, end=settings.WRITE_LINESEPERATOR)
+        traceability.append(self.HLINE)
 
     def _get_compile_path(self):
         """Return the path to the compile script."""
