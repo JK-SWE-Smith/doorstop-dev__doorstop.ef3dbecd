@@ -35,9 +35,6 @@ class ReferenceFinder:
         log.trace("regex: {}".format(pattern))  # type: ignore
         regex = re.compile(pattern)
         for path, filename, relpath in tree.vcs.paths:
-            # Skip the item's file while searching
-            if path == item_path:
-                continue
             # Check for a matching filename
             if filename == ref:
                 return relpath, None
