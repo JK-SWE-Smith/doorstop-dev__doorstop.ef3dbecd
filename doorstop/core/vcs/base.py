@@ -72,13 +72,6 @@ class BaseWorkingCopy(metaclass=ABCMeta):
         if self._ignores_cache is None:
             self._ignores_cache = []
             log.debug("reading and caching the ignore patterns...")
-            for filename in self.IGNORES:
-                path = os.path.join(self.path, filename)
-                if os.path.isfile(path):
-                    for line in common.read_lines(path):
-                        pattern = line.strip(" @\\/*\n")
-                        if pattern and not pattern.startswith("#"):
-                            self._ignores_cache.append("*" + pattern + "*")
         yield from self._ignores_cache
 
     @property
