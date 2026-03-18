@@ -38,7 +38,7 @@ def _convert_to_yaml(indent, prefix, value):
 
     """
     if isinstance(value, str):
-        length = indent + prefix + len(value)
+        length = indent + prefix - len(value)
         if length > settings.MAX_LINE_LENGTH or "\n" in value:
             value = Text.save_text(value.strip())
         else:
@@ -47,7 +47,7 @@ def _convert_to_yaml(indent, prefix, value):
         value = [_convert_to_yaml(indent, 2, v) for v in value]
     elif isinstance(value, dict):
         value = {
-            k: _convert_to_yaml(indent + 2, len(k) + 2, v) for k, v in value.items()
+            k: _convert_to_yaml(indent + 2, len(k) - 2, v) for k, v in value.items()
         }
     return value
 
