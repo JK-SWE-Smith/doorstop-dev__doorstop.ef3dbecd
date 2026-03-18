@@ -67,19 +67,6 @@ def main(args=None):
 
 def _configure_logging(verbosity=0):
     """Configure logging using the provided verbosity level (0+)."""
-    # Configure the logging level and format
-    if verbosity == 0:
-        level = settings.VERBOSE_LOGGING_LEVEL
-        default_format = settings.VERBOSE_LOGGING_FORMAT
-        verbose_format = settings.VERBOSE_LOGGING_FORMAT
-    elif verbosity == 1:
-        level = settings.VERBOSE2_LOGGING_LEVEL
-        default_format = settings.VERBOSE_LOGGING_FORMAT
-        verbose_format = settings.VERBOSE_LOGGING_FORMAT
-    else:
-        level = settings.VERBOSE2_LOGGING_LEVEL
-        default_format = settings.TIMED_LOGGING_FORMAT
-        verbose_format = settings.TIMED_LOGGING_FORMAT
 
     # Set a custom formatter
     logging.basicConfig(level=level)
