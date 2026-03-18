@@ -548,52 +548,58 @@ class Stamp:
     """
 
     def __init__(self, *values):
+        """Initialize a Stamp with the given values."""
         if not values:
-            self.value = None
-            return
-        if len(values) == 1:
+            self._value = ""
+        elif len(values) == 1:
             value = values[0]
-            if to_bool(value):
-                self.value = True
-                return
-            if not value:
-                self.value = None
-                return
-            if isinstance(value, str):
-                self.value = value  # type: ignore
-                return
-        self.value = self.digest(*values)  # type: ignore
+            if value is True:
+                self._value = "True"
+            elif value is False or value is None:
+                self._value = ""
+            else:
+                self._value = str(value)
+        else:
+            self._value = self.digest(*values)
 
     def __repr__(self):
-        return "Stamp({})".format(repr(self.value))
+        """Return a string representation of the stamp."""
+        return "Stamp('{}')".format(self._value)
 
     def __str__(self):
-        if isinstance(self.value, str):
-            return self.value
-        else:
-            return ""
+        """Return the stamp value as a string."""
+        return self._value
 
     def __bool__(self):
-        return bool(self.value)
+        """Return True if the stamp is non-empty and not a falsy value."""
+        return bool(self._value)
 
     def __eq__(self, other):
-        return self.value == other
+        """Compare two stamps for equality."""
+        if isinstance(other, Stamp):
+            return self._value == other._value
+        return self._value == other
 
     def __ne__(self, other):
-        return not self == other
+        """Compare two stamps for inequality."""
+        return not self.__eq__(other)
 
     @property
     def yaml(self):
         """Get the value to be used in YAML dumping."""
-        return self.value
+        return self._value
 
     @staticmethod
     def digest(*values) -> str:
         """Hash the values for later comparison."""
-        hsh = hashlib.sha256()
-        for value in values:
-            hsh.update(str(value).encode())
-        return urlsafe_b64encode(hsh.digest()).decode("utf-8")
+        if not values:
+            return ""
+        # Convert all values to strings and join them
+        data = "".join(str(v) for v in values)
+        # Hash the data using SHA-256
+        hash_obj = hashlib.sha256(data.encode("utf-8"))
+        # Encode using URL-safe base64 without padding
+        return urlsafe_b64encode(hash_obj.digest()).decode("utf-8").rstrip("=")
 
 
 def to_bool(obj):
