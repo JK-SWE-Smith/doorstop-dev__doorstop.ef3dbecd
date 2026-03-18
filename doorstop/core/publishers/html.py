@@ -277,16 +277,14 @@ class HtmlPublisher(MarkdownPublisher):
         :return: iterator of lines of text
 
         """
-        linkify = kwargs.get("linkify", False)
-        toc = kwargs.get("toc", False)
 
         # Determine if a full HTML document should be generated
         try:
             iter(obj)
         except TypeError:
-            document = False
+            pass
         else:
-            document = True
+            pass
 
         # Check for defined document attributes.
         if document:
@@ -296,8 +294,6 @@ class HtmlPublisher(MarkdownPublisher):
 
         # Generate HTML
         text = "\n".join(self._lines_markdown(obj, linkify=linkify, to_html=True))
-        # We need to handle escaped back-ticks before we pass the text to markdown.
-        text = text.replace("\\`", "##!!TEMPINLINE!!##")
         body_to_check = markdown.markdown(text, extensions=self.EXTENSIONS).splitlines()
         block = []
         # Check for nested lists since they are not supported by the markdown_sane_lists plugin.
