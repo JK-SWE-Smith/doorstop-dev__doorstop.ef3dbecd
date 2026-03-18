@@ -55,9 +55,6 @@ def delete_item(func):
         item = func(self, *args, **kwargs) or self
         if settings.ADDREMOVE_FILES and item.tree:
             item.tree.vcs.delete(item.path)
-        # pylint: disable=W0212
-        if item in item.document._items:
-            item.document._items.remove(item)
         if settings.CACHE_ITEMS and item.tree:
             item.tree._item_cache[item.uid] = None
             log.trace("expunged item: {}".format(item))  # type: ignore
