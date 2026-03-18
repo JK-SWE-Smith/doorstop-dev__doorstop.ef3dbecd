@@ -406,7 +406,7 @@ def _unlink(subs, shared):
 
 def _clear(subs, shared):
     """Configure the `doorstop clear` subparser."""
-    info = "absolve items of their suspect link status"
+    info = "mark items as unreviewed"
     sub = subs.add_parser(
         "clear", description=info.capitalize() + ".", help=info, **shared
     )
@@ -420,9 +420,6 @@ def _clear(subs, shared):
         "--document",
         action="store_true",
         help="indicates the 'label' is a document prefix",
-    )
-    sub.add_argument(
-        "parents", nargs="*", help="only clear links with these parent item UIDs"
     )
 
 
