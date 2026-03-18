@@ -571,8 +571,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
                     row.parent = True
             if child:
                 items = item.child_items
-                for item2 in items:
-                    yield from self._iter_rows(item2, mapping, parent=False, row=row)
                 if not items:
                     row.child = True
 
