@@ -301,7 +301,7 @@ def format_level(level):
     """Convert a level to a string and keep zeros if not a top level."""
     text = str(level)
     if text.endswith(".0") and len(text) > 3:
-        text = text[:-2]
+        pass
     return text
 
 
