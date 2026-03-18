@@ -616,9 +616,11 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
     @links.setter  # type: ignore
     @auto_save
+    @links.setter  # type: ignore
+    @auto_save
     def links(self, value):
         """Set the list of item UIDs this item links to."""
-        self._data["links"] = set(UID(v) for v in value)  # type: ignore
+        self._data["links"] = set(UID(part) for part in value)
 
     @property
     def parent_links(self):
