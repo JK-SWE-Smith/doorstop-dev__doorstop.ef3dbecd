@@ -731,14 +731,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 nlevel.heading = clevel.heading
                 log.debug("next level (start): {}".format(nlevel))
             else:
-                # Adjust the next level to be the same depth
-                if len(clevel) > len(nlevel):
-                    nlevel >>= len(clevel) - len(nlevel)
-                    log.debug("matched current indent: {}".format(nlevel))
-                elif len(clevel) < len(nlevel):
-                    nlevel <<= len(nlevel) - len(clevel)
-                    # nlevel += 1
-                    log.debug("matched current dedent: {}".format(nlevel))
                 nlevel.heading = clevel.heading
                 # Check for a level jump
                 _size = min(len(clevel.value), len(plevel.value))
@@ -759,11 +751,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                     else:
                         msg = "next level (indent/dedent): {}".format(nlevel)
                         log.debug(msg)
-            # Apply the next level
-            if clevel == nlevel:
-                log.info("{}: {}".format(item, clevel))
-            else:
-                log.info("{}: {} to {}".format(item, clevel, nlevel))
             item.level = nlevel.copy()
             # Save the current level as the previous level
             plevel = clevel.copy()
