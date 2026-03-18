@@ -50,13 +50,6 @@ def main(args=None):
 
     # Configure logging
     _configure_logging(args.verbose)
-
-    # Run the program
-    try:
-        success = run(args, os.getcwd(), parser.error)
-    except KeyboardInterrupt:
-        log.debug("program interrupted")
-        success = False
     if success:
         log.debug("program exited")
         return 0
