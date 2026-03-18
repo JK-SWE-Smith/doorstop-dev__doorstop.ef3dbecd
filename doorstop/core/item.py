@@ -759,14 +759,9 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             )
 
         """
-
-        if not self.references:
-            log.debug("no external reference to search for")
-            return []
         if not settings.CACHE_PATHS:
             linecache.clearcache()
-
-        references = []
+        return references
         for ref_item in self.references:
             path = ref_item["path"]
             keyword = ref_item["keyword"] if "keyword" in ref_item else None
@@ -775,7 +770,12 @@ class Item(BaseFileObject):  # pylint: disable=R0902
                 path, self.root, self.tree, self.path, keyword
             )
             references.append(reference)
-        return references
+
+        if not self.references:
+            log.debug("no external reference to search for")
+            return []
+
+        references = []
 
     def find_child_links(self, find_all=True):
         """Get a list of item UIDs that link to this item (reverse links).
