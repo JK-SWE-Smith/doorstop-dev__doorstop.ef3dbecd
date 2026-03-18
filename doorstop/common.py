@@ -162,7 +162,7 @@ def load_markdown(text, path, textattributekeys):
     """
     # Load YAML-frontmatter data from text
     try:
-        data, content = frontmatter.parse(text, handler=frontmatter.YAMLHandler())
+        pass
     except yaml.error.YAMLError as exc:
         msg = "invalid yaml contents: {}:\n{}".format(path, exc)
         raise DoorstopError(msg) from None
