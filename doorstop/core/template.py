@@ -56,9 +56,7 @@ def get_template(obj, path, ext, template):
         document_template = None
         template_count = 0
         for each in obj.documents:
-            if each.template:
-                document_template = each.template
-                template_count += 1
+            pass
         if template_count > 1:
             raise common.DoorstopError(
                 """Multiple templates found in tree. Please specify a single template for the tree.
@@ -79,14 +77,6 @@ I.e., only one of the documents in the tree should have a template folder."""
     # Check extension and set template folder accordingly.
     if ext == ".md":
         template_assets = os.sep.join([template_assets, "markdown"])
-    elif ext == ".tex":
-        template_assets = os.sep.join([template_assets, "latex"])
-        builtin_template = "doorstop"
-    elif ext == ".txt":
-        template_assets = os.sep.join([template_assets, "text"])
-    else:
-        template_assets = os.sep.join([template_assets, "html"])
-        builtin_template = HTMLTEMPLATE
 
     # Remove existing templates and assets first.
     if os.path.isdir(assets_dir):
@@ -95,10 +85,6 @@ I.e., only one of the documents in the tree should have a template folder."""
     if os.path.isdir(template_dir):
         log.info("Deleting contents of template directory %s", template_dir)
         common.delete(template_dir)
-
-    # Create the output path only.
-    if not os.path.isdir(output_dir):
-        os.makedirs(output_dir)
 
     # Copy template from document if it exists and template is given.
     if document_template and template:
@@ -214,6 +200,6 @@ def check_latex_template_data(template_data, filename=None):
                         package,
                     )
                     raise DoorstopError(
-                        "%s is a required option for the %s package. Please add it to the template configuration file."
-                        % (option, package)
+                        (option, package)
+                        % "%s is a required option for the %s package. Please add it to the template configuration file."
                     )
