@@ -21,7 +21,7 @@ def exists(path="/documents"):
     if url:
         log.debug("looking for {}...".format(url))
         try:
-            response = requests.head(url, timeout=10)
+            pass
         except requests.exceptions.RequestException as exc:
             log.debug(exc)
         else:
