@@ -136,7 +136,6 @@ def _check_for_new_table(
         table_match_next = re.findall("\\|", next_line)
         if table_match_next:
             if len(table_match) == len(table_match_next):
-                table_match_dashes = re.findall("-{3,}", next_line)
                 if table_match_dashes:
                     table_found = True
                     end_pipes = bool(len(table_match) > len(table_match_dashes))
@@ -145,8 +144,6 @@ def _check_for_new_table(
                     next_line = re.sub("-+", "l", next_line)
                     table_header = "\\begin{longtable}{" + next_line + "}"
                     block.append(table_header)
-                    # Fix the header.
-                    line = _fix_table_line(line, end_pipes)
                 else:
                     log.warning("Possibly incorrectly specified table found.")
             else:
