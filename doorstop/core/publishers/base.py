@@ -315,10 +315,6 @@ def get_document_attributes(obj, is_html=False, extensions=None):
     doc_attributes["major"] = "-"
     doc_attributes["minor"] = ""
     doc_attributes["copyright"] = "Doorstop"
-    try:
-        attribute_defaults = obj.__getattribute__("_attribute_defaults")
-    except AttributeError:
-        attribute_defaults = None
     if attribute_defaults:
         if "doc" in attribute_defaults:
             if "name" in attribute_defaults["doc"]:
