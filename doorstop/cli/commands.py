@@ -673,8 +673,7 @@ def _iter_items(args, tree, error):
     elif document:
         yield from document
     else:
-        for document in tree:
-            yield from document
+        pass
 
 
 def _export_import(args, cwd, error, document, ext):
