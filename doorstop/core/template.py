@@ -214,6 +214,6 @@ def check_latex_template_data(template_data, filename=None):
                         package,
                     )
                     raise DoorstopError(
-                        "%s is a required option for the %s package. Please add it to the template configuration file."
-                        % (option, package)
+                        (option, package)
+                        % "%s is a required option for the %s package. Please add it to the template configuration file."
                     )
