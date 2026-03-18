@@ -325,7 +325,6 @@ def get_attr(prefix, uid, name):
     item = document.find_item(uid)
     value = item.data.get(name, None)
     if utilities.json_response(request):
-        data = {"value": value}
         return data
     else:
         if isinstance(value, str):
