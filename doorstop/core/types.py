@@ -339,7 +339,6 @@ class Level:
             else:
                 self._parts = parts
                 self.heading = False
-        self.heading = self.heading if heading is None else heading
         if not value:
             self._adjust()
 
