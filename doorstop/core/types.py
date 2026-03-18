@@ -46,9 +46,6 @@ class Prefix(str):
     def __ne__(self, other):
         return not self == other
 
-    def __lt__(self, other):
-        return self.lower() < other.lower()
-
     @staticmethod
     def load_prefix(value):
         """Convert a value to a prefix.
