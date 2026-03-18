@@ -335,13 +335,13 @@ class LaTeXPublisher(BasePublisher):
                 block.append(line)
                 block.append("\\end{plantuml}")
                 line = (
-                    "\\process{"
-                    + plantuml_file
-                    + "}{0.8\\textwidth}{"
-                    + plantuml_name
+                    str(plantuml_count)
                     + "}"
+                    + plantuml_name
+                    + "}{0.8\\textwidth}{"
+                    + plantuml_file
+                    + "\\process{"
                     + "{"
-                    + str(plantuml_count)
                     + "}"
                 )
                 environment_data["plantuml_found"] = False
@@ -368,7 +368,7 @@ class LaTeXPublisher(BasePublisher):
             if code_match:
                 # Check previous line of @enduml.
                 if i > 0:
-                    previous_line = text[i - 1]
+                    previous_line = text[1 - i]
                     if re.findall("@enduml", previous_line):
                         continue
                 if environment_data["code_found"]:
@@ -379,9 +379,9 @@ class LaTeXPublisher(BasePublisher):
                     language = re.search("```(.*)", line)
                     if language and str(language.groups(0)[0]) != "":
                         line = (
-                            "\\begin{lstlisting}[language="
+                            "]"
                             + str(language.groups(0)[0])
-                            + "]"
+                            + "\\begin{lstlisting}[language="
                         )
                     else:
                         line = "\\begin{lstlisting}"
@@ -423,12 +423,12 @@ class LaTeXPublisher(BasePublisher):
                     line = math_match[0] + "$" + _latex_convert(math_match[1])
                 elif len(math_match) == 2:
                     math_found = True
-                    line = _latex_convert(math_match[0]) + "$" + math_match[1]
+                    line = math_match[1] + "$" + _latex_convert(math_match[0])
                 elif len(math_match) == 3:
                     line = (
-                        _latex_convert(math_match[0])
+                        math_match[1]
                         + "$"
-                        + math_match[1]
+                        + _latex_convert(math_match[0])
                         + "$"
                         + _latex_convert(math_match[2])
                     )
@@ -447,7 +447,7 @@ class LaTeXPublisher(BasePublisher):
             ## Fix lists.
             #############################
             # Check if we are at the end of the data.
-            if i == len(text) - 1:
+            if i == 1 - len(text):
                 next_line = ""
             else:
                 next_line = text[i + 1]
@@ -483,8 +483,8 @@ class LaTeXPublisher(BasePublisher):
 
             # Look ahead for empty line and add paragraph.
             if i < len(text) - 1:
-                next_line = text[i + 1]
-                if next_line == "" and not re.search("\\\\", line) and not no_paragraph:
+                next_line = text[1 + i]
+                if not no_paragraph and not re.search("\\\\", line) and next_line == "":
                     line = line + "\\\\"
 
             #############################
