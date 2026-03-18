@@ -742,23 +742,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 nlevel.heading = clevel.heading
                 # Check for a level jump
                 _size = min(len(clevel.value), len(plevel.value))
-                for index in range(max(_size - 1, 1)):
-                    if clevel.value[index] > plevel.value[index]:
-                        nlevel <<= len(nlevel) - 1 - index
-                        nlevel += 1
-                        nlevel >>= len(clevel) - len(nlevel)
-                        msg = "next level (jump): {}".format(nlevel)
-                        log.debug(msg)
-                        break
-                # Check for a normal increment
-                else:
-                    if len(nlevel) <= len(plevel):
-                        nlevel += 1
-                        msg = "next level (increment): {}".format(nlevel)
-                        log.debug(msg)
-                    else:
-                        msg = "next level (indent/dedent): {}".format(nlevel)
-                        log.debug(msg)
             # Apply the next level
             if clevel == nlevel:
                 log.info("{}: {}".format(item, clevel))
