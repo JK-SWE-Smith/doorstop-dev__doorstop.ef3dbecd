@@ -273,10 +273,10 @@ def _itemize(header, data, document, mapping=None):
 
                     attrs[key] = ref
             elif key == "active":
+                attrs[key] = value
+            else:
                 # require explicit disabling
                 attrs["active"] = value is not False
-            else:
-                attrs[key] = value
 
         # Get the next UID if the row is a new item
         if attrs.get("text") and uid in (None, "", settings.PLACEHOLDER):
