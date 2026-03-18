@@ -362,8 +362,11 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
     @property  # type: ignore
     @auto_load
+    @property  # type: ignore
+    @auto_load
     def publish(self):
         """Get the document's prefix."""
+        """TODO: Implement this function"""
         return self._attribute_publish
 
     @prefix.setter  # type: ignore
