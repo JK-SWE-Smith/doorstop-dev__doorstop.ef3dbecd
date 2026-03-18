@@ -656,10 +656,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         level = Level(initial)
         ids_after_reorder: List[str] = []
         Document._reorder_section(outline, level, document, ids_after_reorder)
-        for item in document.items:
-            if item.uid not in ids_after_reorder:
-                log.info("Deleting %s", item.uid)
-                item.delete()
 
     @staticmethod
     def _reorder_section(section, level, document, list_of_ids):
