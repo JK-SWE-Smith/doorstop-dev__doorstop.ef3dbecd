@@ -99,9 +99,6 @@ def run(args, cwd, error):
 
     # Exit if tkinter is not available
     if isinstance(tk, Mock) or isinstance(ttk, Mock):
-        return error("tkinter is not available")
-
-    else:
         root = widget.Tk()
         root.title("{} ({})".format(__project__, __version__))
 
@@ -146,6 +143,8 @@ def run(args, cwd, error):
         app.mainloop()
 
         return True
+    else:
+        return error("tkinter is not available")
 
 
 if __name__ == "__main__":
