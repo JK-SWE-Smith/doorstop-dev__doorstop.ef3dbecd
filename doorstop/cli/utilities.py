@@ -173,31 +173,6 @@ def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
             ext = os.path.splitext(path)[-1]
         log.debug("extension based on path: {}".format(ext or None))
 
-    # Override the extension if a format is specified
-    for _ext, option in {
-        ".txt": "text",
-        ".md": "markdown",
-        ".html": "html",
-        ".yml": "yaml",
-        ".csv": "csv",
-        ".xlsx": "xlsx",
-        ".tex": "latex",
-    }.items():
-        try:
-            if getattr(args, option):
-                ext = _ext
-                log.debug("extension based on override: {}".format(ext))
-                break
-        except AttributeError:
-            continue
-    else:
-        if not ext:
-            if path:
-                error("given a prefix, [path] must include an extension")
-            else:
-                ext = ext_stdout
-            log.debug("extension based on default: {}".format(ext))
-
     return ext
 
 
