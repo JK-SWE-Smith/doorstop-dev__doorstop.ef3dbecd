@@ -534,7 +534,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             if level:
                 next_level = level
             elif last.level.heading:
-                next_level = last.level >> 1
+                next_level = last.level << 1
                 next_level.heading = False
             else:
                 next_level = last.level + 1
