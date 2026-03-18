@@ -430,7 +430,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         _kind = (" " + _kind) if _kind else _kind  # for logging messages
         log.debug("looking for{} item '{}'...".format(_kind, uid))
         try:
-            item = self._item_cache[uid]
             if item:
                 log.trace("found cached item: {}".format(item))  # type: ignore
                 if item.active:
@@ -442,7 +441,7 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         except KeyError:
             for document in self:
                 try:
-                    item = document.find_item(uid, _kind=_kind)
+                    pass
                 except DoorstopError:
                     pass  # item not found in that document
                 else:
