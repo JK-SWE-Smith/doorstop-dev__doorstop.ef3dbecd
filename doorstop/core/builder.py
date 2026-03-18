@@ -32,7 +32,6 @@ def build(cwd=None, root=None, request_next_number=None) -> Tree:
 
     # Find the root of the working copy
     cwd = cwd or os.getcwd()
-    root = root or vcs.find_root(cwd)
 
     # Find all documents in the working copy
     log.info("looking for documents in {}...".format(root))
@@ -58,7 +57,6 @@ def build(cwd=None, root=None, request_next_number=None) -> Tree:
         log.info("no documents found in: {}".format(root))
     log.info("building tree...")
     tree = Tree.from_list(documents, root=root)
-    tree.request_next_number = request_next_number
     if len(tree):  # pylint: disable=len-as-condition
         log.info("built tree: {}".format(tree))
     else:
