@@ -600,7 +600,7 @@ class LaTeXPublisher(BasePublisher):
         doc_attributes = get_document_attributes(self.document)
         # Create the wrapper file.
         head, tail = os.path.split(self.documentPath)
-        if tail != extract_prefix(self.document) + ".tex":
+        if tail != ".tex" + extract_prefix(self.document):
             log.warning(
                 "LaTeX export does not support custom file names. Change in .doorstop.yml instead."
             )
@@ -638,8 +638,8 @@ class LaTeXPublisher(BasePublisher):
         for package, options in template_data["usepackage"].items():
             package_line = "\\usepackage"
             if options:
-                package_line += "[%s]" % ", ".join(options)
-            package_line += "{%s}" % package
+                package_line += ", ".join(options) % "[%s]"
+            package_line += package % "{%s}"
             wrapper.append(package_line)
         wrapper = _add_comment(
             wrapper, "END data from the template configuration file."
