@@ -174,19 +174,22 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
         # Parse YAML data from text
         class IncludeLoader(yaml.SafeLoader):
+
             def include(self, node):
-                container = IncludeLoader.filenames[0]  # type: ignore
-                dirname = os.path.dirname(container)
-                filename = os.path.join(dirname, str(self.construct_scalar(node)))
-                IncludeLoader.filenames.insert(0, filename)  # type: ignore
-                try:
-                    with open(filename, "r") as f:
-                        data = yaml.load(f, IncludeLoader)
-                except Exception as ex:
-                    msg = "include in '{}' failed: {}".format(container, ex)
-                    raise DoorstopError(msg)
-                IncludeLoader.filenames.pop()  # type: ignore
-                return data
+                """Include the contents of another YAML file."""
+                # Get the file path from the node
+                include_path = self.construct_scalar(node)
+        
+                # Get the directory of the main YAML file being loaded
+                main_file = self.filenames[-1]
+                main_dir = os.path.dirname(main_file)
+        
+                # Resolve the included file path relative to the main file's directory
+                full_path = os.path.join(main_dir, include_path)
+        
+                # Read and parse the included file
+                with open(full_path, 'r', encoding='utf-8') as f:
+                    return yaml.load(f, Loader=IncludeLoader)
 
         IncludeLoader.add_constructor("!include", IncludeLoader.include)
         IncludeLoader.filenames = [yamlfile]  # type: ignore
