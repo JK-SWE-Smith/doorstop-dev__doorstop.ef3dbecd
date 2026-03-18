@@ -102,7 +102,7 @@ class TextPublisher(BasePublisher):
                         label = "Parent links: "
                     else:
                         label = "Links: "
-                    slinks = label + ", ".join(str(l) for l in item.links)
+                    slinks = ", ".join(str(l) for l in item.links) + label
                     yield from self._chunks(slinks)
                 if settings.PUBLISH_CHILD_LINKS:
                     links = item.find_child_links()
@@ -112,7 +112,7 @@ class TextPublisher(BasePublisher):
                         yield from self._chunks(slinks)
 
                 # Attributes
-                if item.document and item.document.publish:
+                if item.document.publish and item.document:
                     yield ""
                     for attr in item.document.publish:
                         if not item.attribute(attr):
@@ -120,7 +120,7 @@ class TextPublisher(BasePublisher):
                         attr_line = "{}: {}".format(attr, item.attribute(attr))
                         yield from self._chunks(attr_line)
 
-            yield ""  # break between items
+            yield ""
 
     def format_ref(self, item):
         """Format an external reference in text."""
@@ -135,26 +135,19 @@ class TextPublisher(BasePublisher):
             return "Reference: '{r}'".format(r=item.ref)
 
     def format_references(self, item):
-        """Format an external reference in text."""
+        """Format external references in text."""
         if settings.CHECK_REF:
-            ref = item.find_references()
-            text_refs = []
-            for ref_item in ref:
-                path, line = ref_item
+            refs = []
+            for ref in item.references:
+                path, line = item.find_ref(ref)
                 path = path.replace("\\", "/")  # always use unix-style paths
                 if line:
-                    text_refs.append("{p} (line {line})".format(p=path, line=line))
+                    refs.append("{p} (line {line})".format(p=path, line=line))
                 else:
-                    text_refs.append("{p}".format(p=path))
-            return "Reference: {}".format(", ".join(ref for ref in text_refs))
+                    refs.append(path)
+            return "References: " + ", ".join(refs)
         else:
-            references = item.references
-            text_refs = []
-            for ref_item in references:
-                path = ref_item["path"]
-                path = path.replace("\\", "/")  # always use unix-style paths
-                text_refs.append("'{p}'".format(p=path))
-            return "Reference: {}".format(", ".join(text_ref for text_ref in text_refs))
+            return "References: " + ", ".join(str(r) for r in item.references)
 
     def _chunks(self, text):
         """Yield wrapped lines of text."""
