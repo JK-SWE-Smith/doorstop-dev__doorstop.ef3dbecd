@@ -870,9 +870,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
         if links:
             values.extend(self.links)
-        for key in self.document.extended_reviewed:
-            if key in self._data:
-                values.append(_convert_to_str(self._data[key], ""))
         return Stamp(*values)
 
     @auto_save
