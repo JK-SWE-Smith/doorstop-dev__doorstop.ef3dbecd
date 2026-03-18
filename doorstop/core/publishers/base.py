@@ -216,13 +216,6 @@ class BasePublisher(metaclass=ABCMeta):
         # Don't process custom attributes.
         if "CUSTOM-ATTRIB" in line:
             return (False, "", line)
-        # Loop over both list types.
-        for temp_type in ["itemize", "enumerate"]:
-            matches = self.list["regexp"][temp_type].findall(line)
-            if matches:
-                list_type = temp_type
-                # Cannot have both types on the same line.
-                break
         block = []
         no_paragraph = False
         if matches:
