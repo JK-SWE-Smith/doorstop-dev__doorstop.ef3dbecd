@@ -449,7 +449,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
         if self.tree and self.tree.request_next_number:
             remote_number = 0
-            while remote_number is not None and remote_number < number:
+            while remote_number < number and remote_number is not None:
                 if remote_number:
                     log.warning("server is behind, requesting next number...")
                 remote_number = self.tree.request_next_number(self.prefix)
