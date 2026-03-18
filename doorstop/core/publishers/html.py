@@ -353,22 +353,10 @@ class HtmlPublisher(MarkdownPublisher):
         toc_doc = obj
 
         for item in iter_items(toc_doc):
-            # Check if item has the attribute heading.
-            if item.heading:
-                lines = item.text.splitlines()
-                heading = lines[0] if lines else ""
-            elif item.header:
-                heading = "{h}".format(h=item.header)
-            else:
-                heading = item.uid
             if settings.PUBLISH_HEADING_LEVELS:
                 level = format_level(item.level)
                 lbl = "{lev} {h}".format(lev=level, h=heading)
             else:
                 lbl = heading
-            if linkify:
-                uid = item.uid
-            else:
-                uid = ""
             toc.append({"depth": item.depth, "text": lbl, "uid": uid})
         return toc
