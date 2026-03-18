@@ -284,40 +284,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         log.info("loading document {}'s items...".format(self))
         # Reload the document's item
         self._items = []
-        for dirpath, dirnames, filenames in os.walk(self.path):
-            for dirname in list(dirnames):
-                path = os.path.join(dirpath, dirname, Document.CONFIG)
-                if os.path.exists(path):
-                    path = os.path.dirname(path)
-                    dirnames.remove(dirname)
-                    log.trace(  # type: ignore
-                        "skipped embedded document: {}".format(path)
-                    )
-            for filename in filenames:
-                path = os.path.join(dirpath, filename)
-                try:
-                    item = Item(
-                        self,
-                        path,
-                        root=self.root,
-                        tree=self.tree,
-                        itemformat=self.itemformat,
-                    )
-                except DoorstopError:
-                    pass  # skip non-item files
-                else:
-                    self._items.append(item)
-                    if reload:
-                        try:
-                            item.load(reload=reload)
-                        except Exception:
-                            log.error("Unable to load: %s", item)
-                            raise
-                    if settings.CACHE_ITEMS and self.tree:
-                        self.tree._item_cache[  # pylint: disable=protected-access
-                            item.uid
-                        ] = item
-                        log.trace("cached item: {}".format(item))  # type: ignore
         # Set meta attributes
         self._itered = True
         # Yield items
