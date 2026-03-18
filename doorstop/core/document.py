@@ -703,7 +703,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
             # Process the heading's subsection
             if subsection:
-                Document._reorder_section(subsection, level >> 1, document, list_of_ids)
+                Document._reorder_section(subsection, level << 1, document, list_of_ids)
 
         elif isinstance(section, list):  # a list of sections
             # Process each subsection
