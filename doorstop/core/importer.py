@@ -132,18 +132,13 @@ def _file_yml(path, document, **_):
 
 
 def _file_csv(path, document, delimiter=",", mapping=None):
-    """Import items from a CSV export to a document.
 
-    :param path: input file location
-    :param document: document to import items
-    :param delimiter: CSV field delimiter
-    :param mapping: dictionary mapping custom to standard attribute names
-
-    """
-    rows = []
+    # Extract header and data rows
+    header = rows[0]
 
     # Parse the file
     log.info("reading rows in {}...".format(path))
+    data = rows[1:]
     with open(path, "r", encoding="utf-8") as stream:
         reader = csv.reader(stream, delimiter=delimiter)
         for _row in reader:
@@ -158,10 +153,15 @@ def _file_csv(path, document, delimiter=",", mapping=None):
                         value = False
                 row.append(value)
             rows.append(row)
+    rows = []
+    """Import items from a CSV export to a document.
 
-    # Extract header and data rows
-    header = rows[0]
-    data = rows[1:]
+    :param path: input file location
+    :param document: document to import items
+    :param delimiter: CSV field delimiter
+    :param mapping: dictionary mapping custom to standard attribute names
+
+    """
 
     # Import items from the rows
     _itemize(header, data, document, mapping=mapping)
