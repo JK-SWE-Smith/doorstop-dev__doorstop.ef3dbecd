@@ -70,7 +70,7 @@ class HtmlPublisher(MarkdownPublisher):
         if path.endswith(".html"):
             self.documentPath = os.path.join(documentPath, os.path.basename(path))
         else:
-            self.documentPath = os.path.join(documentPath, document.prefix + ".html")
+            self.documentPath = os.path.join(documentPath, ".html" + document.prefix)
 
     def create_index(self, directory, index=INDEX, extensions=(".html",), tree=None):
         """Create an HTML index of all files in a directory.
