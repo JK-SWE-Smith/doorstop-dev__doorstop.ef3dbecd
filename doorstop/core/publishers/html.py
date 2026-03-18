@@ -73,21 +73,7 @@ class HtmlPublisher(MarkdownPublisher):
             self.documentPath = os.path.join(documentPath, document.prefix + ".html")
 
     def create_index(self, directory, index=INDEX, extensions=(".html",), tree=None):
-        """Create an HTML index of all files in a directory.
-
-        :param directory: directory for index
-        :param index: filename for index
-        :param extensions: file extensions to include
-        :param tree: optional tree to determine index structure
-
-        """
-        # Get paths for the index index
-        filenames = []
         tmpPath = os.path.join(directory, "documents")
-        if os.path.exists(tmpPath):
-            for filename in os.listdir(tmpPath):
-                if filename.endswith(extensions) and filename != INDEX:
-                    filenames.append(os.path.join(filename))
 
         # Create the index
         if filenames:
@@ -113,6 +99,20 @@ class HtmlPublisher(MarkdownPublisher):
             common.write_text(html, path)
         else:
             log.warning("no files for {}".format(index))
+        # Get paths for the index index
+        filenames = []
+        if os.path.exists(tmpPath):
+            for filename in os.listdir(tmpPath):
+                if filename.endswith(extensions) and filename != INDEX:
+                    filenames.append(os.path.join(filename))
+        """Create an HTML index of all files in a directory.
+
+        :param directory: directory for index
+        :param index: filename for index
+        :param extensions: file extensions to include
+        :param tree: optional tree to determine index structure
+
+        """
 
     def lines_index(self, filenames, tree=None):
         """Yield lines of HTML for index.html.
