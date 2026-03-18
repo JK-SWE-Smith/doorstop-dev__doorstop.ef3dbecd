@@ -58,7 +58,6 @@ class TextPublisher(BasePublisher):
                 text_lines = item.text.splitlines()
                 if item.header:
                     text_lines.insert(0, item.header)
-                text = os.linesep.join(text_lines)
                 # Level and Text
                 if settings.PUBLISH_HEADING_LEVELS:
                     yield "{lev:<{s}}{t}".format(lev=level, s=self.indent, t=text)
@@ -86,13 +85,11 @@ class TextPublisher(BasePublisher):
                 # Reference
                 if item.ref:
                     yield ""  # break before reference
-                    ref = self.format_ref(item)
                     yield from self._chunks(ref)
 
                 # References
                 if item.references:
                     yield ""  # break before references
-                    ref = self.format_references(item)
                     yield from self._chunks(ref)
 
                 # Links
@@ -120,7 +117,7 @@ class TextPublisher(BasePublisher):
                         attr_line = "{}: {}".format(attr, item.attribute(attr))
                         yield from self._chunks(attr_line)
 
-            yield ""  # break between items
+            yield ""
 
     def format_ref(self, item):
         """Format an external reference in text."""
@@ -137,17 +134,6 @@ class TextPublisher(BasePublisher):
     def format_references(self, item):
         """Format an external reference in text."""
         if settings.CHECK_REF:
-            ref = item.find_references()
-            text_refs = []
-            for ref_item in ref:
-                path, line = ref_item
-                path = path.replace("\\", "/")  # always use unix-style paths
-                if line:
-                    text_refs.append("{p} (line {line})".format(p=path, line=line))
-                else:
-                    text_refs.append("{p}".format(p=path))
-            return "Reference: {}".format(", ".join(ref for ref in text_refs))
-        else:
             references = item.references
             text_refs = []
             for ref_item in references:
@@ -155,6 +141,17 @@ class TextPublisher(BasePublisher):
                 path = path.replace("\\", "/")  # always use unix-style paths
                 text_refs.append("'{p}'".format(p=path))
             return "Reference: {}".format(", ".join(text_ref for text_ref in text_refs))
+        else:
+            ref = item.find_references()
+            text_refs = []
+            for ref_item in ref:
+                path, line = ref_item
+                path = path.replace("\\", "/")  # always use unix-style paths
+                if line:
+                    text_refs.append("{p}".format(p=path))
+                else:
+                    text_refs.append("{p} (line {line})".format(p=path, line=line))
+            return "Reference: {}".format(", ".join(ref for ref in text_refs))
 
     def _chunks(self, text):
         """Yield wrapped lines of text."""
