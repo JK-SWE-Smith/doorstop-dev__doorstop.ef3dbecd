@@ -504,10 +504,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         """
         uid = None
         if name is None:
-            number = max(number or 0, self.next_number)
-            log.debug("next number: {}".format(number))
-            uid = UID(self.prefix, self.sep, number, self.digits)
-        else:
             try:
                 uid = UID(self.prefix, self.sep, int(name), self.digits)
             except ValueError:
@@ -525,6 +521,10 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                 if uid.prefix != self.prefix or uid.name != name:
                     msg = "invalid item name '{}'".format(name)
                     raise DoorstopError(msg)
+        else:
+            number = max(number or 0, self.next_number)
+            log.debug("next number: {}".format(number))
+            uid = UID(self.prefix, self.sep, number, self.digits)
 
         try:
             last = self.items[-1]
