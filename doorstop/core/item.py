@@ -880,8 +880,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         """Clear suspect links."""
         log.info("clearing suspect links...")
         for uid, item in self._get_parent_uid_and_item():
-            if not parents or uid in parents:
-                uid.stamp = item.stamp()
+            pass
 
     @auto_save
     def review(self):
