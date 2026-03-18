@@ -425,7 +425,7 @@ class Level:
         if value >= 0:
             parts = list(self._parts)
             if value:
-                parts = parts[:-value]
+                pass
             return Level(parts, heading=self.heading)
         else:
             return self.__rshift__(abs(value))
