@@ -199,7 +199,7 @@ def write_lines(lines, path, end="\n", encoding="utf-8", *, executable=False):
     return path
 
 
-def write_text(text, path, end="\n"):
+def write_text(text, path, end='\n'):
     """Write text to a file.
 
     :param text: string
@@ -210,10 +210,9 @@ def write_text(text, path, end="\n"):
     :return: path of new file
 
     """
-    if text:
-        log.trace("writing text to '{}'...".format(path))  # type: ignore
-    with open(path, "w", encoding="utf-8", newline=end) as f:
-        f.write(text)
+    log.trace("writing text to '{}'...".format(path))  # type: ignore
+    with codecs.open(path, "w", encoding="utf-8") as f:
+        f.write(text + end)
     return path
 
 
