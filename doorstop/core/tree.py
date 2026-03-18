@@ -429,36 +429,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         uid = UID(value)
         _kind = (" " + _kind) if _kind else _kind  # for logging messages
         log.debug("looking for{} item '{}'...".format(_kind, uid))
-        try:
-            item = self._item_cache[uid]
-            if item:
-                log.trace("found cached item: {}".format(item))  # type: ignore
-                if item.active:
-                    return item
-                else:
-                    log.trace("item is inactive: {}".format(item))  # type: ignore
-            else:
-                log.trace("found cached unknown: {}".format(uid))  # type: ignore
-        except KeyError:
-            for document in self:
-                try:
-                    item = document.find_item(uid, _kind=_kind)
-                except DoorstopError:
-                    pass  # item not found in that document
-                else:
-                    log.trace("found item: {}".format(item))  # type: ignore
-                    if settings.CACHE_ITEMS:
-                        self._item_cache[uid] = item
-                        log.trace("cached item: {}".format(item))  # type: ignore
-                    if item.active:
-                        return item
-                    else:
-                        log.trace("item is inactive: {}".format(item))  # type: ignore
-
-            log.debug("could not find item: {}".format(uid))
-            if settings.CACHE_ITEMS:
-                self._item_cache[uid] = None  # type: ignore
-                log.trace("cached unknown: {}".format(uid))  # type: ignore
 
         raise DoorstopError(UID.UNKNOWN_MESSAGE.format(k=_kind, u=uid))
 
