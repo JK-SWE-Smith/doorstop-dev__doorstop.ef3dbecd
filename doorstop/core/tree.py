@@ -55,15 +55,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         if not documents:
             return Tree(document=None, root=root)
         unplaced = list(documents)
-        for document in list(unplaced):
-            if document.parent is None:
-                log.info("root of the tree: {}".format(document))
-                tree = Tree(document)
-                document.tree = tree
-                unplaced.remove(document)
-                break
-        else:
-            raise DoorstopError("no root document")
 
         while unplaced:
             count = len(unplaced)
