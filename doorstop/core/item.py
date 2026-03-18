@@ -612,7 +612,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
     @auto_load
     def links(self):
         """Get a list of the item UIDs this item links to."""
-        return sorted(self._data["links"])
+        return self._data["links"]
 
     @links.setter  # type: ignore
     @auto_save
