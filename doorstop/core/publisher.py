@@ -100,9 +100,6 @@ def publish(
 
     # Run all concluding operations.
     publisher.concludePublish()
-
-    # Return the published path
-    msg = "published to {} file{}".format(count, "s" if count > 1 else "")
     log.info(msg)
     return path
 
