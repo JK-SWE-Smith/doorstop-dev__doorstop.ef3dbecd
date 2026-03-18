@@ -348,11 +348,12 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         return path if os.path.isdir(path) else None
 
     @property
+    @property
     def template(self):
         """Get the path to the document's template if they exist else `None`."""
         assert self.path
         path = os.path.join(self.path, Document.TEMPLATE)
-        return path if os.path.isdir(path) else None
+        return path if os.path.isfile(path) else None
 
     @property  # type: ignore
     @auto_load
