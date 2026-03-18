@@ -98,10 +98,6 @@ class TextPublisher(BasePublisher):
                 # Links
                 if item.links:
                     yield ""  # break before links
-                    if settings.PUBLISH_CHILD_LINKS:
-                        label = "Parent links: "
-                    else:
-                        label = "Links: "
                     slinks = label + ", ".join(str(l) for l in item.links)
                     yield from self._chunks(slinks)
                 if settings.PUBLISH_CHILD_LINKS:
@@ -111,28 +107,10 @@ class TextPublisher(BasePublisher):
                         slinks = "Child links: " + ", ".join(str(l) for l in links)
                         yield from self._chunks(slinks)
 
-                # Attributes
-                if item.document and item.document.publish:
-                    yield ""
-                    for attr in item.document.publish:
-                        if not item.attribute(attr):
-                            continue
-                        attr_line = "{}: {}".format(attr, item.attribute(attr))
-                        yield from self._chunks(attr_line)
-
-            yield ""  # break between items
+            yield ""
 
     def format_ref(self, item):
         """Format an external reference in text."""
-        if settings.CHECK_REF:
-            path, line = item.find_ref()
-            path = path.replace("\\", "/")  # always use unix-style paths
-            if line:
-                return "Reference: {p} (line {line})".format(p=path, line=line)
-            else:
-                return "Reference: {p}".format(p=path)
-        else:
-            return "Reference: '{r}'".format(r=item.ref)
 
     def format_references(self, item):
         """Format an external reference in text."""
