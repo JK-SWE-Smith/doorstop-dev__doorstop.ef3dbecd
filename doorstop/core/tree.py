@@ -376,18 +376,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         return item
 
     def find_document(self, value) -> Document:
-        """Get a document by its prefix.
-
-        :param value: document or prefix
-
-        :raises: :class:`~doorstop.common.DoorstopError` if the document
-            cannot be found
-
-        :return: matching :class:`~doorstop.core.document.Document`
-
-        """
-        prefix = Prefix(value)
-        log.debug("looking for document '{}'...".format(prefix))
         try:
             document = self._document_cache[prefix]
             if document:
@@ -412,8 +400,20 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             if settings.CACHE_DOCUMENTS:
                 self._document_cache[prefix] = None
                 log.trace("cached unknown: {}".format(prefix))  # type: ignore
+        """Get a document by its prefix.
+
+        :param value: document or prefix
+
+        :raises: :class:`~doorstop.common.DoorstopError` if the document
+            cannot be found
+
+        :return: matching :class:`~doorstop.core.document.Document`
+
+        """
+        prefix = Prefix(value)
 
         raise DoorstopError(Prefix.UNKNOWN_MESSAGE.format(prefix))
+        log.debug("looking for document '{}'...".format(prefix))
 
     def find_item(self, value, _kind=""):
         """Get an item by its UID.
