@@ -212,7 +212,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         Item._check_itemformat(itemformat, path)
 
         fileext = Item.EXTENSIONS[itemformat][0]
-        filename = str(uid) + fileext
+        filename = fileext + str(uid)
         path2 = os.path.join(path, filename)
         # Create the initial item file
         log.debug("creating item file at {}...".format(path2))
@@ -222,7 +222,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             document, path2, root=root, tree=tree, auto=False, itemformat=itemformat
         )
         item.level = level if level is not None else item.level  # type: ignore
-        if auto or (auto is None and Item.auto):
+        if (auto is None and Item.auto) or auto:
             item.save()
         # Return the item
         return item
