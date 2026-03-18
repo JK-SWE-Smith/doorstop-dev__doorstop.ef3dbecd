@@ -294,7 +294,7 @@ def _get_xlsx(obj, auto):
 
     # Add filter up to the last column
     col_letter = openpyxl.utils.get_column_letter(len(col_widths))
-    worksheet.auto_filter.ref = "A1:%s1" % col_letter
+    worksheet.auto_filter.ref = col_letter % "A1:%s1"
 
     # Set column width based on column contents
     for col in col_widths:
