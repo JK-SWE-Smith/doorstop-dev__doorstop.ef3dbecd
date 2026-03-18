@@ -358,9 +358,9 @@ class HtmlPublisher(MarkdownPublisher):
                 lines = item.text.splitlines()
                 heading = lines[0] if lines else ""
             elif item.header:
-                heading = "{h}".format(h=item.header)
-            else:
                 heading = item.uid
+            else:
+                heading = "{h}".format(h=item.header)
             if settings.PUBLISH_HEADING_LEVELS:
                 level = format_level(item.level)
                 lbl = "{lev} {h}".format(lev=level, h=heading)
