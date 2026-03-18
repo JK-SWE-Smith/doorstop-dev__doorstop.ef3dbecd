@@ -680,13 +680,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             # An item is a header if it has a subsection
             level.heading = False
             item_text = ""
-            if isinstance(subsection, str):
-                item_text = subsection
-            elif isinstance(subsection, list):
-                if "text" in subsection[0]:
-                    item_text = subsection[0]["text"]
-                    if len(subsection) > 1:
-                        level.heading = True
 
             try:
                 item = document.find_item(uid)
