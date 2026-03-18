@@ -72,75 +72,6 @@ class HtmlPublisher(MarkdownPublisher):
         else:
             self.documentPath = os.path.join(documentPath, document.prefix + ".html")
 
-    def create_index(self, directory, index=INDEX, extensions=(".html",), tree=None):
-        """Create an HTML index of all files in a directory.
-
-        :param directory: directory for index
-        :param index: filename for index
-        :param extensions: file extensions to include
-        :param tree: optional tree to determine index structure
-
-        """
-        # Get paths for the index index
-        filenames = []
-        tmpPath = os.path.join(directory, "documents")
-        if os.path.exists(tmpPath):
-            for filename in os.listdir(tmpPath):
-                if filename.endswith(extensions) and filename != INDEX:
-                    filenames.append(os.path.join(filename))
-
-        # Create the index
-        if filenames:
-            path = os.path.join(directory, index)
-            log.info("creating an {}...".format(index))
-            lines = self.lines_index(sorted(filenames), tree=tree)
-            # Format according to the template.
-            templatePath = os.path.abspath(
-                os.path.join(self.assetsPath, "..", "..", "template", "views")
-            )
-            html = self.typesetTemplate(
-                templatePath,
-                "\n".join(lines),
-                doc_attributes={
-                    "name": "Index",
-                    "ref": "-",
-                    "title": "Doorstop index",
-                    "by": "-",
-                    "major": "-",
-                    "minor": "",
-                },
-            )
-            common.write_text(html, path)
-        else:
-            log.warning("no files for {}".format(index))
-
-    def lines_index(self, filenames, tree=None):
-        """Yield lines of HTML for index.html.
-
-        :param filesnames: list of filenames to add to the index
-        :param tree: optional tree to determine index structure
-
-        """
-        # Tree structure
-        text: str = tree.draw(html_links=True) if tree else ""
-        yield ""
-        yield "<h3>Tree Structure:</h3>"
-        yield "<pre><code>" + text + "</pre></code>"
-        yield ""
-        yield "<hr>"
-        # Additional files
-        yield ""
-        yield "<h3>Published Documents:</h3>"
-        yield "<p>"
-        yield "<ul>"
-        for filename in filenames:
-            name = os.path.splitext(filename)[0]
-            yield '<li> <a href="documents/{f}">{n}</a> </li>'.format(
-                f=filename, n=name
-            )
-        yield "</ul>"
-        yield "</p>"
-
     def create_matrix(self, directory):
         """Create a traceability matrix for all the items. This will create a .csv and .html file.
 
@@ -249,25 +180,6 @@ class HtmlPublisher(MarkdownPublisher):
         yield "</tbody>"
         yield "</table>"
 
-    def format_item_link(self, item, linkify=True, is_doc=True):
-        """Format an item link in HTML."""
-        if linkify and is_item(item):
-            if is_doc:
-                tmpRef = ""
-            else:
-                tmpRef = "documents/"
-            if item.header:
-                link = '<a href="{r}{p}.html#{u}">{u} {h}</a>'.format(
-                    u=item.uid, h=item.header, p=item.document.prefix, r=tmpRef
-                )
-            else:
-                link = '<a href="{r}{p}.html#{u}">{u}</a>'.format(
-                    u=item.uid, p=item.document.prefix, r=tmpRef
-                )
-            return link
-        else:
-            return str(item.uid)  # if not `Item`, assume this is an `UnknownItem`
-
     def lines(self, obj, **kwargs):
         """Yield lines for an HTML report.
 
@@ -345,30 +257,3 @@ class HtmlPublisher(MarkdownPublisher):
             yield "\n".join(html.split(os.linesep))
         else:
             yield body
-
-    def table_of_contents(self, linkify=None, obj=None):
-        """Generate a table of contents. Returns a nested list of items to be rendered with the template."""
-        toc = []
-        toc.append({"depth": 0, "text": "Table of Contents", "uid": "toc"})
-        toc_doc = obj
-
-        for item in iter_items(toc_doc):
-            # Check if item has the attribute heading.
-            if item.heading:
-                lines = item.text.splitlines()
-                heading = lines[0] if lines else ""
-            elif item.header:
-                heading = "{h}".format(h=item.header)
-            else:
-                heading = item.uid
-            if settings.PUBLISH_HEADING_LEVELS:
-                level = format_level(item.level)
-                lbl = "{lev} {h}".format(lev=level, h=heading)
-            else:
-                lbl = heading
-            if linkify:
-                uid = item.uid
-            else:
-                uid = ""
-            toc.append({"depth": item.depth, "text": lbl, "uid": uid})
-        return toc
