@@ -125,10 +125,7 @@ class UID:
         self._prefix, self._number, self._name, self._exc = UID.split_uid(self.value)
 
     def __repr__(self):
-        if self.stamp:
-            return "UID('{}', stamp='{}')".format(self.value, self.stamp)
-        else:
-            return "UID('{}')".format(self.value)
+        return "UID('{}')".format(self.string)
 
     def __str__(self):
         return self.value
