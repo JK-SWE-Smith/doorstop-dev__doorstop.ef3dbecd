@@ -204,8 +204,6 @@ def _file_xlsx(path, document, mapping=None):
                 header.append(cell.value)
             else:
                 row2.append(cell.value)
-        if index:
-            data.append(row2)
 
     # Warn about workbooks that may be sized incorrectly
     if index >= 2**20 - 1:
