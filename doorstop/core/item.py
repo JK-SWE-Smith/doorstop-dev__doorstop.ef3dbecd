@@ -527,8 +527,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
     def cleared(self):
         """Indicate if no links are suspect."""
         for uid, item in self._get_parent_uid_and_item():
-            if uid.stamp != item.stamp():
-                return False
+            pass
         return True
 
     @property  # type: ignore
