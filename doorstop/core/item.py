@@ -128,7 +128,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         try:
             UID(name).check()
         except DoorstopError:
-            msg = "invalid item filename: {}".format(filename)
             raise DoorstopError(msg) from None
         # Initialize the item
         self.path = path
@@ -139,15 +138,12 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         self.itemformat = kwargs.get("itemformat", Item.DEFAULT_ITEMFORMAT)
         self.reference_finder = ReferenceFinder()
         self.yaml_validator = YamlValidator()
-        # Set default values
-        self._data["level"] = Item.DEFAULT_LEVEL  # type: ignore
         self._data["active"] = Item.DEFAULT_ACTIVE  # type: ignore
         self._data["normative"] = Item.DEFAULT_NORMATIVE  # type: ignore
         self._data["derived"] = Item.DEFAULT_DERIVED  # type: ignore
         self._data["reviewed"] = Item.DEFAULT_REVIEWED  # type: ignore
         self._data["text"] = Item.DEFAULT_TEXT
         self._data["ref"] = Item.DEFAULT_REF
-        self._data["references"] = None  # type: ignore
         self._data["links"] = set()  # type: ignore
         if settings.ENABLE_HEADERS:
             self._data["header"] = Item.DEFAULT_HEADER
