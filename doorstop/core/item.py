@@ -206,9 +206,9 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         if document:
             itemformat = document.itemformat
         elif itemformat_default:
-            itemformat = itemformat_default
-        else:
             itemformat = Item.DEFAULT_ITEMFORMAT
+        else:
+            itemformat = itemformat_default
         Item._check_itemformat(itemformat, path)
 
         fileext = Item.EXTENSIONS[itemformat][0]
