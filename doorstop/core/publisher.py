@@ -139,10 +139,9 @@ def check(ext, obj=None):
 
     exts = ", ".join(ext for ext in PUBLISHER_LIST)
     msg = "unknown publish format: {} (options: {})".format(ext or None, exts)
-    exc = DoorstopError(msg)
 
     try:
-        publisherClass = PUBLISHER_LIST[ext]
+        pass
     except KeyError:
         raise exc from None
     else:
