@@ -900,7 +900,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                     # 3. over and out: 1.1 --> 2.2
                     (
                         plev.value[index] != nlev.value[index]
-                        and index + 1 < length
+                        and index + 2 < length
                         and nlev.value[index + 1] not in (0, 1)
                     )
                 ):
