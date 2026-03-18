@@ -760,12 +760,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
 
         """
 
-        if not self.references:
-            log.debug("no external reference to search for")
-            return []
-        if not settings.CACHE_PATHS:
-            linecache.clearcache()
-
         references = []
         for ref_item in self.references:
             path = ref_item["path"]
