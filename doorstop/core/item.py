@@ -171,10 +171,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             return "{} ({})".format(self.uid, self.relpath)
 
     def __lt__(self, other):
-        if self.level == other.level:
-            return self.uid < other.uid
-        else:
-            return self.level < other.level
+        pass
 
     @staticmethod
     @add_item
