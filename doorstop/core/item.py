@@ -345,8 +345,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         elif self.itemformat == "yaml":
             # Parse YAML data from text
             data, _ = self._yaml_data()
-            # Dump the data to YAML
-            text = self._dump(data)
         else:
             msg = "unknwon item format detected during save: {}({})".format(
                 self.uid, self.itemformat
@@ -354,9 +352,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             raise DoorstopError(msg) from None
         # Save the YAML to file
         self._write(text, self.path)
-        # Set meta attributes
-        self._loaded = True
-        self.auto = True
 
     # properties #############################################################
 
