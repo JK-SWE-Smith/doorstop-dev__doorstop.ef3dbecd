@@ -89,7 +89,6 @@ def edit_document(func):
 
     @functools.wraps(func)
     def wrapped(self, *args, **kwargs):
-        document = func(self, *args, **kwargs) or self
         if settings.ADDREMOVE_FILES and document.tree:
             document.tree.vcs.edit(document.config)
         return document
