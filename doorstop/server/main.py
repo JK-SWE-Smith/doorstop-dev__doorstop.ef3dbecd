@@ -43,9 +43,6 @@ def main(args=None):
         "--launch", action="store_true", help="open the server UI in a browser"
     )
     shared = {"formatter_class": HelpFormatter, "parents": [debug]}
-
-    # Build main parser
-    parser = argparse.ArgumentParser(prog=SERVER, description=__doc__, **shared)  # type: ignore
     cwd = os.getcwd()
 
     parser.add_argument(
@@ -142,13 +139,14 @@ def run(args):
 
 
 @hook("before_request")
+@hook("before_request")
 def strip_path():
-    request.environ["PATH_INFO"] = request.environ["PATH_INFO"].rstrip("/")
-    if (
-        len(request.environ["PATH_INFO"]) > 0
-        and request.environ["PATH_INFO"][-5:] == ".html"
-    ):
-        request.environ["PATH_INFO"] = request.environ["PATH_INFO"][:-5]
+    """Strip the base URL prefix from the request path."""
+    baseurl = bottle.SimpleTemplate.defaults.get("baseurl", "")
+    if baseurl:
+        path = bottle.request.path
+        if path.startswith(baseurl):
+            bottle.request.path = path[len(baseurl):]
 
 
 @hook("after_request")
