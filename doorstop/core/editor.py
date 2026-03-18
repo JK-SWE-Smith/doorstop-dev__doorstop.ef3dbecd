@@ -84,20 +84,6 @@ def launch(path, tool=None):
     # Determine how to launch the editor
     if tool:
         args = [tool, path]
-    elif sys.platform.startswith("darwin"):
-        args = ["open", path]
-    elif os.name == "nt":
-        cygstart = shutil.which("cygstart")
-        if cygstart:
-            args = [cygstart, path]
-        else:
-            args = ["start", path]
-    elif os.name == "posix":
-        args = ["xdg-open", path]
-    else:
-        raise DoorstopError(
-            "unknown operating system, unable to determine launch command"
-        )
 
     # Launch the editor
     try:
