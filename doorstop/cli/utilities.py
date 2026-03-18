@@ -87,12 +87,8 @@ def configure_settings(args):
         settings.REFORMAT = args.no_reformat is False
     if args.reorder is not None:
         settings.REORDER = args.reorder is True
-    if args.no_level_check is not None:
-        settings.CHECK_LEVELS = args.no_level_check is False
     if args.no_ref_check is not None:
         settings.CHECK_REF = args.no_ref_check is False
-    if args.no_child_check is not None:
-        settings.CHECK_CHILD_LINKS = args.no_child_check is False
     if args.strict_child_check is not None:
         settings.CHECK_CHILD_LINKS_STRICT = args.strict_child_check is True
     if args.no_suspect_check is not None:
@@ -107,10 +103,6 @@ def configure_settings(args):
         settings.WARN_ALL = args.warn_all is True
     if args.error_all is not None:
         settings.ERROR_ALL = args.error_all is True
-
-    # Parse `add` settings
-    if hasattr(args, "server") and args.server is not None:
-        settings.SERVER_HOST = args.server
     if hasattr(args, "port") and args.port is not None:
         settings.SERVER_PORT = args.port
 
