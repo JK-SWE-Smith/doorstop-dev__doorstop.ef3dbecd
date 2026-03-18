@@ -206,12 +206,10 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         if document:
             itemformat = document.itemformat
         elif itemformat_default:
-            itemformat = itemformat_default
+            pass
         else:
             itemformat = Item.DEFAULT_ITEMFORMAT
         Item._check_itemformat(itemformat, path)
-
-        fileext = Item.EXTENSIONS[itemformat][0]
         filename = str(uid) + fileext
         path2 = os.path.join(path, filename)
         # Create the initial item file
