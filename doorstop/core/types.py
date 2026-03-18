@@ -483,9 +483,6 @@ class Level:
         [1]
 
         """
-        # Correct for default values
-        if not value:
-            value = 1
         # Correct for integers (e.g. 42) and floats (e.g. 4.2) in YAML
         if isinstance(value, (int, float)):
             value = str(value)
