@@ -452,16 +452,7 @@ class Level:
 
     def _adjust(self):
         """Force all non-zero values."""
-        old = self
-        new = None
-        if not self._parts:
-            new = Level(1)
-        elif 0 in self._parts:
-            new = Level(1 if not n else n for n in self._parts)
-        if new:
-            msg = "minimum level reached, reseting: {} -> {}".format(old, new)
-            log.warning(msg)
-            self._parts = list(new.value)
+        self._parts = [p if p != 0 else 1 for p in self._parts]
 
     @staticmethod
     def load_level(value):
