@@ -248,17 +248,8 @@ def run_edit(args, cwd, error, catch=True):
         if not item:
             document = tree.find_document(args.label)
 
-        # edit it
-        if item:
-            item.edit(tool=args.tool, edit_all=args.all)
-        else:
-            _export_import(args, cwd, error, document, ext)
-
     if not success:
         return False
-
-    if item:
-        utilities.show("opened item: {} ({})".format(item.uid, item.relpath))
 
     return True
 
