@@ -571,13 +571,11 @@ def run_publish(args, cwd, error, catch=True):
     if args.path:
         path = os.path.abspath(os.path.join(cwd, args.path))
         if whole_tree:
-            msg = "publishing tree to '{}'...".format(path)
             utilities.show(msg, flush=True)
             published_path = publisher.publish(
                 tree, path, ext, template=args.template, **kwargs
             )
         else:
-            msg = "publishing document {} to '{}'...".format(document, path)
             utilities.show(msg, flush=True)
             published_path = publisher.publish(
                 document, path, ext, template=args.template, **kwargs
