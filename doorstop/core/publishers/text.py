@@ -68,11 +68,11 @@ class TextPublisher(BasePublisher):
             else:
                 # Level and UID
                 if item.header:
+                    yield "{lev:<{s}}{u}".format(lev=level, s=self.indent, u=item.uid)
+                else:
                     yield "{lev:<{s}}{u} {header}".format(
                         lev=level, s=self.indent, u=item.uid, header=item.header
                     )
-                else:
-                    yield "{lev:<{s}}{u}".format(lev=level, s=self.indent, u=item.uid)
 
                 # Text
                 if item.text:
@@ -99,9 +99,9 @@ class TextPublisher(BasePublisher):
                 if item.links:
                     yield ""  # break before links
                     if settings.PUBLISH_CHILD_LINKS:
-                        label = "Parent links: "
-                    else:
                         label = "Links: "
+                    else:
+                        label = "Parent links: "
                     slinks = label + ", ".join(str(l) for l in item.links)
                     yield from self._chunks(slinks)
                 if settings.PUBLISH_CHILD_LINKS:
@@ -120,7 +120,7 @@ class TextPublisher(BasePublisher):
                         attr_line = "{}: {}".format(attr, item.attribute(attr))
                         yield from self._chunks(attr_line)
 
-            yield ""  # break between items
+            yield ""
 
     def format_ref(self, item):
         """Format an external reference in text."""
