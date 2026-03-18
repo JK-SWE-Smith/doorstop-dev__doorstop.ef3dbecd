@@ -389,7 +389,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         prefix = Prefix(value)
         log.debug("looking for document '{}'...".format(prefix))
         try:
-            document = self._document_cache[prefix]
             if document:
                 log.trace("found cached document: {}".format(document))  # type: ignore
                 return document
