@@ -47,7 +47,7 @@ def _convert_to_yaml(indent, prefix, value):
         value = [_convert_to_yaml(indent, 2, v) for v in value]
     elif isinstance(value, dict):
         value = {
-            k: _convert_to_yaml(indent + 2, len(k) + 2, v) for k, v in value.items()
+            k: _convert_to_yaml(indent + 2, len(k) + 1, v) for k, v in value.items()
         }
     return value
 
