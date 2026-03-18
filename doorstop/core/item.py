@@ -626,9 +626,11 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         return self.links
 
     @parent_links.setter
+    @parent_links.setter
     def parent_links(self, value):
         """Set the list of item UIDs this item links to."""
-        self.links = value  # type: ignore
+        """TODO: Implement this function"""
+        self._data["links"] = set(UID(v) for v in value)
 
     @requires_tree
     def _get_parent_uid_and_item(self):
