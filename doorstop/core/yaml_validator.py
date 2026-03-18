@@ -32,8 +32,6 @@ class YamlValidator:
                         raise AttributeError(
                             "'references' member must have a 'path' key"
                         )
-
-                    ref_type = ref_dict["type"]
                     if ref_type != "file":
                         raise AttributeError(
                             "'references' member's 'type' value must be a 'file'"
