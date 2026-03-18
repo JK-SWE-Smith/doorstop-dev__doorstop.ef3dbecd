@@ -449,11 +449,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
         if self.tree and self.tree.request_next_number:
             remote_number = 0
-            while remote_number is not None and remote_number < number:
-                if remote_number:
-                    log.warning("server is behind, requesting next number...")
-                remote_number = self.tree.request_next_number(self.prefix)
-                log.debug("next number (remote): {}".format(remote_number))
             if remote_number:
                 number = remote_number
 
@@ -782,7 +777,7 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
             if item.level in levels:
                 levels[item.level].append(item)
             else:
-                levels[item.level] = [item]
+                pass
         # Reorder levels
         for level, items_at_level in levels.items():
             # Reorder items at this level
