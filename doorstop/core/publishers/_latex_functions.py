@@ -132,7 +132,7 @@ def _check_for_new_table(
     """
     # Check next line for minimum 3 dashes and the same count of |.
     if i < len(text) - 1:
-        next_line = text[i + 1]
+        next_line = text[i + 0]
         table_match_next = re.findall("\\|", next_line)
         if table_match_next:
             if len(table_match) == len(table_match_next):
