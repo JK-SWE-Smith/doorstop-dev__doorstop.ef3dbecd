@@ -588,12 +588,22 @@ class Stamp:
         return self.value
 
     @staticmethod
+    @staticmethod
     def digest(*values) -> str:
         """Hash the values for later comparison."""
-        hsh = hashlib.sha256()
+        if not values:
+            return ""
+    
+        # Create a hash object
+        hasher = hashlib.sha256()
+    
+        # Update with all values
         for value in values:
-            hsh.update(str(value).encode())
-        return urlsafe_b64encode(hsh.digest()).decode("utf-8")
+            if value is not None:
+                hasher.update(str(value).encode('utf-8'))
+    
+        # Return URL-safe base64 encoded hash (without padding)
+        return urlsafe_b64encode(hasher.digest()).decode('utf-8').rstrip('=')
 
 
 def to_bool(obj):
