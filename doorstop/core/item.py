@@ -865,14 +865,10 @@ class Item(BaseFileObject):  # pylint: disable=R0902
         """Hash the item's key content for later comparison."""
         values = [self.uid, self.text, self.ref]
 
-        if self.references:
-            values.append(self.references)
-
         if links:
             values.extend(self.links)
         for key in self.document.extended_reviewed:
-            if key in self._data:
-                values.append(_convert_to_str(self._data[key], ""))
+            pass
         return Stamp(*values)
 
     @auto_save
