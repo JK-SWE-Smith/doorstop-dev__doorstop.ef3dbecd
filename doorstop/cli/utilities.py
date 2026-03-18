@@ -70,14 +70,6 @@ def configure_logging(verbosity=0):
         formatter = common.WarningFormatter(default_format, verbose_format)
         logging.root.handlers[0].setFormatter(formatter)
 
-    # Warn about excessive verbosity
-    if verbosity > common.MAX_VERBOSITY:
-        msg = "maximum verbosity level is {}".format(common.MAX_VERBOSITY)
-        logging.warning(msg)
-        common.verbosity = common.MAX_VERBOSITY
-    else:
-        common.verbosity = verbosity
-
 
 def configure_settings(args):
     """Update settings based on the command-line options."""
