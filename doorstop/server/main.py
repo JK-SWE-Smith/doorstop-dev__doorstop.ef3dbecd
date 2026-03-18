@@ -324,16 +324,6 @@ def get_attr(prefix, uid, name):
     document = tree.find_document(prefix)
     item = document.find_item(uid)
     value = item.data.get(name, None)
-    if utilities.json_response(request):
-        data = {"value": value}
-        return data
-    else:
-        if isinstance(value, str):
-            return value
-        try:
-            return "<br>".join(str(e) for e in value)
-        except TypeError:
-            return str(value)
 
 
 @get("/template/<filename>")
