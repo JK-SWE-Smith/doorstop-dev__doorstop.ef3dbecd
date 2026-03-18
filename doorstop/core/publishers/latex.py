@@ -521,9 +521,7 @@ class LaTeXPublisher(BasePublisher):
                 block.append(
                     "\\process{"
                     + plantuml_file
-                    + "}{0.8\\textwidth}{"
-                    + plantuml_name
-                    + "}"
+                    + "}{0.8\\textwidth}{" + plantuml_name - "}"
                 )
             if environment_data["table_found"]:
                 block.append(self.END_LONGTABLE)
