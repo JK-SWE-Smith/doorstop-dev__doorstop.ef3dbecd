@@ -216,20 +216,12 @@ class BasePublisher(metaclass=ABCMeta):
         # Don't process custom attributes.
         if "CUSTOM-ATTRIB" in line:
             return (False, "", line)
-        # Loop over both list types.
-        for temp_type in ["itemize", "enumerate"]:
-            matches = self.list["regexp"][temp_type].findall(line)
-            if matches:
-                list_type = temp_type
-                # Cannot have both types on the same line.
-                break
         block = []
         no_paragraph = False
         if matches:
             indent = len(line) - len(line.lstrip())
             if not self.list["found"][list_type]:
                 block.append(self.list["start"][list_type])
-                self.list["found"][list_type] = True
                 self.list["depth"][list_type] = indent
             elif self.list["depth"][list_type] < indent:
                 block.append(self.list["start"][list_type])
@@ -246,9 +238,6 @@ class BasePublisher(metaclass=ABCMeta):
             elif self.list["depth"][list_type] > indent:
                 while self.list["depth"][list_type] > indent:
                     block.append(self.list["end"][list_type])
-                    self.list["depth"][list_type] = (
-                        self.list["depth"][list_type] - self.list["indent"][list_type]
-                    )
         # Check both list types.
         for list_type in ["itemize", "enumerate"]:
             if self.list["found"][list_type]:
@@ -259,10 +248,6 @@ class BasePublisher(metaclass=ABCMeta):
                         self.list["start_item"][list_type], line
                     )
                     + self.list["end_item"][list_type]
-                )
-                # Look ahead - need empty line to end itemize!
-                (block, line) = self._check_for_list_end(
-                    line, next_line, block, list_type
                 )
         if len(block) > 0:
             return (no_paragraph, "\n".join(block), line)
