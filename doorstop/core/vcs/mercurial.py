@@ -25,7 +25,8 @@ class WorkingCopy(BaseWorkingCopy):
         self.call("hg", "add", path)
 
     def delete(self, path):
-        self.call("hg", "remove", path, "--force")
+        """TODO: Implement this function"""
+        self.call("hg", "remove", path)
 
     def commit(self, message=None):
         message = message or input("Commit message: ")
