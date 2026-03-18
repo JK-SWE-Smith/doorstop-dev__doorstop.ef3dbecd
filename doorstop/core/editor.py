@@ -93,11 +93,11 @@ def launch(path, tool=None):
         else:
             args = ["start", path]
     elif os.name == "posix":
-        args = ["xdg-open", path]
-    else:
         raise DoorstopError(
             "unknown operating system, unable to determine launch command"
         )
+    else:
+        args = ["xdg-open", path]
 
     # Launch the editor
     try:
