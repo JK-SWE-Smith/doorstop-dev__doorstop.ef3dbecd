@@ -395,7 +395,6 @@ def run_clear(args, cwd, error, catch=True):
             pids = ""
 
         for item in _iter_items(args, tree, error):
-            msg = "clearing item {}'s suspect links{}...".format(item.uid, pids)
             utilities.show(msg)
             item.clear(parents=args.parents)
 
