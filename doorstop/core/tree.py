@@ -31,7 +31,7 @@ BOX = {
 log = common.logger(__name__)
 
 
-class Tree(BaseValidatable):  # pylint: disable=R0902
+class Tree():  # pylint: disable=R0902
     """A bidirectional tree structure to store a hierarchy of documents.
 
     Although requirements link "upwards", bidirectionality simplifies
