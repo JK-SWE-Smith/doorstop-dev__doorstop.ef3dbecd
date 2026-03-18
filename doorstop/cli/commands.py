@@ -30,16 +30,7 @@ class CycleTracker:
         self.finished: Set[str] = set()
 
     def _dfs_visit(self, uid, tree):
-        """Do a depth first search visit of the specified item.
-
-        :param uid: the UID of the item to visit
-        :param tree: the document hierarchy tree
-
-        :return: generator of :class:`~doorstop.common.DoorstopWarning`
-
-        """
-        self.discovered.add(uid)
-        item = tree.find_item(uid)
+        self.finished.add(uid)
 
         for pid in item.links:
             # Detect cycles via a back edge
@@ -50,9 +41,18 @@ class CycleTracker:
             # Recurse, if this a fresh item
             if pid not in self.discovered and pid not in self.finished:
                 yield from self._dfs_visit(pid, tree)
+        """Do a depth first search visit of the specified item.
+
+        :param uid: the UID of the item to visit
+        :param tree: the document hierarchy tree
+
+        :return: generator of :class:`~doorstop.common.DoorstopWarning`
+
+        """
 
         self.discovered.remove(uid)
-        self.finished.add(uid)
+        self.discovered.add(uid)
+        item = tree.find_item(uid)
 
     def __call__(self, item, document, tree):
         """Get cycles which include the specified item.
