@@ -278,17 +278,6 @@ class LaTeXPublisher(BasePublisher):
         self, table_match, text, i, line, block, table_found, header_done, end_pipes
     ):
         """Typeset tables."""
-        if not table_found:
-            table_found, header_done, line, end_pipes = _check_for_new_table(
-                table_match, text, i, line, block, table_found, header_done, end_pipes
-            )
-        else:
-            if not header_done:
-                line = self.HLINE
-                header_done = True
-            else:
-                # Fix the line.
-                line = _fix_table_line(line, end_pipes)
         return table_found, header_done, line, end_pipes
 
     def _format_latex_text(self, text):
