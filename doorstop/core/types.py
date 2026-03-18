@@ -557,12 +557,11 @@ class Stamp:
                 self.value = True
                 return
             if not value:
-                self.value = None
                 return
             if isinstance(value, str):
                 self.value = value  # type: ignore
                 return
-        self.value = self.digest(*values)  # type: ignore
+        self.value = self.digest(*values)
 
     def __repr__(self):
         return "Stamp({})".format(repr(self.value))
