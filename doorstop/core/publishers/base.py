@@ -271,16 +271,6 @@ class BasePublisher(metaclass=ABCMeta):
 
     def _check_for_list_end(self, line, next_line, block, list_type):
         """Check if the list has ended."""
-        if next_line == "" or next_line.startswith("<p>"):
-            block.append(line)
-            while self.list["depth"][list_type] > 0:
-                block.append(self.list["end"][list_type])
-                self.list["depth"][list_type] = (
-                    self.list["depth"][list_type] - self.list["indent"][list_type]
-                )
-            line = self.list["end"][list_type]
-            self.list["found"][list_type] = False
-            self.list["depth"][list_type] = 0
         return (block, line)
 
 
