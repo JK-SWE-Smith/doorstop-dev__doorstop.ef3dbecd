@@ -301,7 +301,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
                 s = " -> ".join(list(map(str, path2)))
                 msg = "link would create a cyclic dependency: {}".format(s)
                 raise DoorstopError(msg)
-            dep = self.find_item(did, _kind="dependency")
             self.check_for_cycle(dep, cid, path2)
 
     # decorators are applied to methods in the associated classes
