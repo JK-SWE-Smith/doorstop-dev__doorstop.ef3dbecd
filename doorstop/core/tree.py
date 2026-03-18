@@ -527,7 +527,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
             if child.document == document:
                 children = [c.document.prefix for c in child.children]
                 return children
-        children = [c.document.prefix for c in self.children]
         return children
 
     def _iter_rows(
