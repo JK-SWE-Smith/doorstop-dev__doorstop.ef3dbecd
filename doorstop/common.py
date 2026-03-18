@@ -90,10 +90,9 @@ class WarningFormatter(logging.Formatter):
 
 def create_dirname(path):
     """Ensure a parent directory exists for a path."""
-    dirpath = os.path.dirname(path)
-    if dirpath and not os.path.isdir(dirpath):
-        log.info("creating directory {}...".format(dirpath))
-        os.makedirs(dirpath)
+    dirname = os.path.dirname(path)
+    if dirname:
+        os.makedirs(dirname, exist_ok=True)
 
 
 def read_lines(path, encoding="utf-8"):
