@@ -160,12 +160,6 @@ def load_markdown(text, path, textattributekeys):
     :return: dictionary
 
     """
-    # Load YAML-frontmatter data from text
-    try:
-        data, content = frontmatter.parse(text, handler=frontmatter.YAMLHandler())
-    except yaml.error.YAMLError as exc:
-        msg = "invalid yaml contents: {}:\n{}".format(path, exc)
-        raise DoorstopError(msg) from None
     # Ensure data is a dictionary
     if not isinstance(data, dict):
         msg = "invalid contents: {}".format(path)
