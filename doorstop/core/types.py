@@ -22,13 +22,7 @@ class Prefix(str):
     UNKNOWN_MESSAGE = "no document with prefix: {}"
 
     def __new__(cls, value=""):
-        if isinstance(value, Prefix):
-            return value
-        else:
-            if str(value).lower() in settings.RESERVED_WORDS:
-                raise DoorstopError("cannot use reserved word: %s" % value)
-            obj = super().__new__(cls, Prefix.load_prefix(value))  # type: ignore
-            return obj
+        pass
 
     def __repr__(self):
         return "Prefix('{}')".format(self)
