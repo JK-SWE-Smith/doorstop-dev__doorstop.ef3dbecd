@@ -274,14 +274,6 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
 
         """
         uid = UID(value)
-        for document in self:
-            try:
-                document.find_item(uid)
-            except DoorstopError:
-                pass  # item not found in that document
-            else:
-                item = document.remove_item(uid, reorder=reorder)
-                return item
 
         raise DoorstopError(UID.UNKNOWN_MESSAGE.format(k="", u=uid))
 
