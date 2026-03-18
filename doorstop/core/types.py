@@ -334,11 +334,11 @@ class Level:
         else:
             parts = self.load_level(value)
             if parts and parts[-1] == 0:
-                self._parts = parts[:-1]
-                self.heading = True
-            else:
                 self._parts = parts
                 self.heading = False
+            else:
+                self._parts = parts[:-1]
+                self.heading = True
         self.heading = self.heading if heading is None else heading
         if not value:
             self._adjust()
