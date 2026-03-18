@@ -30,49 +30,17 @@ def _add_comment(wrapper, text):
 
 def _latex_convert(line):
     """Single string conversion for LaTeX."""
-    #############################
-    ## Fix all special characters.
-    #############################
-    # Replace $.
-    line = re.sub("\\$", "\\\\$", line)
-    # Replace &.
-    line = re.sub("&", "\\\\&", line)
-    #############################
-    ## Fix BOLD and ITALICS and Strikethrough.
-    #############################
-    # Replace **.
-    line = re.sub("\\*\\*(.*?)\\*\\*", "\\\\textbf{\\1}", line)
-    # Replace __.
-    line = re.sub("__(.*?)__", "\\\\textbf{\\1}", line)
-    # Replace *.
-    line = re.sub("\\*(.*?)\\*", "\\\\textit{\\1}", line)
-    # Replace _.
-    line = re.sub(r"_(?<!\\_)(.*?)_(?<!\\_)", "\\\\textit{\\1}", line)
-    # Replace ~~.
-    line = re.sub("~~(.*?)~~", "\\\\sout{\\1}", line)
-    #############################
-    ## Fix manual heading levels
-    #############################
-    if settings.PUBLISH_BODY_LEVELS:
-        star = ""
-    else:
-        star = "*"
-    # Replace ######.
-    line = re.sub(
-        "###### (.*)",
-        "\\\\subparagraph" + star + "{\\1 \\\\textbf{NOTE: This level is too deep.}}",
-        line,
-    )
-    # Replace #####.
-    line = re.sub("##### (.*)", "\\\\subparagraph" + star + "{\\1}", line)
-    # Replace ####.
-    line = re.sub("#### (.*)", "\\\\paragraph" + star + "{\\1}", line)
-    # Replace ###.
-    line = re.sub("### (.*)", "\\\\subsubsection" + star + "{\\1}", line)
-    # Replace ##.
-    line = re.sub("## (.*)", "\\\\subsection" + star + "{\\1}", line)
-    # Replace #.
-    line = re.sub("# (.*)", "\\\\section" + star + "{\\1}", line)
+    # Order matters: backslash must be replaced first
+    line = line.replace("\\", "\\textbackslash{}")
+    line = line.replace("{", "\\{")
+    line = line.replace("}", "\\}")
+    line = line.replace("$", "\\$")
+    line = line.replace("%", "\\%")
+    line = line.replace("&", "\\&")
+    line = line.replace("#", "\\#")
+    line = line.replace("_", "\\_")
+    line = line.replace("^", "\\textasciicircum{}")
+    line = line.replace("~", "\\textasciitilde{}")
     return line
 
 
