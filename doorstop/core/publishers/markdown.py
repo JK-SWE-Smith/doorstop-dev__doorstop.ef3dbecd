@@ -180,12 +180,6 @@ class MarkdownPublisher(BasePublisher):
                 lbl = "{lev} {h}".format(lev=level, h=heading)
             else:
                 lbl = heading
-
-            if linkify:
-                link = clean_link(self._generate_heading_from_item(item))
-                line = "{p}[{lbl}](#{l})\n".format(p=prefix, lbl=lbl, l=link)
-            else:
-                line = "{p}{lbl}\n".format(p=prefix, lbl=lbl)
             toc += line
         return toc
 
