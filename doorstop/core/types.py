@@ -50,13 +50,20 @@ class Prefix(str):
         return self.lower() < other.lower()
 
     @staticmethod
+    @staticmethod
     def load_prefix(value):
         """Convert a value to a prefix.
 
         >>> Prefix.load_prefix("abc 123")
         'abc'
         """
-        return str(value).split(" ", maxsplit=1)[0] if value else ""
+        if not value:
+            return ""
+        # Extract the leading prefix (letters, dots, hyphens)
+        m = re.match(r'^([a-zA-Z.-]+)', str(value))
+        if m:
+            return m.group(1)
+        return ""
 
 
 class UID:
