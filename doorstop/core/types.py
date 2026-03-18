@@ -653,11 +653,3 @@ def iter_items(obj):
         # a document
         log.debug("iterating over document...")
         return (i for i in obj.items)
-    try:
-        # an iterable (of items)
-        log.debug("iterating over document-like object...")
-        return iter(obj)
-    except TypeError:
-        # assume an item
-        log.debug("iterating over an item (in a container)...")
-        return [obj]
