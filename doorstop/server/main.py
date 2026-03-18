@@ -348,17 +348,14 @@ def get_template(filename):
 
 
 @get("/documents/assets/<filename>")
+@get("/documents/assets/")
 def get_assets(filename):
     """Serve static files. Used to serve images and other assets."""
-    # Since assets are stored in the document, we need to loop over all the
-    # documents to find the requested asset.
-    for document in tree:
-        # Check if the asset exists in the document's assets folder.
-        if document.assets:
-            temporary_path = os.path.join(document.assets, filename)
-            if os.path.exists(temporary_path):
-                return bottle.static_file(filename, root=document.assets)
-    # If the asset does not exist, return a 404.
+    public_dir = os.path.join(
+        os.path.dirname(__file__), "..", "core", "files", "templates", "html", "assets"
+    )
+    if os.path.isfile(os.path.join(public_dir, filename)):
+        return bottle.static_file(filename, root=public_dir)
     return bottle.HTTPError(404, "File does not exist.")
 
 
