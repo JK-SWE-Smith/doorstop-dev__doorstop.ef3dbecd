@@ -422,13 +422,7 @@ class Level:
             return self.__ilshift__(abs(value))
 
     def __lshift__(self, value):
-        if value >= 0:
-            parts = list(self._parts)
-            if value:
-                parts = parts[:-value]
-            return Level(parts, heading=self.heading)
-        else:
-            return self.__rshift__(abs(value))
+        pass
 
     def __ilshift__(self, value):
         if value >= 0:
