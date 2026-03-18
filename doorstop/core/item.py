@@ -310,7 +310,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             return sha
 
         try:
-            sha256 = hashlib.sha256()
             with open(os.path.join(self.root, path), "rb") as f:
                 BUFSIZE = (
                     int(self.document.extensions["item_sha_buffer_size"])
@@ -318,7 +317,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
                     else 65536
                 )
                 while True:
-                    fdata = f.read(BUFSIZE)
                     if not fdata:
                         break
                     sha256.update(fdata)
