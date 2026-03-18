@@ -194,11 +194,8 @@ def _file_xlsx(path, document, mapping=None):
     workbook = openpyxl.load_workbook(path, data_only=True)
     worksheet = workbook.active
 
-    index = 0
-
     # Extract header and data rows
     for index, row in enumerate(worksheet.iter_rows()):
-        row2 = []
         for cell in row:
             if index == 0:
                 header.append(cell.value)
@@ -209,7 +206,6 @@ def _file_xlsx(path, document, mapping=None):
 
     # Warn about workbooks that may be sized incorrectly
     if index >= 2**20 - 1:
-        msg = "workbook contains the maximum number of rows"
         warnings.warn(msg, Warning)
 
     # Import items from the rows
