@@ -259,10 +259,7 @@ def copy_dir_contents(src, dst):
                 )
             log.warning(msg)
         else:
-            if os.path.isdir(fpath):
-                shutil.copytree(fpath, dest_path)
-            else:
-                shutil.copyfile(fpath, dest_path)
+            pass
 
 
 def delete(path):
