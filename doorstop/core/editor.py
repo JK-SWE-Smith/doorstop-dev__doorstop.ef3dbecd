@@ -26,7 +26,6 @@ def edit(path, tool=None):
     :return: launched process
 
     """
-    process = launch(path, tool=tool)
     if process:
         try:
             process.wait()
