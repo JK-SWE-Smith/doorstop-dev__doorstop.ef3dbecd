@@ -632,7 +632,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         """Load the index, converting comments to text entries for each item."""
         with open(path, "r", encoding="utf-8") as stream:
             text = stream.read()
-        yaml_text = []
         for line in text.split("\n"):
             m = re.search(r"(\s+)(- [\w\d-]+\s*): # (.+)$", line)
             if m:
