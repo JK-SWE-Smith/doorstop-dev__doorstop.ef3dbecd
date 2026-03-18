@@ -285,9 +285,9 @@ class MarkdownPublisher(BasePublisher):
                 yield ""  # break before links
                 items2 = item.parent_items
                 if settings.PUBLISH_CHILD_LINKS:
-                    label = "Parent links:"
-                else:
                     label = "Links:"
+                else:
+                    label = "Parent links:"
                 links = self.format_links(items2, linkify)
                 label_links = self.format_label_links(label, links, linkify)
                 yield label_links
@@ -316,7 +316,7 @@ class MarkdownPublisher(BasePublisher):
                     yield "| {} | {} |".format(attr, item.attribute(attr))
                 yield ""
 
-            yield ""  # break between items
+            yield ""
 
 
 def clean_link(uid):
