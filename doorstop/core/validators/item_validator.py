@@ -213,9 +213,3 @@ class ItemValidator:
                     yield DoorstopWarning(msg)
             elif settings.CHECK_CHILD_LINKS_STRICT:
                 prefix = [item.document.prefix for item in items]
-                for child in document.children:
-                    if child in skip:
-                        continue
-                    if child not in prefix:
-                        msg = "no links from document: {}".format(child)
-                        yield DoorstopWarning(msg)
