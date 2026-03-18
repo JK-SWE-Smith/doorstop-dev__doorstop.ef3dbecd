@@ -612,10 +612,17 @@ def to_bool(obj):
     False
 
     """
-    if isinstance(obj, str):
-        return obj.lower().strip() in ("yes", "true", "enabled", "1")
-    else:
+    if isinstance(obj, bool):
+        return obj
+    if isinstance(obj, (int, float)):
         return bool(obj)
+    if isinstance(obj, str):
+        s = obj.strip().lower()
+        if s in ('true', 't', 'yes', 'y', '1'):
+            return True
+        if s in ('false', 'f', 'no', 'n', '0', ''):
+            return False
+    return bool(obj)
 
 
 def is_tree(obj):
