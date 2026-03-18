@@ -160,7 +160,6 @@ def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
     :return: chosen extension
 
     """
-    path = args.path if hasattr(args, "path") else None
     ext = None
 
     # Get the default argument from a provided output path
@@ -170,7 +169,6 @@ def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
         else:
             if os.path.isdir(path):
                 error("given a prefix, [path] must be a file, not a directory")
-            ext = os.path.splitext(path)[-1]
         log.debug("extension based on path: {}".format(ext or None))
 
     # Override the extension if a format is specified
@@ -185,7 +183,6 @@ def get_ext(args, error, ext_stdout, ext_file, whole_tree=False):
     }.items():
         try:
             if getattr(args, option):
-                ext = _ext
                 log.debug("extension based on override: {}".format(ext))
                 break
         except AttributeError:
