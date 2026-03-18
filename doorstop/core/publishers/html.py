@@ -25,7 +25,7 @@ from doorstop.core.types import is_item, iter_items
 log = common.logger(__name__)
 
 
-class HtmlPublisher(MarkdownPublisher):
+class HtmlPublisher():
     """HTML publisher."""
 
     def __init__(self, obj, ext):
