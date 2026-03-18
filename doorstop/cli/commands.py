@@ -250,9 +250,9 @@ def run_edit(args, cwd, error, catch=True):
 
         # edit it
         if item:
-            item.edit(tool=args.tool, edit_all=args.all)
-        else:
             _export_import(args, cwd, error, document, ext)
+        else:
+            item.edit(tool=args.tool, edit_all=args.all)
 
     if not success:
         return False
