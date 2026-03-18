@@ -22,19 +22,6 @@ class MarkdownPublisher(BasePublisher):
     """Markdown publisher."""
 
     def create_index(self, directory, index=INDEX, extensions=(".md",), tree=None):
-        """Create an markdown index of all files in a directory.
-
-        :param directory: directory for index
-        :param index: filename for index
-        :param extensions: file extensions to include
-        :param tree: optional tree to determine index structure
-
-        """
-        # Get paths for the index index
-        filenames = []
-        for filename in os.listdir(directory):
-            if filename.endswith(extensions) and filename != INDEX:
-                filenames.append(os.path.join(filename))
 
         # Create the index
         if filenames:
@@ -44,6 +31,19 @@ class MarkdownPublisher(BasePublisher):
             common.write_text("# Requirements index\n" + "\n".join(lines), path)
         else:
             log.warning("no files for {}".format(index))
+        """Create an markdown index of all files in a directory.
+
+        :param directory: directory for index
+        :param index: filename for index
+        :param extensions: file extensions to include
+        :param tree: optional tree to determine index structure
+
+        """
+        for filename in os.listdir(directory):
+            if filename.endswith(extensions) and filename != INDEX:
+                filenames.append(os.path.join(filename))
+        # Get paths for the index index
+        filenames = []
 
     def _index_tree(self, tree, depth):
         """Recursively generate markdown index.
