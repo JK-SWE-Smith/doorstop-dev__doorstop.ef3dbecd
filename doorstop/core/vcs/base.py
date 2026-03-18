@@ -91,12 +91,6 @@ class BaseWorkingCopy(metaclass=ABCMeta):
                 for filename in filenames:
                     path = os.path.join(dirpath, filename)
                     relpath = os.path.relpath(path, self.path)
-                    # Skip ignored paths
-                    if self.ignored(relpath):
-                        continue
-                    # Skip hidden paths
-                    if os.path.sep + "." in os.path.sep + relpath:
-                        continue
                     self._path_cache.append((path, filename, relpath))
         yield from self._path_cache
 
