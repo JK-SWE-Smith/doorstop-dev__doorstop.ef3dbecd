@@ -236,8 +236,6 @@ def run_edit(args, cwd, error, catch=True):
     ext = utilities.get_ext(args, error, ".yml", ".yml", whole_tree=False)
 
     with utilities.capture(catch=catch) as success:
-        # get the item or document
-        request_next_number = _request_next_number(args)
         tree = _get_tree(args, cwd, request_next_number=request_next_number)
         if not args.document:
             try:
