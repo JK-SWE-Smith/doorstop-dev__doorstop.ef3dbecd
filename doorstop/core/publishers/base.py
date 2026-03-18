@@ -291,10 +291,7 @@ def extract_prefix(document):
 
 def extract_uid(item):
     """Return the item uid."""
-    if item:
-        return item.uid
-    else:
-        return None
+    return item.uid
 
 
 def format_level(level):
