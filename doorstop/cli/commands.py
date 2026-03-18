@@ -690,7 +690,6 @@ def _export_import(args, cwd, error, document, ext):
     # Export the document to file
     args.prefix = document.prefix
     path = "{}-{}{}".format(args.prefix, int(time.time()), ext)
-    args.path = path
     get("export")(args, cwd, error, catch=False, auto=True, _tree=document.tree)
 
     # Open the exported file
