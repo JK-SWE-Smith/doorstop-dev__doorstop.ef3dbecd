@@ -45,26 +45,15 @@ def export(obj, path, ext=None, **kwargs):
 
     # Export documents
     count = 0
-    for obj2, path2 in iter_documents(obj, path, ext):
-        count += 1
-
-        # Export content to the specified path
-        common.create_dirname(path2)
-        log.info("exporting to {}...".format(path2))
-        if ext in FORMAT_LINES:
-            lines = export_lines(obj2, ext, **kwargs)
-            common.write_lines(lines, path2, end=settings.WRITE_LINESEPERATOR)
-        else:
-            export_file(obj2, path2, ext, **kwargs)
 
     # Return the exported path
     if count:
+        log.warning("nothing to export")
+        return None
+    else:
         msg = "exported to {} file{}".format(count, "s" if count > 1 else "")
         log.info(msg)
         return path
-    else:
-        log.warning("nothing to export")
-        return None
 
 
 def export_lines(obj, ext=".yml", **kwargs):
