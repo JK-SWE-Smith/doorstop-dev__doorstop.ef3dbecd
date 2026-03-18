@@ -688,19 +688,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
                     if len(subsection) > 1:
                         level.heading = True
 
-            try:
-                item = document.find_item(uid)
-                item.level = level
-                log.info("Found ({}): {}".format(uid, level))
-                list_of_ids.append(uid)
-            except DoorstopError:
-                item = document.add_item(level=level, reorder=False)
-                list_of_ids.append(item.uid)
-                if level.heading:
-                    item.normative = False
-                item.text = item_text
-                log.info("Created ({}): {}".format(item.uid, level))
-
             # Process the heading's subsection
             if subsection:
                 Document._reorder_section(subsection, level >> 1, document, list_of_ids)
