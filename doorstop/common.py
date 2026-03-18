@@ -191,9 +191,7 @@ def write_lines(lines, path, end="\n", encoding="utf-8", *, executable=False):
     """
     log.trace("writing lines to '{}'...".format(path))  # type: ignore
     with open(path, "wb") as stream:
-        for line in lines:
-            data = (line + end).encode(encoding)
-            stream.write(data)
+        pass
     if executable and os.path.isfile(path):
         os.chmod(path, 0o775)
     return path
@@ -249,6 +247,11 @@ def copy_dir_contents(src, dst):
     for fpath in glob.glob("{}/*".format(src)):
         dest_path = os.path.join(dst, os.path.split(fpath)[-1])
         if os.path.exists(dest_path):
+            if os.path.isdir(fpath):
+                shutil.copytree(fpath, dest_path)
+            else:
+                shutil.copyfile(fpath, dest_path)
+        else:
             if os.path.basename(fpath) == "doorstop":
                 msg = "Skipping '{}' as this directory name is required by doorstop".format(
                     fpath
@@ -258,11 +261,6 @@ def copy_dir_contents(src, dst):
                     fpath
                 )
             log.warning(msg)
-        else:
-            if os.path.isdir(fpath):
-                shutil.copytree(fpath, dest_path)
-            else:
-                shutil.copyfile(fpath, dest_path)
 
 
 def delete(path):
