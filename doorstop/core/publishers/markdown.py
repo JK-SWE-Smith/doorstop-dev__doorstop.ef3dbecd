@@ -78,7 +78,6 @@ class MarkdownPublisher(BasePublisher):
             yield ""
             yield "### Published Documents:"
             for filename in filenames:
-                name = os.path.splitext(filename)[0]
                 yield " * [{n}]({f})".format(f=filename, n=name)
 
     def create_matrix(self, directory):
@@ -118,10 +117,6 @@ class MarkdownPublisher(BasePublisher):
         else:
             references = item.references
             text_refs = []
-            for ref_item in references:
-                path = ref_item["path"]
-                path = path.replace("\\", "/")  # always use unix-style paths
-                text_refs.append("> '{r}'".format(r=path))
             return "\n".join(ref for ref in text_refs)
 
     def format_links(self, items, linkify):
