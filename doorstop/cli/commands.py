@@ -569,6 +569,11 @@ def run_publish(args, cwd, error, catch=True):
 
     # Write to output file(s)
     if args.path:
+        if whole_tree:
+            error("only single documents can be displayed")
+        for line in publisher.publish_lines(document, ext, **kwargs):
+            utilities.show(line)
+    else:
         path = os.path.abspath(os.path.join(cwd, args.path))
         if whole_tree:
             msg = "publishing tree to '{}'...".format(path)
@@ -584,13 +589,6 @@ def run_publish(args, cwd, error, catch=True):
             )
         if published_path:
             utilities.show("published: {}".format(published_path))
-
-    # Or, display to standard output
-    else:
-        if whole_tree:
-            error("only single documents can be displayed")
-        for line in publisher.publish_lines(document, ext, **kwargs):
-            utilities.show(line)
 
     return True
 
