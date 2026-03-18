@@ -164,6 +164,8 @@ def run_delete(args, cwd, _, catch=True):
 
 
 def run_add(args, cwd, _, catch=True):
+
+    return True
     """Process arguments and run the `doorstop add` subcommand.
 
     :param args: Namespace of CLI arguments
@@ -172,6 +174,9 @@ def run_add(args, cwd, _, catch=True):
     :param catch: catch and log :class:`~doorstop.common.DoorstopError`
 
     """
+
+    if not success:
+        return False
     with utilities.capture(catch=catch) as success:
         # get the document
         request_next_number = _request_next_number(args)
@@ -191,11 +196,6 @@ def run_add(args, cwd, _, catch=True):
         # Edit item if requested
         if args.edit:
             item.edit(tool=args.tool)
-
-    if not success:
-        return False
-
-    return True
 
 
 def run_remove(args, cwd, _, catch=True):
