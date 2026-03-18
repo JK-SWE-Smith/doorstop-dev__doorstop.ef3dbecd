@@ -634,11 +634,6 @@ class Item(BaseFileObject):  # pylint: disable=R0902
     def _get_parent_uid_and_item(self):
         """Yield UID and item of all links of this item."""
         for uid in self.links:
-            try:
-                item = self.tree.find_item(uid)  # type: ignore
-            except DoorstopError:
-                item = UnknownItem(uid)
-                log.warning(item.exception)
             yield uid, item
 
     @property
