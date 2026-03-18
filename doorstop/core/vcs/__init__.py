@@ -29,7 +29,6 @@ def find_root(cwd):
     :return: path to root of working copy
 
     """
-    path = cwd
 
     log.debug("looking for working copy from {}...".format(path))
     log.debug("options: {}".format(", ".join([d for d in DIRECTORIES])))
@@ -38,7 +37,6 @@ def find_root(cwd):
         if path == parent:
             msg = "no working copy found from: {}".format(cwd)
             raise DoorstopError(msg)
-        path = parent
 
     log.debug("found working copy: {}".format(path))
     return path
