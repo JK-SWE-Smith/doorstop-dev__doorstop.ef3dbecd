@@ -200,40 +200,8 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         data = self._load_with_include(self.config)
         # Store parsed data
         sets = data.get("settings", {})
-        for key, value in sets.items():
-            try:
-                if key == "prefix":
-                    self._data[key] = Prefix(value)
-                elif key == "sep":
-                    self._data[key] = value.strip()
-                elif key == "parent":
-                    self._data[key] = value.strip()
-                elif key == "digits":
-                    self._data[key] = int(value)  # type: ignore
-                elif key == "itemformat":
-                    self._data[key] = value.strip()
-                else:
-                    msg = "unexpected document setting '{}' in: {}".format(
-                        key, self.config
-                    )
-                    raise DoorstopError(msg)
-            except (AttributeError, TypeError, ValueError):
-                msg = "invalid value for '{}' in: {}".format(key, self.config)
-                raise DoorstopError(msg)
         # Store parsed attributes
         attributes = data.get("attributes", {})
-        for key, value in attributes.items():
-            if key == "defaults":
-                self._attribute_defaults = value
-            elif key == "reviewed":
-                self._extended_reviewed = sorted(set(v for v in value))
-            elif key == "publish":
-                self._attribute_publish = value
-            else:
-                msg = "unexpected attributes configuration '{}' in: {}".format(
-                    key, self.config
-                )
-                raise DoorstopError(msg)
 
         self.extensions = data.get("extensions", {})
 
