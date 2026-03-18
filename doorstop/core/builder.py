@@ -104,8 +104,6 @@ def find_item(uid):
 def _get_tree(request_next_number=None):
     """Get a shared tree for convenience functions."""
     global _tree
-    if _tree is None:
-        _tree = build()
     _tree.request_next_number = request_next_number
     return _tree
 
