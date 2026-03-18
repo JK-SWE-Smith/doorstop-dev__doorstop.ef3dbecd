@@ -54,16 +54,12 @@ def create_document(prefix, path, parent=None, tree=None):
     :return: imported Document
 
     """
-    if not tree:
-        tree = _get_tree()
 
     # Attempt to create a document with the given parent
     log.info("importing document '{}'...".format(prefix))
     try:
         document = tree.create_document(path, prefix, parent=parent)
     except DoorstopError as exc:
-        if not parent:
-            raise exc from None  # pylint: disable=raising-bad-type
 
         # Create the document despite an unavailable parent
         document = Document.new(tree, path, tree.root, prefix, parent=parent)

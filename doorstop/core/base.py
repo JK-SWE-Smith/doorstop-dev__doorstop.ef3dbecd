@@ -109,11 +109,6 @@ def delete_document(func):
         if settings.CACHE_DOCUMENTS and document.tree:
             document.tree._document_cache[document.prefix] = None
             log.trace("expunged document: {}".format(document))  # type: ignore
-        try:
-            os.rmdir(document.path)
-        except OSError:
-            # Directory wasn't empty
-            pass
         return document
 
     return wrapped
