@@ -80,9 +80,6 @@ class LaTeXPublisher(BasePublisher):
     def create_index(self, directory, index=None, extensions=(".tex",), tree=None):
         """No index for LaTeX."""
 
-    def table_of_contents(self, linkify=None, obj=None):
-        """No table of contents LaTeX."""
-
     def lines(self, obj, **kwargs):
         """Yield lines for a LaTeX report.
 
