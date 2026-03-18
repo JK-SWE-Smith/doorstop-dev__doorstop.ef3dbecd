@@ -31,22 +31,9 @@ class LaTeXPublisher(BasePublisher):
     """LaTeX publisher."""
 
     def __init__(self, obj, ext):
+        """TODO: Implement this function"""
         super().__init__(obj, ext)
-        self.END_LONGTABLE = "\\end{longtable}"
-        self.HLINE = "\\hline"
         self.compile_files = []
-        self.compile_path = ""
-        # Define lists.
-        self.list["start"] = {
-            "itemize": r"\begin{itemizeDeep}",
-            "enumerate": r"\begin{enumerateDeep}",
-        }
-        self.list["end"] = {
-            "itemize": r"\end{itemizeDeep}",
-            "enumerate": r"\end{enumerateDeep}",
-        }
-        self.list["start_item"] = {"itemize": r"\\item ", "enumerate": r"\\item "}
-        self.list["end_item"] = {"itemize": "", "enumerate": ""}
 
     def preparePublish(self):
         """Publish wrapper files for LaTeX."""
