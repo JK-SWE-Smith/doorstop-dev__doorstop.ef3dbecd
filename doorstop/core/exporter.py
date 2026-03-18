@@ -151,9 +151,6 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
 
         # Inserting 'references' header after the 'ref' header.
         header.insert(3, header.pop(reference_index))
-
-        if not at_least_one_ref:
-            header.remove("ref")
     except ValueError:
         pass
 
@@ -172,28 +169,6 @@ def _tabulate(obj, sep=LIST_SEP, auto=False):
             elif key == "links":
                 # separate identifiers with a delimiter
                 value = sep.join(uid.string for uid in item.links)
-            elif key == "references":
-                if value is None:
-                    value = ""
-                else:
-                    ref_strings = []
-                    for ref_item in value:
-                        ref_type = ref_item["type"]
-                        ref_path = ref_item["path"]
-
-                        ref_string = "type:{},path:{}".format(ref_type, ref_path)
-
-                        if "keyword" in ref_item:
-                            keyword = ref_item["keyword"]
-                            ref_string += ",keyword:{}".format(keyword)
-
-                        ref_strings.append(ref_string)
-                    value = "\n".join(ref_string for ref_string in ref_strings)
-            elif isinstance(value, str) and key not in ("reviewed",):
-                # remove sentence boundaries and line wrapping
-                value = item.get(key)
-            elif value is None:
-                value = ""
             row.append(value)
         yield row
 
