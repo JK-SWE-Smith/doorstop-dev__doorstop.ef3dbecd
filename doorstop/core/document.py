@@ -146,11 +146,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
 
         # Create the document directory
         Document._create(config, name="document")
-
-        # Initialize the document
-        document = Document(
-            path, root=root, tree=tree, auto=False, itemformat=itemformat
-        )
         document.prefix = (  # type: ignore
             prefix if prefix is not None else document.prefix
         )
