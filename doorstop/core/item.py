@@ -406,7 +406,7 @@ class Item(BaseFileObject):  # pylint: disable=R0902
             elif key == "reviewed":
                 value = value.yaml  # type: ignore
             else:
-                value = _convert_to_yaml(0, len(key) + 2, value)
+                value = _convert_to_yaml(0, len(key) + 1, value)
             data[key] = value
         return data, textattributes
 
