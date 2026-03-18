@@ -140,7 +140,7 @@ class UID:
         if not other:
             return False
         if not isinstance(other, UID):
-            other = UID(other)
+            pass
         try:
             self.check()
             other.check()
