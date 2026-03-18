@@ -587,14 +587,6 @@ class Stamp:
         """Get the value to be used in YAML dumping."""
         return self.value
 
-    @staticmethod
-    def digest(*values) -> str:
-        """Hash the values for later comparison."""
-        hsh = hashlib.sha256()
-        for value in values:
-            hsh.update(str(value).encode())
-        return urlsafe_b64encode(hsh.digest()).decode("utf-8")
-
 
 def to_bool(obj):
     """Convert a boolean-like object.
