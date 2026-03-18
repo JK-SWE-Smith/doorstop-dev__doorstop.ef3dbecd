@@ -514,13 +514,16 @@ class Item(BaseFileObject):  # pylint: disable=R0902
     @auto_save
     def heading(self, value):
         """Set the item's heading status."""
-        heading = to_bool(value)
-        if heading and not self.heading:
-            self.level.heading = True
-            self.normative = False  # type: ignore
-        elif not heading and self.heading:
-            self.level.heading = False
-            self.normative = True  # type: ignore
+        if value:
+            # A heading is non-normative
+            self.normative = False
+            # Ensure the level ends in zero (is a heading level)
+            if not self.level.heading:
+                # Round up to the next heading level (e.g., 1.1 -> 2.0)
+                self.level = self.level - self.level[-1] + 1
+        else:
+            # Not a heading means it's normative
+            self.normative = True
 
     @property  # type: ignore
     @auto_load
