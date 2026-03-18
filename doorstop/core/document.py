@@ -635,14 +635,6 @@ class Document(BaseValidatable, BaseFileObject):  # pylint: disable=R0902
         yaml_text = []
         for line in text.split("\n"):
             m = re.search(r"(\s+)(- [\w\d-]+\s*): # (.+)$", line)
-            if m:
-                prefix = m.group(1)
-                uid = m.group(2)
-                item_text = m.group(3).replace('"', '\\"')
-                yaml_text.append("{p}{u}:".format(p=prefix, u=uid))
-                yaml_text.append('    {p}- text: "{t}"'.format(p=prefix, t=item_text))
-            else:
-                yaml_text.append(line)
         return common.load_yaml("\n".join(yaml_text), path)
 
     @staticmethod
