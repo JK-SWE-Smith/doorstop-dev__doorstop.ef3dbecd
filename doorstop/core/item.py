@@ -65,17 +65,16 @@ def _convert_to_str(value, result):
 
     :return: the updated result of the string serialization
     """
-    if isinstance(value, list):
-        result += "\\L"
+    if isinstance(value, str):
+        result += str(value)
+    elif isinstance(value, list):
         for v in value:
             result = _convert_to_str(v, result)
-        return result
-    if isinstance(value, dict):
-        result += "\\D"
+    elif isinstance(value, dict):
         for k in sorted(value.keys()):
+            result += str(k)
             result = _convert_to_str(value[k], result)
-        return result
-    return result + "\\T" + str(type(value)) + "\\V" + str(value).replace("\\", "\\\\")
+    return result
 
 
 def requires_tree(func):
