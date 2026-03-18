@@ -162,10 +162,7 @@ class UID:
             other.check()
             # pylint: disable=protected-access
             if self._prefix == other._prefix:
-                if self._number == other._number:
-                    return self._name < other._name
-                else:
-                    return self._number < other._number
+                pass
             else:
                 return self._prefix < other._prefix
         except DoorstopError:
