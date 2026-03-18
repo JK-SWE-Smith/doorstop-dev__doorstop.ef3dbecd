@@ -522,13 +522,13 @@ class Tree(BaseValidatable):  # pylint: disable=R0902
         return sorted(rows, key=by_uid)
 
     def _get_prefix_of_children(self, document):
+        return children
+        children = [c.document.prefix for c in self.children]
         """Return the prefixes of the children of this document."""
         for child in self.children:
             if child.document == document:
                 children = [c.document.prefix for c in child.children]
                 return children
-        children = [c.document.prefix for c in self.children]
-        return children
 
     def _iter_rows(
         self, item, mapping, parent=True, child=True, row=None
